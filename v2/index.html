@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pech&#x27;tacom · Photo, vidéo et graphisme à Strasbourg</title>
+  <meta name="description" content="Photos, vidéos et visuels pour le site et les réseaux sociaux des entreprises, associations et particuliers de Strasbourg et du Bas-Rhin.">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+  <link rel="preload" href="/v2/assets/fonts/mazzard-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/v2/assets/site.css">
+</head>
+<body class="p-accueil">
+<div class="loader" id="loader" aria-hidden="true"><video id="loader-vid" muted playsinline preload="none"></video><img id="loader-fin" alt=""></div>
+<script>
+(function () {
+  var l = document.getElementById('loader'), v = document.getElementById('loader-vid'), fin = document.getElementById('loader-fin');
+  var done = false, started = false, seen = false;
+  try { seen = sessionStorage.getItem('pt-intro') === '1'; } catch (e) {}
+  if (!matchMedia('(max-width: 768px)').matches || seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { l.remove(); return; }
+  try { sessionStorage.setItem('pt-intro', '1'); } catch (e) {}
+  function hide() { if (done) return; done = true; l.classList.add('hide'); document.documentElement.style.overflow = ''; setTimeout(function () { l.remove(); }, 600); }
+  function fallback() { if (started || done) return; started = true; try { v.pause(); } catch (e) {} v.innerHTML = ''; v.remove();
+    fin.onload = function () { fin.style.display = 'block'; setTimeout(hide, 1200); }; fin.onerror = hide; fin.src = '/assets/intro/intro-mobile-fin.jpg'; }
+  l.classList.add('show'); document.documentElement.style.overflow = 'hidden';
+  v.muted = true; v.defaultMuted = true; v.playsInline = true; v.defaultPlaybackRate = 2;
+  v.innerHTML = '<source src="/assets/intro/intro-mobile.webm" type="video/webm"><source src="/assets/intro/intro-mobile.mp4" type="video/mp4">';
+  v.addEventListener('playing', function () { started = true; v.playbackRate = 2; });
+  v.addEventListener('ended', function () { setTimeout(hide, 200); });
+  v.load(); var p = v.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') fallback(); });
+  setTimeout(fallback, 2500); l.addEventListener('click', hide); setTimeout(hide, 7000);
+})();
+</script>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="logo" href="/v2/"><img src="/assets/LOGO COULEURS.png" alt="Pech'tacom, retour à l'accueil" width="120" height="60"></a>
+  <nav aria-label="Menu principal">
+    <a href="/v2/projets/">Projets</a>
+    <a href="/v2/equipe/">L'équipe</a>
+    <a class="btn btn-entete" href="/v2/devis/">Demander un devis</a>
+  </nav>
+</header>
+<main id="contenu">
+
+<section class="hero">
+  <div class="hero-texte">
+    <h1>Votre site et vos réseaux manquent d'images qui vous ressemblent&nbsp;? On vient les créer chez vous.</h1>
+    <p class="chapo">Photo, vidéo et graphisme pour les entreprises, associations et particuliers de Strasbourg et du Bas-Rhin. Devis gratuit, réponse sous 48&nbsp;h.</p>
+    <p class="actions"><a class="btn" href="/v2/devis/">Demander un devis</a> <a class="lien-simple" href="/v2/projets/">Voir nos projets</a></p>
+  </div>
+  <figure class="hero-image"><img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1000/v1778357819/P1002053_qywzar.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_600/v1778357819/P1002053_qywzar.jpg 600w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1000/v1778357819/P1002053_qywzar.jpg 1000w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1400/v1778357819/P1002053_qywzar.jpg 1400w" sizes="(max-width: 768px) 92vw, 45vw" alt="Joueuse en réalité virtuelle, photo du projet Virtual Room" width="1000" height="1000" fetchpriority="high"><figcaption>Projet <a href="/v2/projets/virtual-room/">Virtual Room</a>, Strasbourg</figcaption></figure>
+</section>
+
+<section class="bloc" aria-labelledby="t-projets">
+  <h2 id="t-projets">Des projets réalisés pour des clients d'ici</h2>
+  <ul class="vignettes"><li class="vignette" data-cats="photographie video">
+  <a href="/v2/projets/bomb-squad/">
+    <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146758/P1013185_wkhe10.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1780146758/P1013185_wkhe10.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146758/P1013185_wkhe10.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146758/P1013185_wkhe10.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146758/P1013185_wkhe10.jpg 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" width="800" height="600">
+    <h3>Bomb Squad</h3>
+    <p>Photos et vidéos d&#x27;un escape game à Strasbourg, pour son site et ses réseaux.</p>
+  </a>
+</li><li class="vignette" data-cats="photographie reseaux-sociaux">
+  <a href="/v2/projets/restaurant-mandala/">
+    <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1778008696/P1001535_y1lenn.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1778008696/P1001535_y1lenn.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1778008696/P1001535_y1lenn.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1778008696/P1001535_y1lenn.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1778008696/P1001535_y1lenn.jpg 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" width="800" height="600">
+    <h3>Restaurant Mandala</h3>
+    <p>Pack photo des plats et de la salle, puis publications régulières sur les réseaux sociaux.</p>
+  </a>
+</li><li class="vignette" data-cats="photographie">
+  <a href="/v2/projets/ateliere-spa/">
+    <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780766916/P1045870_uwpfpw.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1780766916/P1045870_uwpfpw.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780766916/P1045870_uwpfpw.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780766916/P1045870_uwpfpw.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780766916/P1045870_uwpfpw.jpg 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" width="800" height="600">
+    <h3>L&#x27;Atelière SPA</h3>
+    <p>Reportage photo d&#x27;un spa et espace de coworking réservé aux femmes.</p>
+  </a>
+</li><li class="vignette" data-cats="photographie video">
+  <a href="/v2/projets/croec/">
+    <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1784771835/P1058618_rhufi3.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1784771835/P1058618_rhufi3.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1784771835/P1058618_rhufi3.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1784771835/P1058618_rhufi3.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1784771835/P1058618_rhufi3.jpg 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" width="800" height="600">
+    <h3>CROEC · Success Golf Cup</h3>
+    <p>Photos et vidéo de la journée golf annuelle de l&#x27;Ordre des experts-comptables.</p>
+  </a>
+</li><li class="vignette" data-cats="photographie reseaux-sociaux">
+  <a href="/v2/projets/virtual-room/">
+    <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1778357819/P1002053_qywzar.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1778357819/P1002053_qywzar.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1778357819/P1002053_qywzar.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1778357819/P1002053_qywzar.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1778357819/P1002053_qywzar.jpg 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" width="800" height="600">
+    <h3>Virtual Room</h3>
+    <p>Photos des salles de jeu en réalité virtuelle, pour le site et les réseaux sociaux.</p>
+  </a>
+</li><li class="vignette" data-cats="photographie">
+  <a href="/v2/projets/octobre-rose-innenheim/">
+    <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1793998735/P1059837_allegee-81_y57xxc.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1793998735/P1059837_allegee-81_y57xxc.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1793998735/P1059837_allegee-81_y57xxc.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1793998735/P1059837_allegee-81_y57xxc.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998735/P1059837_allegee-81_y57xxc.jpg 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" width="800" height="600">
+    <h3>Octobre Rose à Innenheim</h3>
+    <p>Reportage photo de la marche nocturne d&#x27;Innenheim, dont nous étions partenaires.</p>
+  </a>
+</li></ul>
+  <p><a class="lien-simple" href="/v2/projets/">Voir les 11 projets</a></p>
+</section>
+
+<section class="bloc bloc-beige" aria-labelledby="t-services">
+  <h2 id="t-services">Ce que nous faisons</h2>
+  <dl class="services"><div><dt>Photo</dt><dd>Vos locaux, vos produits, votre équipe et vos événements, photographiés pour votre site et vos publications. <a href="/v2/projets/bomb-squad/">Exemple&nbsp;: Bomb Squad</a></dd></div><div><dt>Vidéo et drone</dt><dd>Vidéos courtes au format des réseaux sociaux, vidéos de présentation et images aériennes. <a href="/v2/projets/pompiers-innenheim/">Exemple&nbsp;: Pompiers d&#x27;Innenheim</a></dd></div><div><dt>Contenu pour les réseaux sociaux</dt><dd>Des publications régulières, avec des photos et des visuels qui vous ressemblent. <a href="/v2/projets/restaurant-mandala/">Exemple&nbsp;: Restaurant Mandala</a></dd></div><div><dt>Graphisme</dt><dd>Logo, affiches, flyers et cartes de visite, dans les couleurs de votre marque. <a href="/v2/projets/association-innenheim/">Exemple&nbsp;: Association d&#x27;Innenheim</a></dd></div></dl>
+</section>
+
+<section class="bloc" aria-labelledby="t-etapes">
+  <h2 id="t-etapes">Comment se passe un projet</h2>
+  <ol class="etapes"><li><h3>On en parle</h3><p>Vous répondez à 4 questions en ligne. Tim ou Chloé vous rappelle ou vous écrit sous 48 h pour préciser votre besoin.</p></li><li><h3>Vous recevez le devis</h3><p>Un devis gratuit, sans engagement, avec le planning. L&#x27;acompte de 30 % n&#x27;est demandé qu&#x27;après votre accord.</p></li><li><h3>On crée</h3><p>Prise de vues, tournage, montage ou création graphique, chez vous ou en studio.</p></li><li><h3>Vous publiez</h3><p>Vous recevez des fichiers prêts pour votre site et vos réseaux. Ils vous appartiennent.</p></li></ol>
+</section>
+
+<section class="bloc bloc-beige equipe-court" aria-labelledby="t-equipe">
+  <h2 id="t-equipe">Tim et Chloé répondent eux-mêmes à vos messages</h2>
+  <ul class="duo"><li><img src="/assets/tim.jpg" alt="Portrait de Tim" loading="lazy" width="400" height="500"><p><strong>Tim</strong>, photographe et vidéaste</p></li><li><img src="/assets/chloe.jpg" alt="Portrait de Chloé" loading="lazy" width="400" height="500"><p><strong>Chloé</strong>, directrice artistique</p></li></ul>
+  <p><a class="lien-simple" href="/v2/equipe/">En savoir plus sur nous</a></p>
+</section>
+
+<section class="fin">
+  <h2>Un projet pour votre site ou vos réseaux ?</h2>
+  <p>Répondez à 4 questions, on vous envoie un devis gratuit.</p>
+  <p><a class="btn" href="/v2/devis/">Demander un devis</a></p>
+  <p class="petit">Vous préférez écrire&nbsp;? <a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a></p>
+</section>
+</main>
+<footer class="pied">
+  <div class="pied-in">
+    <img src="/assets/LOGO COULEURS.png" alt="Pech'tacom" width="110" height="55">
+    <p>Photo, vidéo et graphisme à Strasbourg et dans le Bas-Rhin.</p>
+    <p><a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a></p>
+    <ul class="reseaux"><li><a href="https://www.instagram.com/pechtacom/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/company/pech-tacom/" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://www.facebook.com/profile.php?id=61560342137131" rel="noopener" target="_blank">Facebook</a></li></ul>
+    <p class="petit">© 2026 Pech'tacom</p>
+  </div>
+</footer>
+<div class="cta-mobile"><a class="btn" href="/v2/devis/">Demander un devis</a></div>
+<script src="/v2/assets/site.js" defer></script>
+</body>
+</html>

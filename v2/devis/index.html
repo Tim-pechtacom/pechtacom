@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Demander un devis · Pech&#x27;tacom</title>
+  <meta name="description" content="Demandez un devis gratuit pour vos photos, vidéos ou visuels en répondant à 4 questions.">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+  <link rel="preload" href="/v2/assets/fonts/mazzard-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/v2/assets/site.css">
+</head>
+<body class="p-devis">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="logo" href="/v2/"><img src="/assets/LOGO COULEURS.png" alt="Pech'tacom, retour à l'accueil" width="120" height="60"></a>
+  <nav aria-label="Menu principal">
+    <a href="/v2/projets/">Projets</a>
+    <a href="/v2/equipe/">L'équipe</a>
+    <a class="btn btn-entete" href="/v2/devis/">Demander un devis</a>
+  </nav>
+</header>
+<main id="contenu">
+
+<section class="bloc devis">
+  <h1>Demander un devis</h1>
+  <p class="chapo">4 questions en un clic, puis vos coordonnées. Devis gratuit et sans engagement.</p>
+  <div class="progression" aria-hidden="true"><span style="width:20%"></span></div>
+  <form id="form-devis" novalidate>
+    <input type="hidden" name="access_key" value="c65cbc5b-dbaa-4faa-9e58-1771724d14b2">
+    <input type="hidden" name="subject" value="Demande de devis depuis le site">
+    <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off">
+  <fieldset class="etape" data-etape="1">
+    <legend><span class="compteur">Étape 1 sur 5</span>De quoi avez-vous besoin ?</legend>
+    <div class="choix"><label><input type="radio" name="besoin" value="Des photos" required><span>Des photos</span></label><label><input type="radio" name="besoin" value="Des vidéos" required><span>Des vidéos</span></label><label><input type="radio" name="besoin" value="Des photos et des vidéos" required><span>Des photos et des vidéos</span></label><label><input type="radio" name="besoin" value="Du contenu régulier pour mes réseaux" required><span>Du contenu régulier pour mes réseaux</span></label><label><input type="radio" name="besoin" value="Un logo, une affiche ou un flyer" required><span>Un logo, une affiche ou un flyer</span></label><label><input type="radio" name="besoin" value="Autre chose" required><span>Autre chose</span></label></div>
+    
+  </fieldset>
+  <fieldset class="etape" data-etape="2" hidden>
+    <legend><span class="compteur">Étape 2 sur 5</span>Où seront utilisées ces images ?</legend>
+    <div class="choix"><label><input type="radio" name="support" value="Sur mon site internet" required><span>Sur mon site internet</span></label><label><input type="radio" name="support" value="Sur mes réseaux sociaux" required><span>Sur mes réseaux sociaux</span></label><label><input type="radio" name="support" value="Sur les deux" required><span>Sur les deux</span></label><label><input type="radio" name="support" value="Sur un support imprimé ou un événement" required><span>Sur un support imprimé ou un événement</span></label></div>
+    <button type="button" class="retour-etape lien-simple">Étape précédente</button>
+  </fieldset>
+  <fieldset class="etape" data-etape="3" hidden>
+    <legend><span class="compteur">Étape 3 sur 5</span>Vous êtes…</legend>
+    <div class="choix"><label><input type="radio" name="profil" value="Une entreprise ou un commerce" required><span>Une entreprise ou un commerce</span></label><label><input type="radio" name="profil" value="Une association" required><span>Une association</span></label><label><input type="radio" name="profil" value="Un particulier" required><span>Un particulier</span></label></div>
+    <button type="button" class="retour-etape lien-simple">Étape précédente</button>
+  </fieldset>
+  <fieldset class="etape" data-etape="4" hidden>
+    <legend><span class="compteur">Étape 4 sur 5</span>Pour quand ?</legend>
+    <div class="choix"><label><input type="radio" name="delai" value="Ce mois-ci" required><span>Ce mois-ci</span></label><label><input type="radio" name="delai" value="Dans 1 à 3 mois" required><span>Dans 1 à 3 mois</span></label><label><input type="radio" name="delai" value="Pas de date précise" required><span>Pas de date précise</span></label></div>
+    <button type="button" class="retour-etape lien-simple">Étape précédente</button>
+  </fieldset>
+  <fieldset class="etape" data-etape="5" hidden>
+    <legend><span class="compteur">Étape 5 sur 5</span>Où peut-on vous envoyer le devis&nbsp;?</legend>
+    <p class="aide">Nous utilisons ces informations seulement pour vous répondre.</p>
+    <label class="champ">Téléphone ou e-mail
+      <input type="text" name="contact" id="contact" autocomplete="email" inputmode="email" required aria-describedby="contact-aide contact-erreur" placeholder="07 54 54 38 12 ou prenom@exemple.fr">
+    </label>
+    <p class="aide" id="contact-aide">Un numéro français (07 54 54 38 12 ou +33 7 54 54 38 12) ou une adresse e-mail.</p>
+    <p class="erreur" id="contact-erreur" hidden></p>
+    <label class="champ">Votre prénom <span class="facultatif">(facultatif)</span>
+      <input type="text" name="prenom" autocomplete="given-name">
+    </label>
+    <label class="champ">Un mot sur votre projet <span class="facultatif">(facultatif)</span>
+      <textarea name="message" rows="3"></textarea>
+    </label>
+    <button type="submit" class="btn">Recevoir mon devis</button>
+    <button type="button" class="retour-etape lien-simple">Étape précédente</button>
+    <p class="erreur" id="envoi-erreur" role="alert" hidden></p>
+  </fieldset>
+  </form>
+  <div class="merci" id="merci" hidden tabindex="-1">
+    <h2>Demande envoyée</h2>
+    <p>Merci. Tim ou Chloé vous répond sous 48&nbsp;h, au téléphone ou par e-mail selon ce que vous avez indiqué.</p>
+    <p>En attendant, vous pouvez <a href="/v2/projets/">regarder nos projets</a>.</p>
+  </div>
+  <p class="petit alternative">Vous préférez écrire directement&nbsp;? <a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a></p>
+</section>
+</main>
+<footer class="pied">
+  <div class="pied-in">
+    <img src="/assets/LOGO COULEURS.png" alt="Pech'tacom" width="110" height="55">
+    <p>Photo, vidéo et graphisme à Strasbourg et dans le Bas-Rhin.</p>
+    <p><a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a></p>
+    <ul class="reseaux"><li><a href="https://www.instagram.com/pechtacom/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/company/pech-tacom/" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://www.facebook.com/profile.php?id=61560342137131" rel="noopener" target="_blank">Facebook</a></li></ul>
+    <p class="petit">© 2026 Pech'tacom</p>
+  </div>
+</footer>
+<script src="/v2/assets/site.js" defer></script>
+</body>
+</html>

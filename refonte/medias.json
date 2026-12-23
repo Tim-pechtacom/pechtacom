@@ -1,0 +1,1592 @@
+{
+ "association-innenheim": {
+  "title": "Associationd'Innenheim",
+  "tags": [
+   "Affiches",
+   "Graphisme"
+  ],
+  "yr": "2025",
+  "hero": "https://res.cloudinary.com/deteat3at/image/upload/v1779227529/1_gf5yjl.png",
+  "intro": [
+   "L'Association d'Innenheim anime la vie locale avec des événements culturels et festifs tout au long de l'année. Pour les aider à communiquer, Pech'tacom a conçu une série d'affiches et de supports graphiques adaptés à chaque occasion.",
+   "L'enjeu : créer une identité visuelle cohérente qui reflète l'esprit convivial et ancré dans le territoire de l'association, tout en rendant chaque affiche reconnaissable au premier coup d'œil.",
+   "Résultat : des visuels imprimables et déclinables, prêts à être affichés dans le village et partagés sur les réseaux sociaux."
+  ],
+  "items": [
+   {
+    "type": "video",
+    "src": [
+     "https://res.cloudinary.com/deteat3at/video/upload/v1782340521/Pre%CC%81sentation_des_E_yu9mpc.mp4"
+    ],
+    "poster": null,
+    "cls": "video-horizontale"
+   },
+   {
+    "type": "video",
+    "poster": null,
+    "src": [
+     "https://res.cloudinary.com/deteat3at/video/upload/v1782340521/Pre%CC%81sentation_des_E_yu9mpc.mp4"
+    ],
+    "cls": "video-horizontale"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780503284/23_eaoa6t.png",
+    "cls": "photo-vertical",
+    "alt": "Association d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780503282/20_kzisxy.png",
+    "cls": "photo-vertical",
+    "alt": "Association d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780503280/21_e2m7dz.png",
+    "cls": "photo-vertical",
+    "alt": "Association d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780503278/Les_entreprises_d_innenheim_gdefxz.png",
+    "cls": "photo-vertical",
+    "alt": "Association d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780503277/16_lxcvaq.png",
+    "cls": "photo-vertical",
+    "alt": "Association d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779311370/8_yw0r3u.png",
+    "cls": "photo-vertical",
+    "alt": "Association d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779227530/4_fm75rs.png",
+    "cls": "photo-vertical",
+    "alt": "Association d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779227529/7_mkivb5.png",
+    "cls": "photo-vertical",
+    "alt": "Association d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780503284/22_fjat2u.png",
+    "cls": "photo-vertical",
+    "alt": "Association d'Innenheim"
+   }
+  ],
+  "cats": [
+   "affiches",
+   "video",
+   "reseaux-sociaux",
+   "drone"
+  ],
+  "cover": "https://res.cloudinary.com/deteat3at/image/upload/v1779227529/1_gf5yjl.png",
+  "media": [
+   {
+    "kind": "video",
+    "id": "v1782340521/Pre%CC%81sentation_des_E_yu9mpc",
+    "ext": "mp4",
+    "alt": "",
+    "r": 0.5607
+   },
+   {
+    "kind": "image",
+    "id": "v1780503284/23_eaoa6t",
+    "ext": "png",
+    "alt": "Association d'Innenheim",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1780503282/20_kzisxy",
+    "ext": "png",
+    "alt": "Association d'Innenheim",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1780503280/21_e2m7dz",
+    "ext": "png",
+    "alt": "Association d'Innenheim",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1780503278/Les_entreprises_d_innenheim_gdefxz",
+    "ext": "png",
+    "alt": "Association d'Innenheim",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1780503277/16_lxcvaq",
+    "ext": "png",
+    "alt": "Association d'Innenheim",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1779311370/8_yw0r3u",
+    "ext": "png",
+    "alt": "Association d'Innenheim",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1779227530/4_fm75rs",
+    "ext": "png",
+    "alt": "Association d'Innenheim",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1779227529/7_mkivb5",
+    "ext": "png",
+    "alt": "Association d'Innenheim",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1780503284/22_fjat2u",
+    "ext": "png",
+    "alt": "Association d'Innenheim",
+    "r": 0.75
+   }
+  ],
+  "hero_id": "v1779227529/1_gf5yjl",
+  "hero_ext": "png",
+  "cover_id": "v1779227529/1_gf5yjl",
+  "cover_ext": "png"
+ },
+ "ateliere-spa": {
+  "title": "L'atelière SPA",
+  "tags": [
+   "Photographie",
+   "Réseaux sociaux"
+  ],
+  "yr": "2026",
+  "hero": "https://res.cloudinary.com/deteat3at/image/upload/v1780766916/P1045870_uwpfpw.jpg",
+  "intro": [
+   "L’Atelière SPA est un cocon de sérénité à Lingolsheim, pensé exclusivement pour les femmes. Entre espace bien-être, moments de détente et coworking, chaque détail a été imaginé pour offrir une parenthèse hors du quotidien, où l’on peut ralentir, se ressourcer et prendre du temps pour soi. Pech’tacom a plongé dans cet univers feutré pour en extraire toute la richesse visuelle : des images qui évoquent la douceur des matières, la chaleur des lumières tamisées et la promesse d’un instant privilégié. Chaque cliché a été composé avec soin pour retranscrire l’atmosphère unique du lieu : textures délicates, espaces accueillants, détails inspirants et instants de calme qui invitent naturellement à s’y projeter. À travers ce reportage photo, notre objectif était de révéler l’identité de L’Atelière SPA et de créer des visuels capables de transmettre son univers, son élégance et son approche du bien-être féminin dès le premier regard."
+  ],
+  "items": [
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780766916/P1045870_uwpfpw.jpg",
+    "cls": "photo-vertical",
+    "alt": "L'atelière SPA"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780766893/P1045819_tv2wp4.jpg",
+    "cls": "photo-vertical",
+    "alt": "L'atelière SPA"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780766886/P1045808_kqmuno.jpg",
+    "cls": "photo-vertical",
+    "alt": "L'atelière SPA"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780766912/P1045815_cv2mtv.jpg",
+    "cls": "photo-vertical",
+    "alt": "L'atelière SPA"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780766914/P1045799_qcxmf9.jpg",
+    "cls": "photo-vertical",
+    "alt": "L'atelière SPA"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780766898/P1045809_lm1u72.jpg",
+    "cls": "photo-vertical",
+    "alt": "L'atelière SPA"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780766887/P1045774_jm3wim.jpg",
+    "cls": "photo-vertical",
+    "alt": "L'atelière SPA"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780766907/P1045796_k9atak.jpg",
+    "cls": "photo-vertical",
+    "alt": "L'atelière SPA"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780766904/P1045803_gr1wr4.jpg",
+    "cls": "photo-vertical",
+    "alt": "L'atelière SPA"
+   }
+  ],
+  "cats": [
+   "photographie"
+  ],
+  "cover": "https://res.cloudinary.com/deteat3at/image/upload/v1780766916/P1045870_uwpfpw.jpg",
+  "media": [
+   {
+    "kind": "image",
+    "id": "v1780766916/P1045870_uwpfpw",
+    "ext": "jpg",
+    "alt": "L'atelière SPA",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1780766893/P1045819_tv2wp4",
+    "ext": "jpg",
+    "alt": "L'atelière SPA",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1780766886/P1045808_kqmuno",
+    "ext": "jpg",
+    "alt": "L'atelière SPA",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1780766912/P1045815_cv2mtv",
+    "ext": "jpg",
+    "alt": "L'atelière SPA",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1780766914/P1045799_qcxmf9",
+    "ext": "jpg",
+    "alt": "L'atelière SPA",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1780766898/P1045809_lm1u72",
+    "ext": "jpg",
+    "alt": "L'atelière SPA",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1780766887/P1045774_jm3wim",
+    "ext": "jpg",
+    "alt": "L'atelière SPA",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1780766907/P1045796_k9atak",
+    "ext": "jpg",
+    "alt": "L'atelière SPA",
+    "r": 0.7059
+   },
+   {
+    "kind": "image",
+    "id": "v1780766904/P1045803_gr1wr4",
+    "ext": "jpg",
+    "alt": "L'atelière SPA",
+    "r": 0.6667
+   }
+  ],
+  "hero_id": "v1780766916/P1045870_uwpfpw",
+  "hero_ext": "jpg",
+  "cover_id": "v1780766916/P1045870_uwpfpw",
+  "cover_ext": "jpg"
+ },
+ "bomb-squad": {
+  "title": "Bomb Squad",
+  "tags": [
+   "Photographie",
+   "Vidéo"
+  ],
+  "yr": "2026",
+  "hero": "https://res.cloudinary.com/deteat3at/image/upload/v1780146758/P1013185_wkhe10.jpg",
+  "intro": [
+   "Situé en plein cœur de Strasbourg, à deux pas de l’arrêt de tram Broglie, Bomb Squad propose une expérience d’escape game où chaque seconde compte.",
+   "Entre décors immersifs, effets lumineux, compte à rebours et missions sous haute tension, tout est pensé pour plonger les joueurs dans un univers où l’adrénaline prend rapidement le dessus.",
+   "Pech’tacom s’est immergé dans cet environnement unique pour en capturer toute l’intensité à travers une série de photographies et de vidéos. L’objectif : retranscrire l’énergie du lieu et faire ressentir l’expérience avant même que les joueurs ne franchissent la porte.",
+   "Chaque prise de vue a été pensée comme un extrait de film : jeux de lumière, angles dynamiques, détails intrigants et atmosphères captivantes. Un travail visuel conçu pour éveiller la curiosité, créer l’attente et donner envie de relever le défi sans jamais révéler les secrets des missions.",
+   "Le résultat : une banque de contenus impactants permettant à Bomb Squad de renforcer son image de marque et de communiquer avec cohérence sur son site internet, ses réseaux sociaux et ses différents supports de communication."
+  ],
+  "items": [
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780146758/P1013185_wkhe10.jpg",
+    "cls": "photo-4-3",
+    "alt": "Bomb Squad"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780146777/P1023548_hdjdyu.jpg",
+    "cls": "photo-vertical",
+    "alt": "Bomb Squad"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780146746/P1013246_biol0i.jpg",
+    "cls": "photo-vertical",
+    "alt": "Bomb Squad"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780146757/P1013373_hiogzs.jpg",
+    "cls": "photo-vertical",
+    "alt": "Bomb Squad"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780146754/P1013346_yk2hvm.jpg",
+    "cls": "photo-vertical",
+    "alt": "Bomb Squad"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1780146754/P1013284_nzfxzc.jpg",
+    "cls": "photo-vertical",
+    "alt": "Bomb Squad"
+   }
+  ],
+  "cats": [
+   "photographie",
+   "video"
+  ],
+  "cover": "https://res.cloudinary.com/deteat3at/image/upload/v1780146758/P1013185_wkhe10.jpg",
+  "media": [
+   {
+    "kind": "image",
+    "id": "v1780146758/P1013185_wkhe10",
+    "ext": "jpg",
+    "alt": "Bomb Squad",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1780146777/P1023548_hdjdyu",
+    "ext": "jpg",
+    "alt": "Bomb Squad",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1780146746/P1013246_biol0i",
+    "ext": "jpg",
+    "alt": "Bomb Squad",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1780146757/P1013373_hiogzs",
+    "ext": "jpg",
+    "alt": "Bomb Squad",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1780146754/P1013346_yk2hvm",
+    "ext": "jpg",
+    "alt": "Bomb Squad",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1780146754/P1013284_nzfxzc",
+    "ext": "jpg",
+    "alt": "Bomb Squad",
+    "r": 0.6667
+   }
+  ],
+  "hero_id": "v1780146758/P1013185_wkhe10",
+  "hero_ext": "jpg",
+  "cover_id": "v1780146758/P1013185_wkhe10",
+  "cover_ext": "jpg"
+ },
+ "cirk-etoile": {
+  "title": "Cirk'&toile",
+  "tags": [
+   "Réseaux sociaux"
+  ],
+  "yr": "2026",
+  "hero": "https://res.cloudinary.com/deteat3at/image/upload/v1779227448/9_sqbh22.jpg",
+  "intro": [
+   "Cirk'&toile est une compagnie de cirque contemporain qui mêle acrobatie, théâtre et poésie. Pour les accompagner sur les réseaux sociaux, Pech'tacom a développé une ligne éditoriale et visuelle cohérente avec leur univers artistique.",
+   "L'objectif : faire vivre la magie du cirque en dehors de la piste, à travers des contenus engageants et fidèles à l'identité de la compagnie.",
+   "Résultat : une communauté en croissance, des contenus pensés pour toucher autant les fidèles que les nouveaux spectateurs."
+  ],
+  "items": [
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779227448/9_sqbh22.jpg",
+    "cls": "photo-vertical",
+    "alt": "Cirk'&toile — visuel principal"
+   },
+   {
+    "type": "video",
+    "src": [
+     "https://res.cloudinary.com/deteat3at/video/upload/v1779567576/Cik_toile_V4_xmfuuf.mp4"
+    ],
+    "poster": null,
+    "cls": "video-vertical"
+   },
+   {
+    "type": "video",
+    "poster": null,
+    "src": [
+     "https://res.cloudinary.com/deteat3at/video/upload/v1779567576/Cik_toile_V4_xmfuuf.mp4"
+    ],
+    "cls": "video-vertical"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779227449/8_nxwxkc.jpg",
+    "cls": "photo-vertical",
+    "alt": "Cirk'&toile — détail"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779227447/6_ya0fhz.jpg",
+    "cls": "photo-vertical",
+    "alt": "Cirk'&toile — détail 2"
+   }
+  ],
+  "cats": [
+   "reseaux-sociaux",
+   "flyer",
+   "affiches"
+  ],
+  "cover": "https://res.cloudinary.com/deteat3at/image/upload/v1779227448/9_sqbh22.jpg",
+  "media": [
+   {
+    "kind": "image",
+    "id": "v1779227448/9_sqbh22",
+    "ext": "jpg",
+    "alt": "Cirk'&toile — visuel principal",
+    "r": 0.75
+   },
+   {
+    "kind": "video",
+    "id": "v1779567576/Cik_toile_V4_xmfuuf",
+    "ext": "mp4",
+    "alt": "",
+    "r": 0.5607
+   },
+   {
+    "kind": "image",
+    "id": "v1779227449/8_nxwxkc",
+    "ext": "jpg",
+    "alt": "Cirk'&toile — détail",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1779227447/6_ya0fhz",
+    "ext": "jpg",
+    "alt": "Cirk'&toile — détail 2",
+    "r": 0.75
+   }
+  ],
+  "hero_id": "v1779227448/9_sqbh22",
+  "hero_ext": "jpg",
+  "cover_id": "v1779227448/9_sqbh22",
+  "cover_ext": "jpg"
+ },
+ "croec": {
+  "title": "CROECSuccess Golf Cup",
+  "tags": [
+   "Photographie",
+   "Vidéo"
+  ],
+  "yr": "2026",
+  "hero": "https://res.cloudinary.com/deteat3at/image/upload/v1784771835/P1058618_rhufi3.jpg",
+  "intro": [
+   "Chaque année, le Conseil Régional de l'Ordre des Experts-Comptables réunit les acteurs du monde juridique et financier autour de la Success Golf Cup — une journée conviviale qui mêle compétition, networking et célébration de la profession.",
+   "Pech'tacom a assuré la couverture complète de l'événement : des fairways aux remises de prix, chaque moment fort a été capturé pour immortaliser cette journée hors du commun.",
+   "Résultat : un reportage photo et vidéo à la hauteur de l'événement, qui valorise l'image du CROEC et constitue une mémoire durable pour tous les participants."
+  ],
+  "items": [
+   {
+    "type": "video",
+    "poster": "https://res.cloudinary.com/deteat3at/video/upload/w_1280,q_auto,so_1/v1792256439/CROEC_Golf_wzqjvg.jpg",
+    "src": [
+     "https://res.cloudinary.com/deteat3at/video/upload/w_1280,q_auto,vc_vp9/v1792256439/CROEC_Golf_wzqjvg.webm",
+     "https://res.cloudinary.com/deteat3at/video/upload/w_1280,q_auto,vc_h264/v1792256439/CROEC_Golf_wzqjvg.mp4"
+    ],
+    "cls": "video-full"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771835/P1058618_rhufi3.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771810/P1058578_o7s37u.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771809/P1058575_ssz96c.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771177/P1058438_qqz9pp.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771811/P1058594_hitjua.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771800/P1058548_ktkejg.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771808/P1058562_ljsxls.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771188/P1058475_emxxvx.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771178/P1058446_kic4sh.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771179/P1058471_dewjzh.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771190/P1058479_yqdf7i.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1784771248/P1058485_dotjbb.jpg",
+    "cls": "photo-4-3",
+    "alt": "CROEC — Success Golf Cup"
+   }
+  ],
+  "cats": [
+   "photographie",
+   "video"
+  ],
+  "cover": "https://res.cloudinary.com/deteat3at/image/upload/v1784771835/P1058618_rhufi3.jpg",
+  "media": [
+   {
+    "kind": "video",
+    "id": "v1792256439/CROEC_Golf_wzqjvg",
+    "ext": "webm",
+    "alt": "",
+    "r": 1.7647
+   },
+   {
+    "kind": "image",
+    "id": "v1784771835/P1058618_rhufi3",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1784771810/P1058578_o7s37u",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1784771809/P1058575_ssz96c",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1784771177/P1058438_qqz9pp",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.7647
+   },
+   {
+    "kind": "image",
+    "id": "v1784771811/P1058594_hitjua",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1784771800/P1058548_ktkejg",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1784771808/P1058562_ljsxls",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1784771188/P1058475_emxxvx",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.5385
+   },
+   {
+    "kind": "image",
+    "id": "v1784771178/P1058446_kic4sh",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.7647
+   },
+   {
+    "kind": "image",
+    "id": "v1784771179/P1058471_dewjzh",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1784771190/P1058479_yqdf7i",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1784771248/P1058485_dotjbb",
+    "ext": "jpg",
+    "alt": "CROEC — Success Golf Cup",
+    "r": 1.5
+   }
+  ],
+  "hero_id": "v1784771835/P1058618_rhufi3",
+  "hero_ext": "jpg",
+  "cover_id": "v1784771835/P1058618_rhufi3",
+  "cover_ext": "jpg"
+ },
+ "le-village-secret": {
+  "title": "Le Village Secret",
+  "tags": [
+   "Photographie"
+  ],
+  "yr": "2025",
+  "hero": "https://res.cloudinary.com/deteat3at/image/upload/v1779566882/P1012592_h4r8eb.jpg",
+  "intro": [
+   "Le Village Secret est l'un de ces endroits que l'on découvre presque par hasard, comme un fruit rare caché sous les feuilles — et que l'on n'oublie jamais. Pech'tacom a réalisé un reportage photo immersif pour capturer l'âme de ce lieu atypique, entre ruelles discrètes, matières patinées par le temps et lumières qui racontent mille saisons.",
+   "L'enjeu du projet était de préserver l'authenticité du lieu tout en le rendant désirable pour un public plus large. Chaque angle de vue a été soigneusement choisi pour révéler le charme sans le dénaturer — une douceur documentaire, sincère et précise.",
+   "Le résultat est une galerie de visuels qui parlent d'eux-mêmes : nul besoin de grands discours pour donner envie de pousser la porte du Village Secret. Les images font le chemin, toutes seules."
+  ],
+  "items": [
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779566882/P1012592_h4r8eb.jpg",
+    "cls": "petite-photo",
+    "alt": "Le Village Secret"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779566885/P1012735_zaqvt5.jpg",
+    "cls": "photo-vertical",
+    "alt": "Le Village Secret"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779566884/P1012721_vrzotk.jpg",
+    "cls": "photo-vertical",
+    "alt": "Le Village Secret"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779566887/P1012765_t8xxv5.jpg",
+    "cls": "photo-vertical",
+    "alt": "Le Village Secret"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779566888/P1012910_mzdqwx.jpg",
+    "cls": "photo-vertical",
+    "alt": "Le Village Secret"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779566888/P1012888_flrfa7.jpg",
+    "cls": "photo-vertical",
+    "alt": "Le Village Secret"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1779566892/P1012757_y6odpb.jpg",
+    "cls": "photo-vertical",
+    "alt": "Le Village Secret"
+   }
+  ],
+  "cats": [
+   "photographie"
+  ],
+  "cover": "https://res.cloudinary.com/deteat3at/image/upload/v1779566882/P1012592_h4r8eb.jpg",
+  "media": [
+   {
+    "kind": "image",
+    "id": "v1779566882/P1012592_h4r8eb",
+    "ext": "jpg",
+    "alt": "Le Village Secret",
+    "r": 0.5607
+   },
+   {
+    "kind": "image",
+    "id": "v1779566885/P1012735_zaqvt5",
+    "ext": "jpg",
+    "alt": "Le Village Secret",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1779566884/P1012721_vrzotk",
+    "ext": "jpg",
+    "alt": "Le Village Secret",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1779566887/P1012765_t8xxv5",
+    "ext": "jpg",
+    "alt": "Le Village Secret",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1779566888/P1012910_mzdqwx",
+    "ext": "jpg",
+    "alt": "Le Village Secret",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1779566888/P1012888_flrfa7",
+    "ext": "jpg",
+    "alt": "Le Village Secret",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1779566892/P1012757_y6odpb",
+    "ext": "jpg",
+    "alt": "Le Village Secret",
+    "r": 0.6667
+   }
+  ],
+  "hero_id": "v1779566882/P1012592_h4r8eb",
+  "hero_ext": "jpg",
+  "cover_id": "v1779566882/P1012592_h4r8eb",
+  "cover_ext": "jpg"
+ },
+ "octobre-rose-innenheim": {
+  "title": "Octobre Rose · Marche nocturne",
+  "tags": [
+   "Photographie",
+   "Partenariat"
+  ],
+  "yr": "2026",
+  "hero": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2400/v1793998735/P1059837_allegee-81_y57xxc.jpg",
+  "intro": [
+   "Chaque année, Octobre Rose sensibilise au dépistage du cancer du sein. À Innenheim, l'événement prend la forme d'une marche nocturne : gilets roses, boas, lampes frontales et un parcours éclairé à travers la commune. Pech'tacom était partenaire de cette édition.",
+   "Nous avons couvert la soirée du début à la fin : le stand et ses goodies vendus au profit de la cause, le départ, les groupes de marcheurs, les bénévoles qui sécurisaient le parcours et les arbres illuminés en rose au bord de l'étang."
+  ],
+  "items": [
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998664/P1059548_allegee-89_yspwv3.jpg",
+    "cls": "photo-vertical",
+    "alt": "Stand Octobre Rose : pin's, mousquetons et goodies roses"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998671/P1059550_allegee-86_x0yqmz.jpg",
+    "cls": "photo-vertical",
+    "alt": "Gourde Octobre Rose sur le stand"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998675/P1059551_allegee-88_wrg8as.jpg",
+    "cls": "photo-vertical",
+    "alt": "Table du stand avec les mousquetons et pin's"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998735/P1059837_allegee-81_y57xxc.jpg",
+    "cls": "photo-paysage",
+    "alt": "Arbres illuminés en rose se reflétant dans l'étang"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998667/P1059844_allegee-81_op8uin.jpg",
+    "cls": "photo-vertical",
+    "alt": "Marcheuses au milieu des arbres illuminés"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998715/P1059860_allegee-80_rgwhsi.jpg",
+    "cls": "photo-paysage",
+    "alt": "Groupe de marcheurs avec gilets roses et boas"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998708/P1059706_allegee-82_nm8ksv.jpg",
+    "cls": "photo-vertical",
+    "alt": "Trois marcheurs en gilets roses, boas et oreilles de lapin"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998658/P1059792_allegee-81_pgy8bc.jpg",
+    "cls": "photo-vertical",
+    "alt": "Groupe de marcheurs, mains levées"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998734/P1059907_allegee-83_m7setu.jpg",
+    "cls": "photo-paysage",
+    "alt": "Bénévoles en gilets roses devant le véhicule d'ouverture"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998738/P1059917_allegee-78_spbfks.jpg",
+    "cls": "photo-paysage",
+    "alt": "Groupe de marcheurs souriants, dont une personne en fauteuil"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998682/P1059554_allegee-85_hfe9wh.jpg",
+    "cls": "photo-vertical",
+    "alt": "Deux participantes trinquent avant le départ"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998638/P1059589_allegee-85_hlul92.jpg",
+    "cls": "photo-vertical",
+    "alt": "Participante en t-shirt de la Ligue contre le cancer"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998691/P1059639_allegee-86_jwb9qa.jpg",
+    "cls": "photo-vertical",
+    "alt": "Participante en t-shirt « Assistante maternelle et fière de l'être »"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998694/P1059682_allegee-80_eu8qac.jpg",
+    "cls": "photo-vertical",
+    "alt": "Quads de sécurité éclairant le parcours"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998701/P1059693_allegee-80_ro9b5o.jpg",
+    "cls": "photo-vertical",
+    "alt": "Quad de sécurité avec sa pilote en gilet rose"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998688/P1059619_allegee-85_khgxzx.jpg",
+    "cls": "photo-vertical",
+    "alt": "Bénévole en veste rose Octobre Rose"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998645/P1059699_allegee-87_beaemt.jpg",
+    "cls": "photo-vertical",
+    "alt": "Marcheur en gilet rose et lampe frontale"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998704/P1059705_allegee-83_x0uifn.jpg",
+    "cls": "photo-vertical",
+    "alt": "Marcheuse déguisée avec oreilles de lapin et boa"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998662/P1059809_allegee-85_zfdwkq.jpg",
+    "cls": "photo-vertical",
+    "alt": "Marcheuse qui danse en gilet rose"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1793998678/P1059865_allegee-85_pgqd9w.jpg",
+    "cls": "photo-vertical",
+    "alt": "Marcheuse en gilet rose faisant le signe de la victoire"
+   }
+  ],
+  "cats": [
+   "photographie"
+  ],
+  "cover": "https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1793998735/P1059837_allegee-81_y57xxc.jpg",
+  "media": [
+   {
+    "kind": "image",
+    "id": "v1793998664/P1059548_allegee-89_yspwv3",
+    "ext": "jpg",
+    "alt": "Stand Octobre Rose : pin's, mousquetons et goodies roses",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998671/P1059550_allegee-86_x0yqmz",
+    "ext": "jpg",
+    "alt": "Gourde Octobre Rose sur le stand",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998675/P1059551_allegee-88_wrg8as",
+    "ext": "jpg",
+    "alt": "Table du stand avec les mousquetons et pin's",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998735/P1059837_allegee-81_y57xxc",
+    "ext": "jpg",
+    "alt": "Arbres illuminés en rose se reflétant dans l'étang",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1793998667/P1059844_allegee-81_op8uin",
+    "ext": "jpg",
+    "alt": "Marcheuses au milieu des arbres illuminés",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998715/P1059860_allegee-80_rgwhsi",
+    "ext": "jpg",
+    "alt": "Groupe de marcheurs avec gilets roses et boas",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1793998708/P1059706_allegee-82_nm8ksv",
+    "ext": "jpg",
+    "alt": "Trois marcheurs en gilets roses, boas et oreilles de lapin",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998658/P1059792_allegee-81_pgy8bc",
+    "ext": "jpg",
+    "alt": "Groupe de marcheurs, mains levées",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998734/P1059907_allegee-83_m7setu",
+    "ext": "jpg",
+    "alt": "Bénévoles en gilets roses devant le véhicule d'ouverture",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1793998738/P1059917_allegee-78_spbfks",
+    "ext": "jpg",
+    "alt": "Groupe de marcheurs souriants, dont une personne en fauteuil",
+    "r": 1.5
+   },
+   {
+    "kind": "image",
+    "id": "v1793998682/P1059554_allegee-85_hfe9wh",
+    "ext": "jpg",
+    "alt": "Deux participantes trinquent avant le départ",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998638/P1059589_allegee-85_hlul92",
+    "ext": "jpg",
+    "alt": "Participante en t-shirt de la Ligue contre le cancer",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998691/P1059639_allegee-86_jwb9qa",
+    "ext": "jpg",
+    "alt": "Participante en t-shirt « Assistante maternelle et fière de l'être »",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998694/P1059682_allegee-80_eu8qac",
+    "ext": "jpg",
+    "alt": "Quads de sécurité éclairant le parcours",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998701/P1059693_allegee-80_ro9b5o",
+    "ext": "jpg",
+    "alt": "Quad de sécurité avec sa pilote en gilet rose",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998688/P1059619_allegee-85_khgxzx",
+    "ext": "jpg",
+    "alt": "Bénévole en veste rose Octobre Rose",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998645/P1059699_allegee-87_beaemt",
+    "ext": "jpg",
+    "alt": "Marcheur en gilet rose et lampe frontale",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998704/P1059705_allegee-83_x0uifn",
+    "ext": "jpg",
+    "alt": "Marcheuse déguisée avec oreilles de lapin et boa",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998662/P1059809_allegee-85_zfdwkq",
+    "ext": "jpg",
+    "alt": "Marcheuse qui danse en gilet rose",
+    "r": 0.6667
+   },
+   {
+    "kind": "image",
+    "id": "v1793998678/P1059865_allegee-85_pgqd9w",
+    "ext": "jpg",
+    "alt": "Marcheuse en gilet rose faisant le signe de la victoire",
+    "r": 0.6667
+   }
+  ],
+  "hero_id": "v1793998735/P1059837_allegee-81_y57xxc",
+  "hero_ext": "jpg",
+  "cover_id": "v1793998735/P1059837_allegee-81_y57xxc",
+  "cover_ext": "jpg"
+ },
+ "pompiers-innenheim": {
+  "title": "Les pompiersd'Innenheim",
+  "tags": [
+   "Photographie",
+   "Reportage"
+  ],
+  "yr": "2025",
+  "hero": "https://res.cloudinary.com/deteat3at/image/upload/v1782343494/P1058175_ojg9sz.jpg",
+  "intro": [
+   "Pour marquer l'inauguration de leur section, les jeunes sapeurs-pompiers d'Innenheim ont réalisé un exercice d'extinction sur un feu contrôlé. Casques vissés, lances en main, ils ont démontré avec sérieux ce qu'une année d'entraînement leur avait appris.",
+   "Pech'tacom était présent pour capturer ces instants forts : la concentration avant l'exercice, les flammes que l'on dompte, et la fierté collective au moment des félicitations.",
+   "Un reportage qui immortalise le début d'un engagement, et donne à ces jeunes pompiers des images à la hauteur de leur investissement."
+  ],
+  "items": [
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1782343494/P1058175_ojg9sz.jpg",
+    "cls": "photo-vertical",
+    "alt": "Pompiers d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1782343490/P1058089_go7bct.jpg",
+    "cls": "photo-vertical",
+    "alt": "Pompiers d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1782343494/P1058213_or15hw.jpg",
+    "cls": "photo-vertical",
+    "alt": "Pompiers d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1782343486/P1058027_oih8u2.jpg",
+    "cls": "photo-vertical",
+    "alt": "Pompiers d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1782343485/P1058025_ehr3hs.jpg",
+    "cls": "photo-vertical",
+    "alt": "Pompiers d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1782343487/P1058036_t2calz.jpg",
+    "cls": "photo-vertical",
+    "alt": "Pompiers d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1782343491/P1058166_jd5iyl.jpg",
+    "cls": "photo-vertical",
+    "alt": "Pompiers d'Innenheim"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1782343489/P1058069_msnwc6.jpg",
+    "cls": "photo-vertical",
+    "alt": "Pompiers d'Innenheim"
+   },
+   {
+    "type": "video",
+    "src": [
+     "https://res.cloudinary.com/deteat3at/video/upload/v1784775553/V3_-_F_qvr3do.mp4"
+    ],
+    "poster": null,
+    "cls": "video-clip"
+   },
+   {
+    "type": "video",
+    "poster": null,
+    "src": [
+     "https://res.cloudinary.com/deteat3at/video/upload/v1784775553/V3_-_F_qvr3do.mp4"
+    ],
+    "cls": "video-clip"
+   },
+   {
+    "type": "video",
+    "src": [
+     "https://res.cloudinary.com/deteat3at/video/upload/v1784775557/V2_F_xfirbt.mp4"
+    ],
+    "poster": null,
+    "cls": "video-clip"
+   },
+   {
+    "type": "video",
+    "poster": null,
+    "src": [
+     "https://res.cloudinary.com/deteat3at/video/upload/v1784775557/V2_F_xfirbt.mp4"
+    ],
+    "cls": "video-clip"
+   },
+   {
+    "type": "video",
+    "src": [
+     "https://res.cloudinary.com/deteat3at/video/upload/v1784775536/V1_F_luy2bx.mp4"
+    ],
+    "poster": null,
+    "cls": "video-clip"
+   },
+   {
+    "type": "video",
+    "poster": null,
+    "src": [
+     "https://res.cloudinary.com/deteat3at/video/upload/v1784775536/V1_F_luy2bx.mp4"
+    ],
+    "cls": "video-clip"
+   }
+  ],
+  "cats": [
+   "photographie",
+   "video",
+   "drone"
+  ],
+  "cover": "https://res.cloudinary.com/deteat3at/image/upload/v1782343494/P1058175_ojg9sz.jpg",
+  "media": [
+   {
+    "kind": "image",
+    "id": "v1782343494/P1058175_ojg9sz",
+    "ext": "jpg",
+    "alt": "Pompiers d'Innenheim",
+    "r": 0.5607
+   },
+   {
+    "kind": "image",
+    "id": "v1782343490/P1058089_go7bct",
+    "ext": "jpg",
+    "alt": "Pompiers d'Innenheim",
+    "r": 0.5607
+   },
+   {
+    "kind": "image",
+    "id": "v1782343494/P1058213_or15hw",
+    "ext": "jpg",
+    "alt": "Pompiers d'Innenheim",
+    "r": 0.5607
+   },
+   {
+    "kind": "image",
+    "id": "v1782343486/P1058027_oih8u2",
+    "ext": "jpg",
+    "alt": "Pompiers d'Innenheim",
+    "r": 0.5607
+   },
+   {
+    "kind": "image",
+    "id": "v1782343485/P1058025_ehr3hs",
+    "ext": "jpg",
+    "alt": "Pompiers d'Innenheim",
+    "r": 0.5607
+   },
+   {
+    "kind": "image",
+    "id": "v1782343487/P1058036_t2calz",
+    "ext": "jpg",
+    "alt": "Pompiers d'Innenheim",
+    "r": 0.5607
+   },
+   {
+    "kind": "image",
+    "id": "v1782343491/P1058166_jd5iyl",
+    "ext": "jpg",
+    "alt": "Pompiers d'Innenheim",
+    "r": 0.5607
+   },
+   {
+    "kind": "image",
+    "id": "v1782343489/P1058069_msnwc6",
+    "ext": "jpg",
+    "alt": "Pompiers d'Innenheim",
+    "r": 0.5607
+   },
+   {
+    "kind": "video",
+    "id": "v1784775553/V3_-_F_qvr3do",
+    "ext": "mp4",
+    "alt": "",
+    "r": 0.5607
+   },
+   {
+    "kind": "video",
+    "id": "v1784775557/V2_F_xfirbt",
+    "ext": "mp4",
+    "alt": "",
+    "r": 0.5607
+   },
+   {
+    "kind": "video",
+    "id": "v1784775536/V1_F_luy2bx",
+    "ext": "mp4",
+    "alt": "",
+    "r": 0.5607
+   }
+  ],
+  "hero_id": "v1782343494/P1058175_ojg9sz",
+  "hero_ext": "jpg",
+  "cover_id": "v1782343494/P1058175_ojg9sz",
+  "cover_ext": "jpg"
+ },
+ "prestation-immobiliere": {
+  "title": "Prestation immobilière",
+  "tags": [
+   "Photographie",
+   "Drone",
+   "Vidéo"
+  ],
+  "yr": "2025",
+  "hero": "https://res.cloudinary.com/deteat3at/image/upload/v1778358006/P1002016_df6lb0.jpg",
+  "intro": [
+   "Dans l'immobilier, la première impression se joue en quelques secondes de scroll. Pech'tacom a développé une prestation complète associant photographie intérieure soignée, prises de vues aériennes par drone et visite vidéo fluide — pour que chaque bien se distingue dès le premier regard et suscite l'envie d'aller plus loin.",
+   "Du studio en cœur de Strasbourg à la maison avec jardin en périphérie, chaque mission est abordée avec le même soin : lumières maîtrisées, volumes mis en valeur, environnement extérieur capturé depuis les airs pour révéler ce que l'objectif au sol ne peut pas saisir. La vidéo vient ensuite tisser ces éléments en un récit fluide, comme une promenade guidée.",
+   "Résultat : des annonces plus percutantes, un temps de vente réduit et des acquéreurs qui arrivent aux visites déjà conquis. Un investissement visuel qui porte ses fruits bien au-delà du premier clic."
+  ],
+  "items": [
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778358006/P1002016_df6lb0.jpg",
+    "cls": "photo large",
+    "alt": "Prestation immobilière — vue aérienne drone"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778358006/P1002016_df6lb0.jpg",
+    "cls": "photo",
+    "alt": "Prestation immobilière — intérieur bien valorisé"
+   }
+  ],
+  "cats": [
+   "photographie",
+   "drone",
+   "video"
+  ],
+  "cover": "https://res.cloudinary.com/deteat3at/image/upload/v1778358006/P1002016_df6lb0.jpg",
+  "media": [
+   {
+    "kind": "image",
+    "id": "v1778358006/P1002016_df6lb0",
+    "ext": "jpg",
+    "alt": "Prestation immobilière — vue aérienne drone",
+    "r": 1.0
+   }
+  ],
+  "hero_id": "v1778358006/P1002016_df6lb0",
+  "hero_ext": "jpg",
+  "cover_id": "v1778358006/P1002016_df6lb0",
+  "cover_ext": "jpg"
+ },
+ "restaurant-mandala": {
+  "title": "Restaurant Mandala",
+  "tags": [
+   "Photographie",
+   "Réseaux sociaux"
+  ],
+  "yr": "2025",
+  "hero": "https://res.cloudinary.com/deteat3at/image/upload/v1778008696/P1001535_y1lenn.jpg",
+  "intro": [
+   "Le Restaurant Mandala, c'est une table généreuse où les couleurs explosent dans l'assiette autant que dans la déco. Pech'tacom a conçu un pack photo complet pour donner à cet univers vibrant la vitrine digitale qu'il méritait — des images qui font saliver et qui donnent envie de réserver avant même d'avoir fini de scroller.",
+   "Plats mis en scène avec soin, ambiance de salle capturée dans toute sa chaleur, détails de texture et de matière : chaque cliché a été pensé pour raconter la générosité de la cuisine du Mandala. La ligne éditoriale déployée sur les réseaux sociaux a ensuite prolongé ce travail visuel en rythme régulier et cohérent.",
+   "Comme l'équipe du restaurant l'a elle-même exprimé, « Pech'tacom a réalisé avec brio notre souhait d'améliorer notre présence sur les réseaux sociaux ». Une belle récolte, mûrie ensemble."
+  ],
+  "items": [
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778008696/P1001535_y1lenn.jpg",
+    "cls": "petite-photo",
+    "alt": "Restaurant Mandala"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778359136/P1001599_xjf2mi.jpg",
+    "cls": "petite-photo",
+    "alt": "Restaurant Mandala"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778008692/P1001463_qx5lku.jpg",
+    "cls": "petite-photo",
+    "alt": "Restaurant Mandala"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778008694/P1001461_ha51lk.jpg",
+    "cls": "petite-photo",
+    "alt": "Restaurant Mandala"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778008697/P1001501_psfnil.jpg",
+    "cls": "photo-vertical",
+    "alt": "Restaurant Mandala"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778008696/P1001468_pa50za.jpg",
+    "cls": "photo-vertical",
+    "alt": "Restaurant Mandala"
+   }
+  ],
+  "cats": [
+   "photographie",
+   "reseaux-sociaux"
+  ],
+  "cover": "https://res.cloudinary.com/deteat3at/image/upload/v1778008696/P1001535_y1lenn.jpg",
+  "media": [
+   {
+    "kind": "image",
+    "id": "v1778008696/P1001535_y1lenn",
+    "ext": "jpg",
+    "alt": "Restaurant Mandala",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1778359136/P1001599_xjf2mi",
+    "ext": "jpg",
+    "alt": "Restaurant Mandala",
+    "r": 1.3333
+   },
+   {
+    "kind": "image",
+    "id": "v1778008692/P1001463_qx5lku",
+    "ext": "jpg",
+    "alt": "Restaurant Mandala",
+    "r": 1.3333
+   },
+   {
+    "kind": "image",
+    "id": "v1778008694/P1001461_ha51lk",
+    "ext": "jpg",
+    "alt": "Restaurant Mandala",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1778008697/P1001501_psfnil",
+    "ext": "jpg",
+    "alt": "Restaurant Mandala",
+    "r": 0.75
+   },
+   {
+    "kind": "image",
+    "id": "v1778008696/P1001468_pa50za",
+    "ext": "jpg",
+    "alt": "Restaurant Mandala",
+    "r": 0.75
+   }
+  ],
+  "hero_id": "v1778008696/P1001535_y1lenn",
+  "hero_ext": "jpg",
+  "cover_id": "v1778008696/P1001535_y1lenn",
+  "cover_ext": "jpg"
+ },
+ "virtual-room": {
+  "title": "Virtual Room",
+  "tags": [
+   "Photo",
+   "Réseaux sociaux"
+  ],
+  "yr": "2025",
+  "hero": "https://res.cloudinary.com/deteat3at/image/upload/v1778357819/P1002053_qywzar.jpg",
+  "intro": [
+   "Virtual Room propose une expérience d'escape game nouvelle génération à Strasbourg. Pour les aider à communiquer sur leurs univers immersifs, Pech'tacom a réalisé une série de prises de vue et de contenus pensés pour les réseaux sociaux.",
+   "L'enjeu : capturer l'atmosphère unique de chaque salle sans en dévoiler les secrets. Des photos qui donnent envie sans tout montrer — la tension, la lumière, l'urgence du jeu.",
+   "Résultat : des visuels forts et cohérents, prêts à être déclinés sur Instagram, les stories et les supports de communication de l'établissement."
+  ],
+  "items": [
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778358006/P1002016_df6lb0.jpg",
+    "cls": "petite-photo",
+    "alt": "Virtual Room"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778357819/P1002053_qywzar.jpg",
+    "cls": "photo-4-3",
+    "alt": "Virtual Room"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778008915/P1002103_m2yame.jpg",
+    "cls": "photo-4-3",
+    "alt": "Virtual Room"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778008913/P1001961_pdhyp4.jpg",
+    "cls": "photo-4-3",
+    "alt": "Virtual Room"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778008908/P1002016_fjnupx.jpg",
+    "cls": "photo-4-3",
+    "alt": "Virtual Room"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778008912/P1001799_xs0jql.jpg",
+    "cls": "photo-4-3",
+    "alt": "Virtual Room"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778357797/P1002199_tjsiun.jpg",
+    "cls": "photo-vertical",
+    "alt": "Virtual Room"
+   },
+   {
+    "type": "img",
+    "src": "https://res.cloudinary.com/deteat3at/image/upload/v1778357809/P1001966_zzzxdd.jpg",
+    "cls": "photo-4-3",
+    "alt": "Virtual Room"
+   }
+  ],
+  "cats": [
+   "photographie"
+  ],
+  "cover": "https://res.cloudinary.com/deteat3at/image/upload/v1778357819/P1002053_qywzar.jpg",
+  "media": [
+   {
+    "kind": "image",
+    "id": "v1778358006/P1002016_df6lb0",
+    "ext": "jpg",
+    "alt": "Virtual Room",
+    "r": 1.0
+   },
+   {
+    "kind": "image",
+    "id": "v1778357819/P1002053_qywzar",
+    "ext": "jpg",
+    "alt": "Virtual Room",
+    "r": 1.7647
+   },
+   {
+    "kind": "image",
+    "id": "v1778008915/P1002103_m2yame",
+    "ext": "jpg",
+    "alt": "Virtual Room",
+    "r": 1.7647
+   },
+   {
+    "kind": "image",
+    "id": "v1778008913/P1001961_pdhyp4",
+    "ext": "jpg",
+    "alt": "Virtual Room",
+    "r": 1.7647
+   },
+   {
+    "kind": "image",
+    "id": "v1778008908/P1002016_fjnupx",
+    "ext": "jpg",
+    "alt": "Virtual Room",
+    "r": 1.7647
+   },
+   {
+    "kind": "image",
+    "id": "v1778008912/P1001799_xs0jql",
+    "ext": "jpg",
+    "alt": "Virtual Room",
+    "r": 1.8182
+   },
+   {
+    "kind": "image",
+    "id": "v1778357797/P1002199_tjsiun",
+    "ext": "jpg",
+    "alt": "Virtual Room",
+    "r": 0.5607
+   },
+   {
+    "kind": "image",
+    "id": "v1778357809/P1001966_zzzxdd",
+    "ext": "jpg",
+    "alt": "Virtual Room",
+    "r": 1.7647
+   }
+  ],
+  "hero_id": "v1778357819/P1002053_qywzar",
+  "hero_ext": "jpg",
+  "cover_id": "v1778357819/P1002053_qywzar",
+  "cover_ext": "jpg"
+ }
+}
