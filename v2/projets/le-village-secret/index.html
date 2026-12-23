@@ -5,59 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <meta name="robots" content="noindex, nofollow">
-  <title>Le Village Secret · Pech&#x27;tacom</title>
+  <title>Le Village Secret – Pech&#x27;tacom</title>
   <meta name="description" content="Reportage photo d&#x27;un lieu caché, pour le faire découvrir sans le dénaturer.">
   <link rel="icon" href="/assets/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+  <link rel="preload" href="/v2/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/v2/assets/fonts/mazzard-semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/v2/assets/site.css">
+  <script>(function(h){h.classList.add('js');try{if(localStorage.getItem('pt-theme')==='sombre')h.dataset.theme='sombre'}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('arrivee');try{if(sessionStorage.getItem('pt-zoom')==='1'){sessionStorage.removeItem('pt-zoom');if(/\/projets\/$/.test(location.pathname))h.classList.add('zoom-actif')}}catch(e){}addEventListener('pagereveal',function(e){if(!e.viewTransition)return;h.classList.add('vt');var a=window.navigation&&navigation.activation;if(a&&a.navigationType==='traverse'){h.classList.add('retour');e.viewTransition.finished.then(function(){h.classList.remove('retour')})}})})(document.documentElement)</script>
+  <link rel="preconnect" href="https://res.cloudinary.com/deteat3at">
 </head>
-<body class="p-projet">
+<body class="p-projet" data-base="/v2"><div class="progression-lecture" aria-hidden="true"><span></span></div>
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<header class="entete">
-  <a class="logo" href="/v2/"><img src="/assets/LOGO COULEURS.png" alt="Pech'tacom, retour à l'accueil" width="120" height="60"></a>
-  <nav aria-label="Menu principal">
-    <a href="/v2/projets/" aria-current="page">Projets</a>
+<header class="entete entete-sur-image">
+  <a class="logo" href="/v2/"><img src="/v2/assets/logos/logo-degrade.webp" alt="Pech'tacom, accueil" width="64" height="64"></a>
+  <nav class="nav-principale" aria-label="Menu principal">
+    <a href="/v2/projets/" data-zoom aria-current="page">Projets</a>
     <a href="/v2/equipe/">L'équipe</a>
-    <a class="btn btn-entete" href="/v2/devis/">Demander un devis</a>
   </nav>
+  <div class="outils">
+    <div class="recherche" role="search">
+      <button type="button" class="icone btn-recherche" aria-expanded="false" aria-controls="zone-recherche" aria-label="Rechercher sur le site"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <div class="zone-recherche" id="zone-recherche" hidden>
+        <span class="loupe-champ" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <label class="sr" for="q">Rechercher un projet, un service ou une ville</label>
+        <input id="q" type="search" placeholder="Projet, service, ville…" autocomplete="off" aria-describedby="aide-recherche">
+        <button type="button" class="icone fermer-recherche" aria-label="Fermer la recherche"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <p class="sr" id="aide-recherche">Les résultats s'affichent sous le champ pendant la saisie.</p>
+        <ul class="resultats" aria-live="polite"></ul>
+      </div>
+    </div>
+    <button type="button" class="icone btn-theme" aria-pressed="false" aria-label="Mode sombre"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="i-lune"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="i-soleil"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <a class="btn btn-entete" href="/v2/devis/">Demander un devis</a>
+    <button type="button" class="icone btn-menu" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
 </header>
+<div class="menu-mobile" id="menu-mobile" hidden>
+  <nav aria-label="Menu mobile">
+    <a href="/v2/">Accueil</a>
+    <a href="/v2/projets/" data-zoom>Projets</a>
+    <a href="/v2/equipe/">L'équipe</a>
+    <a href="/v2/devis/">Demander un devis</a>
+  </nav>
+  <button type="button" class="btn-theme btn-theme-texte" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="i-lune"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="i-soleil"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Mode sombre</span></button>
+  <p><span class="email "><a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a><button type="button" class="copier" data-copier="contact@pechtacom.fr"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copier</span></button></span></p>
+</div>
 <main id="contenu">
 
 <article class="projet">
-  <header class="projet-tete">
-    <p class="retour"><a class="lien-simple" href="/v2/projets/">Tous les projets</a></p>
-    <h1>Le Village Secret</h1>
-    <p class="chapo">Reportage photo d&#x27;un lieu caché, pour le faire découvrir sans le dénaturer.</p>
+  <header class="projet-une">
+    <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566882/P1012592_h4r8eb.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566882/P1012592_h4r8eb.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566882/P1012592_h4r8eb.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566882/P1012592_h4r8eb.jpg 1600w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2400/v1779566882/P1012592_h4r8eb.jpg 2400w" sizes="100vw" alt="" width="1600" height="1000" fetchpriority="high">
+    <div class="projet-une-voile" aria-hidden="true"></div>
+    <div class="projet-une-texte">
+      <p data-entree style="--d:1"><a class="lien-clair" href="/v2/projets/" data-zoom>Tous les projets</a></p>
+      <h1 data-entree style="--d:2">Le Village Secret</h1>
+      <p class="projet-services" data-entree style="--d:3">Photo, 2025</p>
+    </div>
   </header>
-  <figure class="projet-une"><img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566882/P1012592_h4r8eb.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566882/P1012592_h4r8eb.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566882/P1012592_h4r8eb.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566882/P1012592_h4r8eb.jpg 1600w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2400/v1779566882/P1012592_h4r8eb.jpg 2400w" sizes="100vw" alt="Photo principale du projet Le Village Secret" width="1600" height="1000"></figure>
   <div class="projet-corps">
-    <dl class="infos"><div><dt>Prestations</dt><dd>Photo</dd></div><div><dt>Client</dt><dd>Lieu atypique</dd></div><div><dt>Lieu</dt><dd>Strasbourg</dd></div><div><dt>Année</dt><dd>2025</dd></div></dl>
-    <div class="texte"><p>Le Village Secret est un lieu atypique, un peu caché, que l&#x27;on découvre souvent par hasard.</p><p>Nous l&#x27;avons photographié tel qu&#x27;il est : ses ruelles, ses matières et ses lumières. Le but était de donner envie de venir sans transformer l&#x27;endroit.</p></div>
+    <dl class="infos" data-entree style="--d:4"><div><dt>Prestations</dt><dd>Photo</dd></div><div><dt>Client</dt><dd>Lieu atypique</dd></div><div><dt>Lieu</dt><dd>Strasbourg</dd></div><div><dt>Date</dt><dd>2025</dd></div></dl>
+    <div class="texte" data-entree style="--d:5"><p class="chapo">Reportage photo d&#x27;un lieu caché, pour le faire découvrir sans le dénaturer.</p><p>Le Village Secret est un lieu atypique, un peu caché, que l&#x27;on découvre souvent par hasard.</p><p>Nous l&#x27;avons photographié tel qu&#x27;il est : ses ruelles, ses matières et ses lumières. Le but était de donner envie de venir sans transformer l&#x27;endroit.</p></div>
   </div>
   <section aria-labelledby="t-galerie" class="projet-galerie">
     <h2 id="t-galerie">Ce que nous avons livré</h2>
-    <ul class="galerie"><li style="--r:0.6667"><button type="button" class="media" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566885/P1012735_zaqvt5.jpg" aria-label="Agrandir : Le Village Secret, photo 1 sur 6">
-  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566885/P1012735_zaqvt5.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1779566885/P1012735_zaqvt5.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566885/P1012735_zaqvt5.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566885/P1012735_zaqvt5.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566885/P1012735_zaqvt5.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Le Village Secret, photo 1 sur 6" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566884/P1012721_vrzotk.jpg" aria-label="Agrandir : Le Village Secret, photo 2 sur 6">
-  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566884/P1012721_vrzotk.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1779566884/P1012721_vrzotk.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566884/P1012721_vrzotk.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566884/P1012721_vrzotk.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566884/P1012721_vrzotk.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Le Village Secret, photo 2 sur 6" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566887/P1012765_t8xxv5.jpg" aria-label="Agrandir : Le Village Secret, photo 3 sur 6">
-  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566887/P1012765_t8xxv5.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1779566887/P1012765_t8xxv5.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566887/P1012765_t8xxv5.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566887/P1012765_t8xxv5.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566887/P1012765_t8xxv5.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Le Village Secret, photo 3 sur 6" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566888/P1012910_mzdqwx.jpg" aria-label="Agrandir : Le Village Secret, photo 4 sur 6">
-  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566888/P1012910_mzdqwx.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1779566888/P1012910_mzdqwx.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566888/P1012910_mzdqwx.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566888/P1012910_mzdqwx.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566888/P1012910_mzdqwx.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Le Village Secret, photo 4 sur 6" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566888/P1012888_flrfa7.jpg" aria-label="Agrandir : Le Village Secret, photo 5 sur 6">
-  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566888/P1012888_flrfa7.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1779566888/P1012888_flrfa7.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566888/P1012888_flrfa7.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566888/P1012888_flrfa7.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566888/P1012888_flrfa7.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Le Village Secret, photo 5 sur 6" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566892/P1012757_y6odpb.jpg" aria-label="Agrandir : Le Village Secret, photo 6 sur 6">
+    <ul class="galerie"><li style="--r:0.6667"><button type="button" class="media attente" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566885/P1012735_zaqvt5.jpg" aria-label="Agrandir : Le Village Secret, photo 1 sur 6">
+  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566885/P1012735_zaqvt5.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1779566885/P1012735_zaqvt5.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566885/P1012735_zaqvt5.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566885/P1012735_zaqvt5.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566885/P1012735_zaqvt5.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Le Village Secret, photo 1 sur 6" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media attente" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566884/P1012721_vrzotk.jpg" aria-label="Agrandir : Le Village Secret, photo 2 sur 6">
+  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566884/P1012721_vrzotk.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1779566884/P1012721_vrzotk.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566884/P1012721_vrzotk.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566884/P1012721_vrzotk.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566884/P1012721_vrzotk.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Le Village Secret, photo 2 sur 6" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media attente" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566887/P1012765_t8xxv5.jpg" aria-label="Agrandir : Le Village Secret, photo 3 sur 6">
+  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566887/P1012765_t8xxv5.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1779566887/P1012765_t8xxv5.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566887/P1012765_t8xxv5.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566887/P1012765_t8xxv5.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566887/P1012765_t8xxv5.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Le Village Secret, photo 3 sur 6" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media attente" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566888/P1012910_mzdqwx.jpg" aria-label="Agrandir : Le Village Secret, photo 4 sur 6">
+  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566888/P1012910_mzdqwx.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1779566888/P1012910_mzdqwx.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566888/P1012910_mzdqwx.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566888/P1012910_mzdqwx.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566888/P1012910_mzdqwx.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Le Village Secret, photo 4 sur 6" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media attente" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566888/P1012888_flrfa7.jpg" aria-label="Agrandir : Le Village Secret, photo 5 sur 6">
+  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566888/P1012888_flrfa7.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1779566888/P1012888_flrfa7.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566888/P1012888_flrfa7.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566888/P1012888_flrfa7.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566888/P1012888_flrfa7.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Le Village Secret, photo 5 sur 6" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media attente" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1779566892/P1012757_y6odpb.jpg" aria-label="Agrandir : Le Village Secret, photo 6 sur 6">
   <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566892/P1012757_y6odpb.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1779566892/P1012757_y6odpb.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1779566892/P1012757_y6odpb.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1779566892/P1012757_y6odpb.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1779566892/P1012757_y6odpb.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Le Village Secret, photo 6 sur 6" loading="lazy"></button></li></ul>
   </section>
-  <p class="suivant">Projet suivant&nbsp;: <a href="/v2/projets/bomb-squad/">Bomb Squad</a></p>
+  <a class="suivant" href="/v2/projets/bomb-squad/">
+    <span class="cadre attente"><img src="https://res.cloudinary.com/deteat3at/image/upload/c_fill,ar_21:9,g_auto,f_auto,q_auto,w_1200/v1780146758/P1013185_wkhe10.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/c_fill,ar_21:9,g_auto,f_auto,q_auto,w_800/v1780146758/P1013185_wkhe10.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/c_fill,ar_21:9,g_auto,f_auto,q_auto,w_1200/v1780146758/P1013185_wkhe10.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/c_fill,ar_21:9,g_auto,f_auto,q_auto,w_1800/v1780146758/P1013185_wkhe10.jpg 1800w" sizes="100vw" alt="" loading="lazy" width="1200" height="514"></span>
+    <span class="suivant-texte"><span>Projet suivant</span><strong>Bomb Squad</strong></span>
+  </a>
 </article>
-<section class="fin">
-  <h2>Un projet comme celui-ci ?</h2>
+<section class="fin" aria-labelledby="t-fin">
+  <img class="fin-logo" src="/v2/assets/logos/logo-degrade.webp" alt="" width="96" height="96" loading="lazy">
+  <h2 id="t-fin">Un projet comme celui-ci ?</h2>
   <p>Répondez à 4 questions, on vous envoie un devis gratuit.</p>
   <p><a class="btn" href="/v2/devis/">Demander un devis</a></p>
-  <p class="petit">Vous préférez écrire&nbsp;? <a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a></p>
+  <p class="petit">Vous préférez écrire&nbsp;? <span class="email "><a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a><button type="button" class="copier" data-copier="contact@pechtacom.fr"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copier</span></button></span></p>
 </section>
 <dialog class="visionneuse" id="visionneuse" aria-label="Visionneuse">
   <div class="v-media"></div>
-  <button type="button" class="v-btn v-fermer" aria-label="Fermer">✕</button>
+  <button type="button" class="v-btn v-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <button type="button" class="v-btn v-prec" aria-label="Précédent">‹</button>
   <button type="button" class="v-btn v-suiv" aria-label="Suivant">›</button>
   <p class="v-compteur" aria-live="polite"></p>
@@ -65,14 +97,29 @@
 </main>
 <footer class="pied">
   <div class="pied-in">
-    <img src="/assets/LOGO COULEURS.png" alt="Pech'tacom" width="110" height="55">
-    <p>Photo, vidéo et graphisme à Strasbourg et dans le Bas-Rhin.</p>
-    <p><a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a></p>
-    <ul class="reseaux"><li><a href="https://www.instagram.com/pechtacom/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/company/pech-tacom/" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://www.facebook.com/profile.php?id=61560342137131" rel="noopener" target="_blank">Facebook</a></li></ul>
-    <p class="petit">© 2026 Pech'tacom</p>
+    <div>
+      <img src="/v2/assets/logos/logo-blanc.webp" alt="Pech'tacom" width="140" height="78" loading="lazy">
+      <p>Photo, vidéo et graphisme à Strasbourg et dans le Bas-Rhin.</p>
+    </div>
+    <div>
+      <p class="pied-titre">Nous écrire</p>
+      <p><span class="email email-clair"><a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a><button type="button" class="copier" data-copier="contact@pechtacom.fr"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copier</span></button></span></p>
+      <ul class="reseaux"><li><a href="https://www.instagram.com/pechtacom/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/company/pech-tacom/" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://www.facebook.com/profile.php?id=61560342137131" rel="noopener" target="_blank">Facebook</a></li></ul>
+    </div>
+    <div>
+      <p class="pied-titre">Le site</p>
+      <ul class="liens-pied">
+        <li><a href="/v2/projets/" data-zoom>Projets</a></li>
+        <li><a href="/v2/equipe/">L'équipe</a></li>
+        <li><a href="/v2/devis/">Demander un devis</a></li>
+      </ul>
+    </div>
   </div>
+  <p class="pied-bas">© 2026 Pech'tacom. Site mis à jour le 23 décembre 2026. Ce site n'utilise pas de cookies de suivi.</p>
 </footer>
 <div class="cta-mobile"><a class="btn" href="/v2/devis/">Demander un devis</a></div>
+<a class="haut" href="#" aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p class="annonce sr" aria-live="polite"></p>
 <script src="/v2/assets/site.js" defer></script>
 </body>
 </html>

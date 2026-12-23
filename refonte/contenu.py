@@ -29,7 +29,7 @@ FILTRES = [
 
 PROJETS = {
     "octobre-rose-innenheim": dict(
-        titre="Octobre Rose · Marche nocturne d'Innenheim", court="Octobre Rose à Innenheim",
+        titre="Octobre Rose – Marche nocturne d'Innenheim", court="Octobre Rose à Innenheim",
         resume="Reportage photo de la marche nocturne d'Innenheim, dont nous étions partenaires.",
         client="Événement associatif", lieu="Innenheim", annee="2026", mois="Septembre 2026",
         services=["Photo"], cats=["photographie"],
@@ -38,7 +38,7 @@ PROJETS = {
             "Nous avons photographié la soirée du début à la fin : le stand et ses goodies vendus pour la cause, les groupes de marcheurs, les bénévoles qui sécurisaient le parcours et les arbres éclairés en rose au bord de l'étang.",
         ]),
     "croec": dict(
-        titre="CROEC · Success Golf Cup", court="CROEC · Success Golf Cup",
+        titre="CROEC – Success Golf Cup", court="CROEC – Success Golf Cup",
         resume="Photos et vidéo de la journée golf annuelle de l'Ordre des experts-comptables.",
         client="Ordre professionnel", lieu=None, annee="2026",
         services=["Photo", "Vidéo"], cats=["photographie", "video"],
@@ -131,9 +131,9 @@ PROJETS = {
 
 # Équipe (textes tirés de la page « À propos » actuelle, raccourcis).
 EQUIPE = [
-    dict(nom="Tim", role="Photographe et vidéaste", photo="/assets/tim.jpg",
+    dict(nom="Tim", role="Photographe et vidéaste", photo="/assets/equipe/tim.webp",
          bio="Autodidacte, formé au montage vidéo. Il fait les prises de vues, les tournages et le montage. Il aime raconter une histoire en images."),
-    dict(nom="Chloé", role="Directrice artistique", photo="/assets/chloe.jpg",
+    dict(nom="Chloé", role="Directrice artistique", photo="/assets/equipe/chloe.webp",
          bio="Diplômée d'e-artsup. Elle crée les logos, les affiches et les visuels pour les réseaux sociaux. Elle a travaillé dans une agence de communication et sur des projets avec les pompiers d'Innenheim et un cirque."),
 ]
 

@@ -5,58 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <meta name="robots" content="noindex, nofollow">
-  <title>Bomb Squad · Pech&#x27;tacom</title>
+  <title>Bomb Squad – Pech&#x27;tacom</title>
   <meta name="description" content="Photos et vidéos d&#x27;un escape game à Strasbourg, pour son site et ses réseaux.">
   <link rel="icon" href="/assets/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+  <link rel="preload" href="/v2/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/v2/assets/fonts/mazzard-semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/v2/assets/site.css">
+  <script>(function(h){h.classList.add('js');try{if(localStorage.getItem('pt-theme')==='sombre')h.dataset.theme='sombre'}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('arrivee');try{if(sessionStorage.getItem('pt-zoom')==='1'){sessionStorage.removeItem('pt-zoom');if(/\/projets\/$/.test(location.pathname))h.classList.add('zoom-actif')}}catch(e){}addEventListener('pagereveal',function(e){if(!e.viewTransition)return;h.classList.add('vt');var a=window.navigation&&navigation.activation;if(a&&a.navigationType==='traverse'){h.classList.add('retour');e.viewTransition.finished.then(function(){h.classList.remove('retour')})}})})(document.documentElement)</script>
+  <link rel="preconnect" href="https://res.cloudinary.com/deteat3at">
 </head>
-<body class="p-projet">
+<body class="p-projet" data-base="/v2"><div class="progression-lecture" aria-hidden="true"><span></span></div>
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<header class="entete">
-  <a class="logo" href="/v2/"><img src="/assets/LOGO COULEURS.png" alt="Pech'tacom, retour à l'accueil" width="120" height="60"></a>
-  <nav aria-label="Menu principal">
-    <a href="/v2/projets/" aria-current="page">Projets</a>
+<header class="entete entete-sur-image">
+  <a class="logo" href="/v2/"><img src="/v2/assets/logos/logo-degrade.webp" alt="Pech'tacom, accueil" width="64" height="64"></a>
+  <nav class="nav-principale" aria-label="Menu principal">
+    <a href="/v2/projets/" data-zoom aria-current="page">Projets</a>
     <a href="/v2/equipe/">L'équipe</a>
-    <a class="btn btn-entete" href="/v2/devis/">Demander un devis</a>
   </nav>
+  <div class="outils">
+    <div class="recherche" role="search">
+      <button type="button" class="icone btn-recherche" aria-expanded="false" aria-controls="zone-recherche" aria-label="Rechercher sur le site"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <div class="zone-recherche" id="zone-recherche" hidden>
+        <span class="loupe-champ" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <label class="sr" for="q">Rechercher un projet, un service ou une ville</label>
+        <input id="q" type="search" placeholder="Projet, service, ville…" autocomplete="off" aria-describedby="aide-recherche">
+        <button type="button" class="icone fermer-recherche" aria-label="Fermer la recherche"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <p class="sr" id="aide-recherche">Les résultats s'affichent sous le champ pendant la saisie.</p>
+        <ul class="resultats" aria-live="polite"></ul>
+      </div>
+    </div>
+    <button type="button" class="icone btn-theme" aria-pressed="false" aria-label="Mode sombre"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="i-lune"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="i-soleil"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <a class="btn btn-entete" href="/v2/devis/">Demander un devis</a>
+    <button type="button" class="icone btn-menu" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
 </header>
+<div class="menu-mobile" id="menu-mobile" hidden>
+  <nav aria-label="Menu mobile">
+    <a href="/v2/">Accueil</a>
+    <a href="/v2/projets/" data-zoom>Projets</a>
+    <a href="/v2/equipe/">L'équipe</a>
+    <a href="/v2/devis/">Demander un devis</a>
+  </nav>
+  <button type="button" class="btn-theme btn-theme-texte" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="i-lune"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="i-soleil"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Mode sombre</span></button>
+  <p><span class="email "><a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a><button type="button" class="copier" data-copier="contact@pechtacom.fr"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copier</span></button></span></p>
+</div>
 <main id="contenu">
 
 <article class="projet">
-  <header class="projet-tete">
-    <p class="retour"><a class="lien-simple" href="/v2/projets/">Tous les projets</a></p>
-    <h1>Bomb Squad</h1>
-    <p class="chapo">Photos et vidéos d&#x27;un escape game à Strasbourg, pour son site et ses réseaux.</p>
+  <header class="projet-une">
+    <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146758/P1013185_wkhe10.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146758/P1013185_wkhe10.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146758/P1013185_wkhe10.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146758/P1013185_wkhe10.jpg 1600w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2400/v1780146758/P1013185_wkhe10.jpg 2400w" sizes="100vw" alt="" width="1600" height="1000" fetchpriority="high">
+    <div class="projet-une-voile" aria-hidden="true"></div>
+    <div class="projet-une-texte">
+      <p data-entree style="--d:1"><a class="lien-clair" href="/v2/projets/" data-zoom>Tous les projets</a></p>
+      <h1 data-entree style="--d:2">Bomb Squad</h1>
+      <p class="projet-services" data-entree style="--d:3">Photo, Vidéo, 2026</p>
+    </div>
   </header>
-  <figure class="projet-une"><img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146758/P1013185_wkhe10.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146758/P1013185_wkhe10.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146758/P1013185_wkhe10.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146758/P1013185_wkhe10.jpg 1600w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2400/v1780146758/P1013185_wkhe10.jpg 2400w" sizes="100vw" alt="Photo principale du projet Bomb Squad" width="1600" height="1000"></figure>
   <div class="projet-corps">
-    <dl class="infos"><div><dt>Prestations</dt><dd>Photo, Vidéo</dd></div><div><dt>Client</dt><dd>Escape game</dd></div><div><dt>Lieu</dt><dd>Strasbourg</dd></div><div><dt>Année</dt><dd>2026</dd></div></dl>
-    <div class="texte"><p>Bomb Squad est un escape game du centre de Strasbourg, près de l&#x27;arrêt de tram Broglie. Les joueurs ont un temps limité pour réussir leur mission.</p><p>Nous avons photographié et filmé les décors et les joueurs comme dans un film, sans révéler les énigmes. Bomb Squad utilise ces images sur son site, ses réseaux sociaux et ses supports imprimés.</p></div>
+    <dl class="infos" data-entree style="--d:4"><div><dt>Prestations</dt><dd>Photo, Vidéo</dd></div><div><dt>Client</dt><dd>Escape game</dd></div><div><dt>Lieu</dt><dd>Strasbourg</dd></div><div><dt>Date</dt><dd>2026</dd></div></dl>
+    <div class="texte" data-entree style="--d:5"><p class="chapo">Photos et vidéos d&#x27;un escape game à Strasbourg, pour son site et ses réseaux.</p><p>Bomb Squad est un escape game du centre de Strasbourg, près de l&#x27;arrêt de tram Broglie. Les joueurs ont un temps limité pour réussir leur mission.</p><p>Nous avons photographié et filmé les décors et les joueurs comme dans un film, sans révéler les énigmes. Bomb Squad utilise ces images sur son site, ses réseaux sociaux et ses supports imprimés.</p></div>
   </div>
   <section aria-labelledby="t-galerie" class="projet-galerie">
     <h2 id="t-galerie">Ce que nous avons livré</h2>
-    <ul class="galerie"><li style="--r:0.6667"><button type="button" class="media" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1780146777/P1023548_hdjdyu.jpg" aria-label="Agrandir : Bomb Squad, photo 1 sur 5">
-  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146777/P1023548_hdjdyu.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1780146777/P1023548_hdjdyu.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146777/P1023548_hdjdyu.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146777/P1023548_hdjdyu.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146777/P1023548_hdjdyu.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Bomb Squad, photo 1 sur 5" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1780146746/P1013246_biol0i.jpg" aria-label="Agrandir : Bomb Squad, photo 2 sur 5">
-  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146746/P1013246_biol0i.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1780146746/P1013246_biol0i.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146746/P1013246_biol0i.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146746/P1013246_biol0i.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146746/P1013246_biol0i.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Bomb Squad, photo 2 sur 5" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1780146757/P1013373_hiogzs.jpg" aria-label="Agrandir : Bomb Squad, photo 3 sur 5">
-  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146757/P1013373_hiogzs.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1780146757/P1013373_hiogzs.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146757/P1013373_hiogzs.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146757/P1013373_hiogzs.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146757/P1013373_hiogzs.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Bomb Squad, photo 3 sur 5" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1780146754/P1013346_yk2hvm.jpg" aria-label="Agrandir : Bomb Squad, photo 4 sur 5">
-  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146754/P1013346_yk2hvm.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1780146754/P1013346_yk2hvm.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146754/P1013346_yk2hvm.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146754/P1013346_yk2hvm.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146754/P1013346_yk2hvm.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Bomb Squad, photo 4 sur 5" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1780146754/P1013284_nzfxzc.jpg" aria-label="Agrandir : Bomb Squad, photo 5 sur 5">
+    <ul class="galerie"><li style="--r:0.6667"><button type="button" class="media attente" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1780146777/P1023548_hdjdyu.jpg" aria-label="Agrandir : Bomb Squad, photo 1 sur 5">
+  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146777/P1023548_hdjdyu.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1780146777/P1023548_hdjdyu.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146777/P1023548_hdjdyu.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146777/P1023548_hdjdyu.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146777/P1023548_hdjdyu.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Bomb Squad, photo 1 sur 5" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media attente" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1780146746/P1013246_biol0i.jpg" aria-label="Agrandir : Bomb Squad, photo 2 sur 5">
+  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146746/P1013246_biol0i.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1780146746/P1013246_biol0i.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146746/P1013246_biol0i.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146746/P1013246_biol0i.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146746/P1013246_biol0i.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Bomb Squad, photo 2 sur 5" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media attente" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1780146757/P1013373_hiogzs.jpg" aria-label="Agrandir : Bomb Squad, photo 3 sur 5">
+  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146757/P1013373_hiogzs.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1780146757/P1013373_hiogzs.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146757/P1013373_hiogzs.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146757/P1013373_hiogzs.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146757/P1013373_hiogzs.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Bomb Squad, photo 3 sur 5" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media attente" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1780146754/P1013346_yk2hvm.jpg" aria-label="Agrandir : Bomb Squad, photo 4 sur 5">
+  <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146754/P1013346_yk2hvm.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1780146754/P1013346_yk2hvm.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146754/P1013346_yk2hvm.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146754/P1013346_yk2hvm.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146754/P1013346_yk2hvm.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Bomb Squad, photo 4 sur 5" loading="lazy"></button></li><li style="--r:0.6667"><button type="button" class="media attente" data-type="image" data-src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_2000/v1780146754/P1013284_nzfxzc.jpg" aria-label="Agrandir : Bomb Squad, photo 5 sur 5">
   <img src="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146754/P1013284_nzfxzc.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_480/v1780146754/P1013284_nzfxzc.jpg 480w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_800/v1780146754/P1013284_nzfxzc.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1200/v1780146754/P1013284_nzfxzc.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_1600/v1780146754/P1013284_nzfxzc.jpg 1600w" sizes="(max-width: 768px) 70vw, 35vw" alt="Bomb Squad, photo 5 sur 5" loading="lazy"></button></li></ul>
   </section>
-  <p class="suivant">Projet suivant&nbsp;: <a href="/v2/projets/ateliere-spa/">L&#x27;Atelière SPA</a></p>
+  <a class="suivant" href="/v2/projets/ateliere-spa/">
+    <span class="cadre attente"><img src="https://res.cloudinary.com/deteat3at/image/upload/c_fill,ar_21:9,g_auto,f_auto,q_auto,w_1200/v1780766916/P1045870_uwpfpw.jpg" srcset="https://res.cloudinary.com/deteat3at/image/upload/c_fill,ar_21:9,g_auto,f_auto,q_auto,w_800/v1780766916/P1045870_uwpfpw.jpg 800w, https://res.cloudinary.com/deteat3at/image/upload/c_fill,ar_21:9,g_auto,f_auto,q_auto,w_1200/v1780766916/P1045870_uwpfpw.jpg 1200w, https://res.cloudinary.com/deteat3at/image/upload/c_fill,ar_21:9,g_auto,f_auto,q_auto,w_1800/v1780766916/P1045870_uwpfpw.jpg 1800w" sizes="100vw" alt="" loading="lazy" width="1200" height="514"></span>
+    <span class="suivant-texte"><span>Projet suivant</span><strong>L&#x27;Atelière SPA</strong></span>
+  </a>
 </article>
-<section class="fin">
-  <h2>Un projet comme celui-ci ?</h2>
+<section class="fin" aria-labelledby="t-fin">
+  <img class="fin-logo" src="/v2/assets/logos/logo-degrade.webp" alt="" width="96" height="96" loading="lazy">
+  <h2 id="t-fin">Un projet comme celui-ci ?</h2>
   <p>Répondez à 4 questions, on vous envoie un devis gratuit.</p>
   <p><a class="btn" href="/v2/devis/">Demander un devis</a></p>
-  <p class="petit">Vous préférez écrire&nbsp;? <a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a></p>
+  <p class="petit">Vous préférez écrire&nbsp;? <span class="email "><a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a><button type="button" class="copier" data-copier="contact@pechtacom.fr"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copier</span></button></span></p>
 </section>
 <dialog class="visionneuse" id="visionneuse" aria-label="Visionneuse">
   <div class="v-media"></div>
-  <button type="button" class="v-btn v-fermer" aria-label="Fermer">✕</button>
+  <button type="button" class="v-btn v-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <button type="button" class="v-btn v-prec" aria-label="Précédent">‹</button>
   <button type="button" class="v-btn v-suiv" aria-label="Suivant">›</button>
   <p class="v-compteur" aria-live="polite"></p>
@@ -64,14 +96,29 @@
 </main>
 <footer class="pied">
   <div class="pied-in">
-    <img src="/assets/LOGO COULEURS.png" alt="Pech'tacom" width="110" height="55">
-    <p>Photo, vidéo et graphisme à Strasbourg et dans le Bas-Rhin.</p>
-    <p><a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a></p>
-    <ul class="reseaux"><li><a href="https://www.instagram.com/pechtacom/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/company/pech-tacom/" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://www.facebook.com/profile.php?id=61560342137131" rel="noopener" target="_blank">Facebook</a></li></ul>
-    <p class="petit">© 2026 Pech'tacom</p>
+    <div>
+      <img src="/v2/assets/logos/logo-blanc.webp" alt="Pech'tacom" width="140" height="78" loading="lazy">
+      <p>Photo, vidéo et graphisme à Strasbourg et dans le Bas-Rhin.</p>
+    </div>
+    <div>
+      <p class="pied-titre">Nous écrire</p>
+      <p><span class="email email-clair"><a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a><button type="button" class="copier" data-copier="contact@pechtacom.fr"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copier</span></button></span></p>
+      <ul class="reseaux"><li><a href="https://www.instagram.com/pechtacom/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/company/pech-tacom/" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://www.facebook.com/profile.php?id=61560342137131" rel="noopener" target="_blank">Facebook</a></li></ul>
+    </div>
+    <div>
+      <p class="pied-titre">Le site</p>
+      <ul class="liens-pied">
+        <li><a href="/v2/projets/" data-zoom>Projets</a></li>
+        <li><a href="/v2/equipe/">L'équipe</a></li>
+        <li><a href="/v2/devis/">Demander un devis</a></li>
+      </ul>
+    </div>
   </div>
+  <p class="pied-bas">© 2026 Pech'tacom. Site mis à jour le 23 décembre 2026. Ce site n'utilise pas de cookies de suivi.</p>
 </footer>
 <div class="cta-mobile"><a class="btn" href="/v2/devis/">Demander un devis</a></div>
+<a class="haut" href="#" aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p class="annonce sr" aria-live="polite"></p>
 <script src="/v2/assets/site.js" defer></script>
 </body>
 </html>
