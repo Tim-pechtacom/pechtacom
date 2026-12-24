@@ -166,9 +166,11 @@
   });
 
   /* ---------- Clic vers la liste des projets : l'écran « zoom sur les projets » s'affichera à l'arrivée ---------- */
+  // Pas d'écran sur une connexion lente ou en mode économie de données : les photos n'auraient pas le temps d'arriver.
+  var lent = (function () { var c = navigator.connection; return !!(c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '') || (c.downlink && c.downlink < 2))); })();
   $$('a[data-zoom]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
-      if (calme || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+      if (calme || lent || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
       if (location.pathname === new URL(a.href).pathname) return;
       try { sessionStorage.setItem('pt-zoom', '1'); } catch (e) {}
     });
@@ -204,72 +206,98 @@
     if (hv && hv.currentSrc) { if (pause) hv.pause(); else hv.play().catch(function () {}); }
   });
 
-  /* ---------- Carrousel cylindrique ---------- */
+  /* ---------- Carrousel cylindrique ----------
+     Il tourne en continu. Il ne s'arrête que pendant qu'on le fait glisser (clic gauche maintenu),
+     quand le clavier est dedans, ou avec le bouton « Arrêter la rotation ».
+     Au survol, l'image visée grossit et les autres s'assombrissent. */
   var cyl = document.querySelector('.cylindre');
   if (cyl) {
     var anneau = cyl.querySelector('.anneau'), items = $$('li', anneau), n = items.length, pas = 360 / n;
     var legende = document.querySelector('.cylindre-legende'), btnStop = document.querySelector('.pause-cylindre');
-    var angle = 0, vitesse = 0, cible = null, saisi = false, deplace = 0, x0 = 0, a0 = 0, xPrec = 0, tPrec = 0;
-    var visible = false, survol = false, arret = calme, repos = 0, avantPrec = -1, boucle = null;
+    var CROISIERE = -9;                     // degrés par seconde
+    var angle = 0, v = 0, cible = null, saisi = false, glisse = false, x0 = 0, a0 = 0, xPrec = 0, tPrec = 0, tAvant = 0;
+    var visible = false, clavier = false, arret = calme, boucle = null, legPrec = -1, vise = null, px = 0, py = 0, dedans = false;
     var degParPx = function () { return mobile.matches ? 0.45 : 0.28; };
 
     function devant() { var k = Math.round(-angle / pas) % n; return k < 0 ? k + n : k; }
     function majLegende() {
-      var k = devant(); if (k === avantPrec) return; avantPrec = k;
+      var k = vise ? items.indexOf(vise) : devant(); if (k === legPrec) return; legPrec = k;
       var a = items[k].querySelector('a');
       legende.innerHTML = '<a href="' + a.getAttribute('href') + '">' + echapper(a.dataset.nom) + '</a><span>' + echapper(a.dataset.resume) + '</span>';
       legende.classList.remove('change'); void legende.offsetWidth; legende.classList.add('change');
-      items.forEach(function (li, j) { li.querySelector('a').tabIndex = j === k ? 0 : -1; });
+      var f = devant(); items.forEach(function (li, j) { li.querySelector('a').tabIndex = j === f ? 0 : -1; });
+    }
+    function viser() {
+      var li = null;
+      if (dedans && !glisse) { var el = document.elementFromPoint(px, py); li = el && el.closest ? el.closest('.anneau li') : null; }
+      if (li === vise) return;
+      if (vise) vise.firstElementChild.classList.remove('vise');
+      vise = li;
+      if (li) li.firstElementChild.classList.add('vise');
+      cyl.classList.toggle('vise-actif', !!li);
+      majLegende();
     }
     function dessiner() { anneau.style.setProperty('--angle', angle + 'deg'); majLegende(); }
+    function enMarche() { return !(arret || clavier); }
     function tourner(t) {
       boucle = null;
-      if (!saisi) {
+      var dt = tAvant ? Math.min(0.05, (t - tAvant) / 1000) : 1 / 60; tAvant = t;
+      if (!glisse) {
         if (cible !== null) {
-          var d = cible - angle; angle += d * 0.14;
-          if (Math.abs(d) < 0.05) { angle = cible; cible = null; repos = t; }
-        } else if (Math.abs(vitesse) > 0.02) {
-          angle += vitesse; vitesse *= 0.93;
-          if (Math.abs(vitesse) <= 0.02) { vitesse = 0; cible = Math.round(angle / pas) * pas; }
-        } else if (!arret && !survol && t - repos > 1800) {
-          angle -= 0.07;
+          var d = cible - angle; angle += d * (1 - Math.exp(-dt * 10)); v = 0;
+          if (Math.abs(d) < 0.05) { angle = cible; cible = null; }
+        } else {
+          var but = enMarche() ? CROISIERE : 0;
+          v += (but - v) * (1 - Math.exp(-dt * 1.8));   // l'élan du lancer se fond dans la rotation
+          if (Math.abs(v - but) < 0.02) v = but;
+          angle += v * dt;
         }
       }
-      dessiner();
-      if (visible && (saisi || cible !== null || vitesse || (!arret && !survol))) boucle = requestAnimationFrame(tourner);
+      dessiner(); viser();
+      if (visible && (glisse || cible !== null || v !== 0 || enMarche())) boucle = requestAnimationFrame(tourner);
+      else tAvant = 0;
     }
     function relancer() { if (!boucle && visible) boucle = requestAnimationFrame(tourner); }
     function allerA(k) {
       var base = -k * pas, tours = Math.round((angle - base) / 360);
-      cible = base + tours * 360; vitesse = 0; relancer();
+      cible = base + tours * 360; v = 0; relancer();
     }
 
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) relancer(); }).observe(cyl);
-    cyl.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse') survol = true; });
-    cyl.addEventListener('pointerleave', function () { survol = false; repos = performance.now(); relancer(); });
+    cyl.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse') { dedans = true; px = ev.clientX; py = ev.clientY; viser(); } });
+    cyl.addEventListener('pointerleave', function () { dedans = false; viser(); });
     cyl.addEventListener('pointerdown', function (ev) {
       if (ev.button !== 0) return;
-      saisi = true; deplace = 0; x0 = xPrec = ev.clientX; a0 = angle; tPrec = performance.now(); vitesse = 0; cible = null; relancer();
+      saisi = true; glisse = false; x0 = xPrec = ev.clientX; tPrec = performance.now();
     });
     cyl.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType === 'mouse') { dedans = true; px = ev.clientX; py = ev.clientY; if (!boucle) viser(); }
       if (!saisi) return;
-      var dx = ev.clientX - x0;
-      if (!deplace && Math.abs(dx) > 6) { deplace = 1; cyl.classList.add('saisi'); try { cyl.setPointerCapture(ev.pointerId); } catch (e) {} }
-      if (!deplace) return;
-      var t = performance.now();
-      angle = a0 + dx * degParPx();
-      vitesse = (ev.clientX - xPrec) * degParPx() * Math.min(1, 16 / Math.max(1, t - tPrec));
-      xPrec = ev.clientX; tPrec = t;
+      if (!glisse) {
+        if (Math.abs(ev.clientX - x0) <= 6) return;
+        glisse = true; x0 = xPrec = ev.clientX; a0 = angle; v = 0; cible = null; tPrec = performance.now();
+        cyl.classList.add('saisi'); viser();
+        try { cyl.setPointerCapture(ev.pointerId); } catch (e) {}
+      }
+      var t = performance.now(), dts = Math.max(0.008, (t - tPrec) / 1000);
+      angle = a0 + (ev.clientX - x0) * degParPx();
+      v = v * 0.3 + ((ev.clientX - xPrec) * degParPx() / dts) * 0.7;
+      xPrec = ev.clientX; tPrec = t; relancer();
     });
     function lacher() {
       if (!saisi) return;
-      saisi = false; cyl.classList.remove('saisi'); repos = performance.now();
-      if (Math.abs(vitesse) < 0.3) { vitesse = 0; cible = Math.round(angle / pas) * pas; }
+      saisi = false;
+      if (glisse) {
+        if (performance.now() - tPrec > 80) v = 0;   // relâché sans élan
+        v = Math.max(-500, Math.min(500, v));
+        cyl.classList.remove('saisi');
+        setTimeout(function () { glisse = false; }, 0);
+      }
       relancer();
     }
     cyl.addEventListener('pointerup', lacher);
     cyl.addEventListener('pointercancel', lacher);
-    cyl.addEventListener('click', function (ev) { if (deplace) { ev.preventDefault(); ev.stopPropagation(); deplace = 0; } }, true);
+    cyl.addEventListener('click', function (ev) { if (glisse) { ev.preventDefault(); ev.stopPropagation(); glisse = false; } }, true);
     cyl.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
     cyl.addEventListener('keydown', function (ev) {
       if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
@@ -278,16 +306,81 @@
         setTimeout(function () { if (cyl.contains(document.activeElement)) items[devant()].querySelector('a').focus({ preventScroll: true }); }, 450);
       }
     });
+    // Au clavier seulement (pas au clic) : la rotation s'arrête et l'image qui a le focus vient devant.
     cyl.addEventListener('focusin', function (ev) {
-      survol = true;
+      var vu = true; try { vu = ev.target.matches(':focus-visible'); } catch (e) {}
+      if (!vu) return;
+      clavier = true;
       var li = ev.target.closest('li'); if (li) { var k = items.indexOf(li); if (k !== devant()) allerA(k); }
     });
-    cyl.addEventListener('focusout', function () { survol = false; repos = performance.now(); relancer(); });
+    cyl.addEventListener('focusout', function () { if (clavier) { clavier = false; relancer(); } });
     if (btnStop) btnStop.addEventListener('click', function () {
       arret = !arret; btnStop.textContent = arret ? 'Relancer la rotation' : 'Arrêter la rotation';
-      repos = 0; relancer();
+      relancer();
     });
     dessiner();
+  }
+
+  /* ---------- Comment se passe un projet : la courbe avance avec le défilement ---------- */
+  var parcours = document.querySelector('.parcours');
+  if (parcours) {
+    var etapesP = $$('.parcours-etapes li', parcours), olP = parcours.querySelector('.parcours-etapes');
+    var masqueH = parcours.querySelector('.masque-h'), masqueV = parcours.querySelector('.masque-v');
+    var svgV = parcours.querySelector('.courbe-v'), traitsV = $$('.courbe-v path', parcours);
+    var grand = matchMedia('(min-width: 1025px) and (min-height: 700px)');
+    var xs = etapesP.map(function (li) { return parseFloat(li.style.getPropertyValue('--x')); });
+    var ysV = [], hV = 0, montre = -1, rafP = null;
+
+    // Version verticale : la ligne passe par chaque étape en ondulant.
+    function tracerV() {
+      hV = olP.offsetHeight;
+      ysV = etapesP.map(function (li) { return li.offsetTop + 22; });
+      var d = 'M28 0', y0 = 0, sens = 1;
+      ysV.concat([hV]).forEach(function (y) {
+        var dy = y - y0;
+        d += ' C' + (28 + sens * 18) + ' ' + (y0 + dy * 0.35).toFixed(1) + ' ' + (28 - sens * 18) + ' ' + (y0 + dy * 0.65).toFixed(1) + ' 28 ' + y;
+        y0 = y; sens = -sens;
+      });
+      svgV.setAttribute('viewBox', '0 0 56 ' + hV);
+      traitsV.forEach(function (p) { p.setAttribute('d', d); });
+    }
+    // Où en est le tracé : abscisse (0 à 1200) sur grand écran, hauteur en pixels sinon.
+    function mesurer() {
+      var vh = innerHeight;
+      if (grand.matches) {
+        var r = parcours.getBoundingClientRect(), debut = vh * 0.55, fin = vh - r.height;
+        var p = Math.min(1, Math.max(0, (debut - r.top) / (debut - fin)));
+        var P = [0, 0.1, 0.36, 0.62, 0.86, 1], X = [0, xs[0] + 8, xs[1] + 8, xs[2] + 8, xs[3] + 8, 1200];
+        for (var i = 1; i < P.length; i++) if (p <= P[i]) return X[i - 1] + (X[i] - X[i - 1]) * (p - P[i - 1]) / (P[i] - P[i - 1]);
+        return 1200;
+      }
+      return Math.min(hV, Math.max(0, vh * 0.7 - olP.getBoundingClientRect().top));
+    }
+    function dessinerP() {
+      var g = grand.matches;
+      if (g) masqueH.setAttribute('width', montre + 20); else masqueV.setAttribute('height', montre);
+      etapesP.forEach(function (li, k) { li.classList.toggle('atteinte', montre >= (g ? xs[k] : ysV[k]) - 1); });
+    }
+    function animerP() {
+      rafP = null;
+      var c = mesurer();
+      montre = montre < 0 ? c : montre + (c - montre) * 0.14;
+      if (Math.abs(c - montre) < 0.5) montre = c;
+      dessinerP();
+      if (montre !== c) rafP = requestAnimationFrame(animerP);
+    }
+    function planP() { if (!rafP) rafP = requestAnimationFrame(animerP); }
+    tracerV();
+    if (calme) {
+      etapesP.forEach(function (li) { li.classList.add('atteinte'); });
+    } else {
+      montre = -1; planP();
+      addEventListener('scroll', planP, { passive: true });
+      var redim = function () { tracerV(); montre = -1; planP(); };
+      addEventListener('resize', redim);
+      if (grand.addEventListener) grand.addEventListener('change', redim);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(redim);
+    }
   }
 
   /* ---------- Filtres de la page Projets ---------- */

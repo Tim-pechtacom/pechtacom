@@ -20,6 +20,8 @@ BASE = "" if EN_LIGNE else "/v2"
 SORTIE = RACINE / ("site-v2-racine" if EN_LIGNE else "v2")
 CLOUD = "https://res.cloudinary.com/deteat3at"
 MEDIAS = json.load(open(ICI / "medias.json"))
+# Deux couleurs par photo (haut, bas), relevées par couleurs.py : affichées pendant le chargement de l'écran zoom.
+COULEURS = json.load(open(ICI / "couleurs.json")) if (ICI / "couleurs.json").exists() else {}
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 _d = datetime.date.today()
 MAJ = f"{_d.day} {MOIS[_d.month - 1]} {_d.year}"
@@ -211,6 +213,18 @@ LOADER = '''
 </script>'''
 
 
+def courbe(points, tension=1 / 6):
+    """Courbe lisse qui passe par tous les points (Catmull-Rom convertie en courbes de Bézier)."""
+    d = f"M{points[0][0]} {points[0][1]}"
+    for i in range(len(points) - 1):
+        p0, p1, p2 = points[max(i - 1, 0)], points[i], points[i + 1]
+        p3 = points[min(i + 2, len(points) - 1)]
+        c1 = (p1[0] + (p2[0] - p0[0]) * tension, p1[1] + (p2[1] - p0[1]) * tension)
+        c2 = (p2[0] - (p3[0] - p1[0]) * tension, p2[1] - (p3[1] - p1[1]) * tension)
+        d += f" C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]} {p2[1]}"
+    return d
+
+
 def entree(n):
     """Ordre d'arrivée des éléments après une transition de page."""
     return f' data-entree style="--d:{n}"'
@@ -239,7 +253,7 @@ def accueil():
     defile = "".join(f'<li><a href="{lien(f"/projets/{s}/")}">{e(C.PROJETS[s]["court"])}</a></li>' for s in clients)
     cyl = [s for s in C.ORDRE if s != "prestation-immobiliere"]
     anneau = "".join(f'''<li style="--i:{i}"><a href="{lien(f'/projets/{s}/')}" data-nom="{e(C.PROJETS[s]['court'])}" data-resume="{e(C.PROJETS[s]['resume'])}">
-      <img src="{cover(s, 520, 'c_fill,ar_3:4,g_auto')}" srcset="{cover_srcset(s, (320, 520, 800), 'c_fill,ar_3:4,g_auto')}" sizes="(max-width: 768px) 160px, 280px" alt="{e(C.PROJETS[s]['court'])}" loading="lazy" width="520" height="693" draggable="false"></a></li>'''
+      <img src="{cover(s, 520, 'c_fill,ar_3:4,g_auto')}" srcset="{cover_srcset(s, (320, 520, 800), 'c_fill,ar_3:4,g_auto')}" sizes="(max-width: 768px) 160px, 280px" alt="{e(C.PROJETS[s]['court'])}" fetchpriority="low" decoding="async" width="520" height="693" draggable="false"></a></li>'''
                      for i, s in enumerate(cyl))
     services = [
         ("Photo", "Vos locaux, vos produits, votre équipe et vos événements, photographiés pour votre site et vos publications.", "bomb-squad"),
@@ -247,12 +261,15 @@ def accueil():
         ("Réseaux sociaux", "Des publications régulières, avec des photos et des visuels qui vous ressemblent.", "restaurant-mandala"),
         ("Graphisme", "Logo, affiches, flyers et cartes de visite, dans les couleurs de votre marque.", "association-innenheim"),
     ]
+    # Étapes posées sur la courbe (repère 1200 × 600) : x, y du point, texte au-dessus ou en dessous, couleur.
     etapes = [
-        ("On en parle", "Vous répondez à 4 questions en ligne. Tim ou Chloé vous rappelle ou vous écrit sous 48 h."),
-        ("Vous recevez le devis", "Gratuit et sans engagement, avec le planning. L'acompte de 30 % vient seulement après votre accord."),
-        ("On crée", "Prise de vues, tournage, montage ou création graphique, chez vous ou en extérieur."),
-        ("Vous publiez", "Des fichiers prêts pour votre site et vos réseaux. Ils vous appartiennent."),
+        ("On en parle", "Vous répondez à 4 questions en ligne. Tim ou Chloé vous rappelle ou vous écrit sous 48 h.", 80, 300, "dessous", "#ffda00"),
+        ("Vous recevez le devis", "Gratuit et sans engagement, avec le planning. L'acompte de 30 % vient seulement après votre accord.", 420, 410, "dessus", "#ff5408"),
+        ("On crée", "Prise de vues, tournage, montage ou création graphique, chez vous ou en extérieur.", 800, 300, "dessous", "#ff003d"),
+        ("Vous publiez", "Des fichiers prêts pour votre site et vos réseaux. Ils vous appartiennent.", 930, 205, "dessus", "#ff003d;--f:var(--degrade)"),
     ]
+    points = [(0, 330), (80, 300), (180, 290), (420, 410), (540, 425), (800, 300), (930, 205), (1010, 190), (1200, 265)]
+    trace = courbe(points)
     corps = f'''
 <section class="hero-moderne" aria-labelledby="t-hero">
   <picture class="hero-fond"><source media="(max-width: 768px)" srcset="{poster_m}"><img src="{poster_d}" alt="" width="1600" height="900" fetchpriority="high"></picture>
@@ -296,9 +313,31 @@ def accueil():
   </li>""" for t, d, s in services)}</ul>
 </section>
 
-<section class="bloc" aria-labelledby="t-etapes">
-  <h2 id="t-etapes">Comment se passe un projet</h2>
-  <ol class="etapes">{''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in etapes)}</ol>
+<section class="parcours" aria-labelledby="t-etapes">
+  <div class="parcours-collant">
+    <div class="parcours-in">
+      <h2 id="t-etapes">Comment se passe un projet</h2>
+      <div class="parcours-graphe">
+        <svg class="courbe" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-trait" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop offset="0" stop-color="#ffda00"/><stop offset=".5" stop-color="#ff5408"/><stop offset="1" stop-color="#ff003d"/></linearGradient>
+            <linearGradient id="g-aire" gradientUnits="userSpaceOnUse" x1="0" y1="190" x2="0" y2="600"><stop offset="0" stop-color="#ff5408" stop-opacity=".16"/><stop offset="1" stop-color="#ff5408" stop-opacity="0"/></linearGradient>
+            <clipPath id="c-trait"><rect class="masque-h" x="-20" y="-20" width="1240" height="640"/></clipPath>
+          </defs>
+          <path class="trait-fond" d="{trace}"/>
+          <g clip-path="url(#c-trait)"><path class="aire" d="{trace} L1200 600 L0 600 Z"/><path class="trait" d="{trace}"/></g>
+        </svg>
+        <svg class="courbe-v" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-trait-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffda00"/><stop offset=".5" stop-color="#ff5408"/><stop offset="1" stop-color="#ff003d"/></linearGradient>
+            <clipPath id="c-trait-v"><rect class="masque-v" x="-20" y="0" width="100" height="100000"/></clipPath>
+          </defs>
+          <path class="trait-fond" d=""/><path class="trait" d="" clip-path="url(#c-trait-v)"/>
+        </svg>
+        <ol class="parcours-etapes">{''.join(f'<li class="{pos}" style="--x:{x};--y:{y};--c:{c}"><span class="point" aria-hidden="true"></span><h3><span class="num" aria-hidden="true">{i}</span>{e(t)}</h3><p>{e(d).replace(' h.', '&nbsp;h.').replace(' %', '&nbsp;%')}</p></li>' for i, (t, d, x, y, pos, c) in enumerate(etapes, 1))}</ol>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="bloc bloc-beige equipe-court" aria-labelledby="t-equipe">
@@ -329,48 +368,86 @@ def fin_de_page(titre):
 
 
 def zoom_chargement():
-    """Écran « zoom sur les projets » (environ 1,5 s, seulement après un clic vers cette page) :
-    colonne de gauche vers le bas, colonne du milieu vers le haut, colonne de droite vers le bas,
-    puis l'écran plonge dans le premier projet."""
-    o = C.ORDRE
-    cols = [
-        [o[3], o[4], o[5], o[6], o[7], o[8]],
-        [o[9], o[10], o[0], o[1], o[2], o[3]],   # le premier projet est en 3e position
-        [o[6], o[7], o[8], o[9], o[10], o[1]],
-    ]
-    out = []
-    for k, col in enumerate(cols):
-        imgs = []
-        for copie in range(2):
-            for j, s in enumerate(col):
-                premier = k == 1 and copie == 1 and j == 2
-                # Mêmes adresses que le carrousel de l'accueil : déjà en cache si l'on vient de l'accueil.
-                taille = "100vw" if premier else "(max-width: 768px) 160px, 280px"
-                imgs.append(f'<img data-src="{cover(s, 520, "c_fill,ar_3:4,g_auto")}" data-srcset="{cover_srcset(s, (320, 520, 800), "c_fill,ar_3:4,g_auto")}" data-sizes="{taille}" alt="" width="480" height="640"{" data-premier" if premier else ""}>')
-        out.append(f'<div class="zc-col" data-sens="{"haut" if k == 1 else "bas"}">{"".join(imgs)}</div>')
-    return f'''<div class="zoom-chargement" id="zoom-chargement" aria-hidden="true">{"".join(out)}</div>
+    """Écran « zoom sur les projets » (environ 3,3 s, seulement après un clic vers cette page) :
+    des bandes de photos de tous les projets défilent en sens alternés, doucement puis de plus en plus vite,
+    puis on plonge dans le mur de photos jusqu'à une photo tirée au hasard."""
+    par_projet = []
+    for s in C.ORDRE:
+        if s == "prestation-immobiliere":
+            continue
+        imgs = [m for m in MEDIAS[s]["media"] if m["kind"] == "image"]
+        par_projet.append([[m["id"], m["ext"], round(m["r"], 3)] + COULEURS.get(m["id"], []) for m in imgs])
+    # Une photo de chaque projet à tour de rôle (l'ordre est de toute façon mélangé à l'affichage).
+    liste = []
+    for k in range(max(len(x) for x in par_projet)):
+        liste += [x[k] for x in par_projet if k < len(x)]
+    donnees = json.dumps(liste, separators=(",", ":"))
+    return f'''<div class="zoom-chargement" id="zoom-chargement" aria-hidden="true"><script type="application/json">{donnees}</script></div>
 <script>{ZOOM_JS}</script>'''
 
 
-ZOOM_JS = """(function(){var z=document.getElementById('zoom-chargement'),h=document.documentElement;
+ZOOM_JS = """(function(){var z=document.getElementById('zoom-chargement'),h=document.documentElement,fini=false;
+function fin(vite){if(fini)return;fini=true;h.classList.add('zoom-fini');if(!z.animate){z.remove();return}
+var f=z.animate([{opacity:1},{opacity:0}],{duration:vite?150:380,fill:'forwards'});f.onfinish=function(){z.remove()}}
 if(!h.classList.contains('zoom-actif')){z.remove();return}
-var fini=false,imgs=[].slice.call(z.querySelectorAll('img')),t0=performance.now();
-imgs.forEach(function(i){i.sizes=i.dataset.sizes;i.srcset=i.dataset.srcset;i.src=i.dataset.src});
-function fin(vite){if(fini)return;fini=true;h.classList.add('zoom-fini');
-var f=z.animate([{opacity:1},{opacity:0}],{duration:vite?150:300,fill:'forwards'});f.onfinish=function(){z.remove()}}
+setTimeout(function(){fin(true)},5500);
 z.addEventListener('click',function(){fin(true)});addEventListener('keydown',function(){fin(true)},{once:true});
-setTimeout(function(){fin(true)},3200);
-function demarrer(){if(fini)return;var vh=innerHeight,vw=innerWidth,cols=z.querySelectorAll('.zc-col'),D=Math.min(vh*1.3,1400),dur=800,ease='cubic-bezier(.65,0,.25,1)';
-cols.forEach(function(c){var H=c.scrollHeight,a,b;
-if(c.dataset.sens==='haut'){var p=c.querySelector('[data-premier]');b=vh/2-(p.offsetTop+p.offsetHeight/2);a=Math.min(0,b+D)}
-else{a=Math.min(0,vh-H);b=Math.min(0,a+D)}
-c.animate([{transform:'translateY('+a+'px)'},{transform:'translateY('+b+'px)'}],{duration:dur,easing:ease,fill:'forwards'})});
-setTimeout(function(){if(fini)return;var p=z.querySelector('[data-premier]'),r=p.getBoundingClientRect(),s=Math.max(vw/r.width,vh/r.height),
-c=p.cloneNode();c.className='zoom-plein';c.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';z.appendChild(c);p.style.visibility='hidden';
-c.animate([{transform:'none',borderRadius:'14px'},{transform:'translate('+((vw-r.width*s)/2-r.left)+'px,'+((vh-r.height*s)/2-r.top)+'px) scale('+s+')',borderRadius:'0'}],{duration:420,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
-cols.forEach(function(k){k.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'})});
-setTimeout(function(){fin(false)},420)},dur)}
-(function attendre(){if(fini)return;if(imgs.every(function(i){return i.complete})||performance.now()-t0>700)requestAnimationFrame(demarrer);else setTimeout(attendre,40)})()})();"""
+try{
+var L=JSON.parse(z.querySelector('script').textContent),U='https://res.cloudinary.com/deteat3at/image/upload/f_auto,q_auto,w_';
+function u(m,w){return U+w+'/'+m[0]+'.'+m[1]}
+var vw=innerWidth,vh=innerHeight,nc=vw>=1800?8:vw>=1200?6:vw>=769?5:4,gap=vw>768?12:8,cw=(vw-gap*(nc+1))/nc,
+tel=vw<=768,D=Math.max(vh*(tel?1.4:1.8),1100),T1=1900,T2=1000,dpr=Math.min(window.devicePixelRatio||1,3);
+for(var i=L.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=L[i];L[i]=L[j];L[j]=t}
+var mur=document.createElement('div');mur.className='zc-mur';z.appendChild(mur);
+var cols=[],k=0;
+for(i=0;i<nc;i++){var c=document.createElement('div');c.className='zc-col';mur.appendChild(c);var col={el:c,haut:i%2===1,t:[]},est=0;
+while(est<vh*1.3+D){var m=L[k++%L.length],d=document.createElement('div');d.className='zc-t';d.style.aspectRatio=String(m[2]);
+if(m[3])d.style.background='linear-gradient('+m[3]+','+m[4]+')';d.m=m;c.appendChild(d);col.t.push(d);est+=cw/m[2]+gap}
+cols.push(col)}
+var hasard=function(a,b){return a+Math.random()*(b-a)};
+cols.forEach(function(col){var H=col.el.scrollHeight,Dk=D*hasard(.85,1.15),b;col.H=H;col.D=Dk;
+b=col.haut?hasard(vh-H,-Dk):hasard(vh-H+Dk,0);col.b=Math.min(0,Math.max(vh-H,b));col.a=col.haut?col.b+Dk:col.b-Dk});
+// Photo d'arrivée : dans une colonne du milieu, là où elle finira au centre ; sur téléphone, plutôt en hauteur
+// pour que la plongée ne grossisse pas trop.
+var cc=cols[1+(Math.random()*(nc-2)|0)],H=cc.H,smin=vw/cw,place=cc.t.filter(function(d){var y=d.offsetTop+d.offsetHeight/2;
+return cc.haut?(y>=vh/2+cc.D&&y<=H-vh/2):(y>=vh/2&&y<=H-vh/2-cc.D)}),bien=place.filter(function(d){return vh/d.offsetHeight<=smin*1.8});
+var choix=bien.length?bien:place.length?place:[cc.t[cc.t.length>>1]],fd=choix[Math.random()*choix.length|0],fh=fd.offsetHeight,s=Math.max(smin,vh/fh);
+fd.className+=' zc-finale';cc.b=vh/2-(fd.offsetTop+fh/2);cc.a=cc.haut?cc.b+cc.D:cc.b-cc.D;
+// On ne charge que les photos qui passeront à l'écran, dans l'ordre où elles arrivent.
+var aCharger=[],debut=[];
+cols.forEach(function(col){col.el.style.transform='translateY('+col.a+'px)';var lo=-Math.max(col.a,col.b),hi=-Math.min(col.a,col.b)+vh;
+col.t.forEach(function(d){var y=d.offsetTop,hh=d.offsetHeight;if(y+hh<lo||y>hi)return;
+var y0=y+col.a,ordre=y0+hh<=0?-(y0+hh):y0>=vh?y0-vh:-1;aCharger.push({d:d,o:ordre})})});
+aCharger.sort(function(a,b){return a.o-b.o});
+aCharger.forEach(function(x,n){var im=document.createElement('img'),m=x.d.m;im.alt='';im.decoding='async';im.fetchPriority=x.o<0?'high':'low';
+im.onload=function(){im.className='ok'};if(tel)im.src=u(m,240);else{im.sizes=Math.ceil(cw)+'px';im.srcset=u(m,240)+' 240w, '+u(m,360)+' 360w, '+u(m,480)+' 480w';im.src=u(m,480)}
+x.d.appendChild(im);if(x.o<0)debut.push(im)});
+// Version nette de la photo d'arrivée, préparée en arrière-plan puis glissée à sa place une fois décodée.
+var besoin=Math.ceil(cw*s*dpr),W=[800,1200,1600,2000].filter(function(w){return w>=besoin})[0]||2000,net=new Image(),fimg=fd.querySelector('img');
+net.src=u(fd.m,W);if(net.decode)net.decode().then(function(){if(fini||!fimg)return;fimg.removeAttribute('srcset');fimg.src=net.src;fimg.className='ok'}).catch(function(){});
+// Défilement : doux au départ, de plus en plus rapide ; la plongée prend le relais à la même vitesse.
+var r=(2.67/3)*(T2/T1),anims=[];
+cols.forEach(function(col){var mi=col.a+(col.b-col.a)/(1+r);
+anims.push(col.el.animate([{transform:'translateY('+col.a+'px)',easing:'cubic-bezier(.6,0,.85,.6)'},{transform:'translateY('+mi+'px)',offset:T1/(T1+T2),easing:'cubic-bezier(.2,.6,.4,1)'},{transform:'translateY('+col.b+'px)'}],{duration:T1+T2,fill:'forwards'}))});
+// Plongée : tout le mur grossit vers la photo d'arrivée, jusqu'à ce qu'elle remplisse l'écran.
+var px=cc.el.offsetLeft+cw/2,kf=[];mur.style.transformOrigin=((s*px-vw/2)/(s-1))+'px '+(vh/2)+'px';
+for(i=0;i<=10;i++)kf.push({transform:'scale('+Math.pow(s,Math.pow(i/10,1.7))+')'});
+var plonge=mur.animate(kf,{duration:T2,delay:T1,fill:'both'});
+anims.push(plonge,fd.animate([{borderRadius:'12px'},{borderRadius:'0px'}],{duration:T2,delay:T1,fill:'both'}));
+// Pilote : tant que les premières photos ne sont pas arrivées, le départ reste très lent ;
+// si elles n'arrivent toujours pas (connexion trop lente), on passe directement à la page.
+var t0=performance.now(),vitesse=1,sombre=false;
+(function pilote(){if(fini)return;var ct=anims[0].currentTime||0;
+if(ct<700&&debut.length){var ok=debut.filter(function(i){return i.complete&&i.naturalWidth}).length/debut.length,v=ok>=.75?1:ok>=.4?.45:.15;
+if(performance.now()-t0>2200&&ok<.5){fin(true);return}
+if(v!==vitesse){vitesse=v;anims.forEach(function(a){a.playbackRate=v})}}
+else if(vitesse!==1){vitesse=1;anims.forEach(function(a){a.playbackRate=1})}
+if(!sombre&&ct>=T1+150){sombre=true;z.classList.add('zc-sombre')}
+requestAnimationFrame(pilote)})();
+plonge.onfinish=function(){if(fini)return;var w=cw*s,hh=fh*s,src=net.complete&&net.naturalWidth?net.src:(fimg&&fimg.complete&&fimg.naturalWidth?fimg.currentSrc||fimg.src:'');
+if(src){var p=document.createElement('img');p.className='zoom-plein';p.alt='';p.src=src;p.style.cssText='left:'+(vw-w)/2+'px;top:'+(vh-hh)/2+'px;width:'+w+'px;height:'+hh+'px';z.appendChild(p)}
+fin(false)}
+}catch(e){fin(true)}})();"""
 
 
 def projets():
