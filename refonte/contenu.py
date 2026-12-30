@@ -9,10 +9,11 @@ RESEAUX = [
 ]
 
 # Mentions légales. Une ligne vide ("") n'est pas affichée sur le site.
-# La loi demande aussi : nom complet de l'entrepreneur, adresse, téléphone et SIRET.
+# L'adresse et le téléphone sont à compléter (une adresse de domiciliation convient).
 LEGAL = dict(
-    editeur="Pech'tacom, Strasbourg", statut="", siret="", adresse="", telephone="", responsable="",
-    conservation="",   # exemple : "Nous supprimons les demandes sans suite au bout de 12 mois."
+    editeur="Tim Akin EI, sous le nom Pech'tacom", statut="Entreprise individuelle", siren="923 297 279",
+    adresse="", telephone="", responsable="Tim Akin",
+    conservation="Si votre demande de devis ne donne pas suite à un projet, nous la supprimons au bout d'un mois et demi.",
 )
 
 # Ordre d'affichage sur la page Projets (le plus récent d'abord).
@@ -134,6 +135,65 @@ PROJETS = {
             "Pour une annonce immobilière, les photos décident souvent si l'on clique ou non.",
             "Nous proposons des photos d'intérieur, des vues aériennes au drone et une visite vidéo du bien, du studio en ville à la maison avec jardin.",
         ]),
+}
+
+# Prestations : la carte sur l'accueil, puis la page qui s'ouvre quand on clique dessus.
+# image = projet dont la photo illustre la prestation, "video:" + identifiant Cloudinary, ou fichier du dossier refonte/prestations
+# (avec sa petite version icone-…webp).
+# besoin = réponse choisie d'avance dans la demande de devis.
+PRESTATIONS = {
+    "photo": dict(
+        nom="Photo", carte="Vos locaux, vos produits, votre équipe et vos événements, photographiés pour votre site et vos publications.",
+        image="bomb-squad", exemples=["bomb-squad", "octobre-rose-innenheim"], besoin="photo",
+        titre="Des photos qui donnent envie de venir chez vous",
+        accroche="Vos photos datent ? Vous publiez celles de votre téléphone, faute de mieux ?",
+        texte="Nous photographions vos locaux, vos produits, votre équipe et vos événements. Vous recevez des images prêtes pour votre site, vos réseaux et vos supports imprimés.",
+        problemes=[
+            ("Vos photos ne ressemblent plus à votre activité ?", "Nous venons sur place et refaisons des images fidèles à ce que vos clients trouveront en arrivant."),
+            ("Vous n'aimez pas être pris en photo ?", "Nous vous guidons pendant la séance, pour des portraits naturels."),
+            ("Vous préparez un événement ?", "Nous le suivons du début à la fin. Vous avez de quoi en parler après, et de quoi annoncer le suivant."),
+        ],
+        seo="Photographe d'entreprise et d'événement à Strasbourg",
+        description="Photos de vos locaux, produits, équipes et événements à Strasbourg et dans le Bas-Rhin. Images prêtes pour votre site et vos réseaux. Devis gratuit."),
+    "video-drone": dict(
+        nom="Vidéo et drone", carte="Vidéos courtes au format des réseaux sociaux, vidéos de présentation et images aériennes.",
+        image="video:v1784775536/V1_F_luy2bx", exemples=["pompiers-innenheim", "croec"], besoin="video",
+        titre="Des vidéos qui montrent ce que vous faites",
+        accroche="Vous avez du mal à expliquer votre activité en quelques mots ?",
+        texte="Nous filmons, montons et livrons des vidéos prêtes à publier : formats courts pour les réseaux, vidéo de présentation et images aériennes au drone.",
+        problemes=[
+            ("Vos publications passent inaperçues ?", "Une vidéo courte, au format vertical, montre un lieu ou un geste plus vite qu'un long texte."),
+            ("Vous n'avez pas le temps de filmer ni de monter ?", "Nous nous occupons de tout, du tournage au fichier final."),
+            ("Vous voulez montrer un lieu en entier ?", "Le drone donne une vue d'ensemble d'un bâtiment, d'un terrain ou d'un événement."),
+        ],
+        seo="Vidéaste et images de drone à Strasbourg",
+        description="Vidéos courtes pour les réseaux, vidéos de présentation et images de drone à Strasbourg et dans le Bas-Rhin. Tournage et montage. Devis gratuit."),
+    "site-web": dict(
+        nom="Site web", carte="Un site vitrine clair, qui présente votre activité et permet de vous contacter.",
+        image="site-web.webp", exemples=[], besoin="site",
+        titre="Un site vitrine pour être trouvé par de nouveaux clients",
+        accroche="Votre site vieillit ? Vous n'avez pas encore de site pour votre activité ?",
+        texte="Nous réalisons votre site web vitrine. Il présente votre activité, montre votre travail et permet de vous contacter. Vous gagnez en visibilité auprès des personnes qui ne vous connaissent pas encore.",
+        problemes=[
+            ("On ne vous trouve pas sur Google ?", "Nous préparons chaque page pour les moteurs de recherche, avec votre métier et votre ville."),
+            ("Votre site s'affiche mal sur téléphone ?", "Le nouveau site s'adapte au téléphone, à la tablette et à l'ordinateur."),
+            ("Vous n'avez pas de belles images à y mettre ?", "Nous faisons aussi les photos, les vidéos et le logo. Vous parlez aux mêmes personnes du début à la fin."),
+        ],
+        seo="Création de site web vitrine à Strasbourg",
+        description="Votre site vieillit ou vous n'en avez pas encore ? Nous créons votre site vitrine à Strasbourg et dans le Bas-Rhin, photos comprises si besoin. Devis gratuit."),
+    "graphisme": dict(
+        nom="Graphisme", carte="Logo, affiches, flyers et cartes de visite, dans les couleurs de votre marque.",
+        image="graphisme.webp", exemples=["cirk-etoile", "association-innenheim"], besoin="graphisme",
+        titre="Un logo et des visuels que l'on reconnaît",
+        accroche="Vos supports changent de style à chaque fois ?",
+        texte="Nous créons votre logo, vos affiches, vos flyers et vos cartes de visite, avec les mêmes couleurs et le même style partout.",
+        problemes=[
+            ("Vous lancez votre activité ?", "Nous créons votre logo et choisissons avec vous les couleurs et les polices à réutiliser partout."),
+            ("Votre logo est flou ou daté ?", "Nous le redessinons dans des fichiers nets, de la carte de visite à la vitrine."),
+            ("Vous avez un événement à annoncer ?", "Nous préparons l'affiche, le flyer et les versions pour vos réseaux, prêts à imprimer et à publier."),
+        ],
+        seo="Logo, affiches et flyers à Strasbourg",
+        description="Création de logos, affiches, flyers et cartes de visite pour entreprises et associations à Strasbourg et dans le Bas-Rhin. Devis gratuit."),
 }
 
 # Équipe (textes tirés de la page « À propos » actuelle, raccourcis).

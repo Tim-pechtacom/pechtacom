@@ -8,6 +8,7 @@
 - `fonts/` : Mazzard (titres) et Nunito (texte, en attendant All Round Gothic), hébergées sur le site.
 - `logos/` : logo rond en dégradé (en-tête) et logo blanc (pied de page), tirés de la charte.
 - `equipe/` : portraits de Tim et Chloé allégés pour le web.
+- `prestations/` : images des pages Site web et Graphisme (grande image et petite version `icone-…`). Les textes des quatre pages sont dans `contenu.py`, bloc `PRESTATIONS`.
 - `build.py` : génère les pages. La vidéo de l'accueil se règle en haut du fichier (`HERO_VIDEO`, `HERO_EXTRAIT`).
 
 - `partage/` : image affichée quand on partage le site (1200 × 630) et icône pour iPhone.

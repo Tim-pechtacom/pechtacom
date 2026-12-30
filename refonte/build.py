@@ -22,9 +22,6 @@ CLOUD = "https://res.cloudinary.com/deteat3at"
 MEDIAS = json.load(open(ICI / "medias.json"))
 # Deux couleurs par photo (haut, bas), relevées par couleurs.py : affichées pendant le chargement de l'écran zoom.
 COULEURS = json.load(open(ICI / "couleurs.json")) if (ICI / "couleurs.json").exists() else {}
-MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
-_d = datetime.date.today()
-MAJ = f"{_d.day} {MOIS[_d.month - 1]} {_d.year}"
 e = html.escape
 
 # Vidéo du grand visuel d'accueil : un extrait de 14 s du reportage CROEC.
@@ -83,7 +80,23 @@ TETE_JS = ("(function(h){h.classList.add('js');"
            "if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('arrivee');"
            "try{if(sessionStorage.getItem('pt-zoom')==='1'){sessionStorage.removeItem('pt-zoom');"
            "if(/\\/projets\\/$/.test(location.pathname))h.classList.add('zoom-actif')}}catch(e){}"
-           "addEventListener('pagereveal',function(e){if(!e.viewTransition)return;h.classList.add('vt');"
+           # Prestations : ici et non dans site.js, pour que l'animation marche même si on clique avant la fin du chargement.
+           "var clic=null;addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-presta] h3 a');"
+           "if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;clic=a.closest('[data-presta]').querySelector('img');"
+           "try{sessionStorage.setItem('pt-presta',a.pathname)}catch(x){}});"
+           "addEventListener('pageswap',function(e){var t=e.activation,x=clic;clic=null;if(!e.viewTransition)return;"
+           "if(!x&&t&&t.navigationType==='traverse'&&t.entry&&t.entry.url&&new URL(t.entry.url).pathname===h.dataset.accueil)x=document.getElementById('presta-image');"
+           "if(!x)return;x.style.viewTransitionName='presta';x.style.borderRadius='0';"
+           "e.viewTransition.finished.then(function(){x.style.viewTransitionName='';x.style.borderRadius=''})});"
+           "addEventListener('pagereveal',function(e){var c=null;try{c=sessionStorage.getItem('pt-presta');sessionStorage.removeItem('pt-presta')}catch(x){}"
+           "if(!e.viewTransition)return;h.classList.add('vt');"
+           # Prestations : l'icône cliquée devient la grande image de la page, et inversement au retour.
+           "var de=window.navigation&&navigation.activation&&navigation.activation.from,p=/\\/prestations\\/([^\\/]+)\\//,"
+           "m=de&&de.url&&p.exec(de.url),x=null;"
+           "if(c===location.pathname)x=document.getElementById('presta-image');"
+           "else if(m&&navigation.activation.navigationType==='traverse')x=document.querySelector('[data-presta='+m[1]+'] img');"
+           "if(x){h.classList.add('vt-presta');x.style.viewTransitionName='presta';"
+           "e.viewTransition.finished.then(function(){x.style.viewTransitionName='';h.classList.remove('vt-presta')})}"
            "var a=window.navigation&&navigation.activation;if(a&&a.navigationType==='traverse'){h.classList.add('retour');"
            "e.viewTransition.finished.then(function(){h.classList.remove('retour')})}})"
            "})(document.documentElement)")
@@ -103,14 +116,14 @@ def entreprise():
     """Fiche complète de l'entreprise : uniquement des informations visibles sur le site."""
     return ENTREPRISE | {
         "alternateName": "Pechtacom",
-        "description": "Photo, vidéo et graphisme à Strasbourg et dans le Bas-Rhin, pour les entreprises, les associations et les particuliers.",
+        "description": "Photo, vidéo, site web et graphisme à Strasbourg et dans le Bas-Rhin, pour les entreprises, les associations et les particuliers.",
         "email": C.CONTACT_EMAIL,
         "logo": SITE + "/assets/apple-touch-icon.png",
         "image": SITE + "/assets/partage.jpg",
         "address": {"@type": "PostalAddress", "addressLocality": "Strasbourg", "addressRegion": "Grand Est", "addressCountry": "FR"},
         "areaServed": [{"@type": "City", "name": "Strasbourg"}, {"@type": "AdministrativeArea", "name": "Bas-Rhin"}],
         "priceRange": "À partir de 485 €",
-        "knowsAbout": ["Photographie", "Vidéo", "Prise de vues par drone", "Réseaux sociaux", "Graphisme"],
+        "knowsAbout": ["Photographie", "Vidéo", "Prise de vues par drone", "Création de site web", "Graphisme"],
         "founder": [{"@type": "Person", "name": m["nom"], "jobTitle": m["role"]} for m in C.EQUIPE],
         "sameAs": [u for _, u in C.RESEAUX],
     }
@@ -165,7 +178,7 @@ def page(titre, description, corps, *, chemin, adresse=None, donnees=(), partage
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">''' if indexer else ""
     return csp(f'''<!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-accueil="{BASE}/">
 <head>
   <meta charset="UTF-8">
   <!--CSP-->
@@ -179,7 +192,7 @@ def page(titre, description, corps, *, chemin, adresse=None, donnees=(), partage
   <link rel="preload" href="{lien('/assets/fonts/mazzard-semibold.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{lien('/assets/site.css')}?v={version('site.css')}">
   <script>{TETE_JS}</script>
-  <link rel="preconnect" href="{CLOUD}">
+  <link rel="preconnect" href="{CLOUD}">{'<link rel="expect" href="#presta-image" blocking="render">' if classe == "p-presta" else ""}
 </head>
 <body class="{classe}" data-base="{BASE}">{loader}{prog}
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -222,7 +235,7 @@ def page(titre, description, corps, *, chemin, adresse=None, donnees=(), partage
 {pied()}{barre}
 <a class="haut" href="#" aria-label="Revenir en haut de la page">{ICONES["haut"]}</a>
 <p class="annonce sr" aria-live="polite"></p>
-<script src="{lien('/assets/site.js')}?v={version('site.js')}" defer></script>
+<script src="{lien('/assets/site.js')}?v={version('site.js')}" defer fetchpriority="high"></script>
 </body>
 </html>
 ''')
@@ -233,12 +246,16 @@ def pied():
   <div class="pied-in">
     <div>
       <img src="{lien('/assets/logos/logo-blanc.webp')}" alt="Pech'tacom" width="140" height="78" loading="lazy">
-      <p>Photo, vidéo et graphisme à Strasbourg et dans le Bas-Rhin.</p>
+      <p>Photo, vidéo, site web et graphisme à Strasbourg et dans le Bas-Rhin.</p>
     </div>
     <div>
       <p class="pied-titre">Nous écrire</p>
       <p>{copier_email("email-clair")}</p>
       <ul class="reseaux">{''.join(f'<li><a href="{u}" rel="noopener" target="_blank">{n}</a></li>' for n, u in C.RESEAUX)}</ul>
+    </div>
+    <div>
+      <p class="pied-titre">Prestations</p>
+      <ul class="liens-pied">{''.join(f'<li><a href="{lien(f"/prestations/{s}/")}">{e(p["nom"])}</a></li>' for s, p in C.PRESTATIONS.items())}</ul>
     </div>
     <div>
       <p class="pied-titre">Le site</p>
@@ -250,7 +267,7 @@ def pied():
       </ul>
     </div>
   </div>
-  <p class="pied-bas">© 2026 Pech'tacom. Site mis à jour le {MAJ}. Ce site n'utilise pas de cookies de suivi.</p>
+  <p class="pied-bas">© 2026 Pech'tacom. Ce site n'utilise pas de cookies de suivi.</p>
 </footer>'''
 
 
@@ -306,6 +323,70 @@ def vignette(slug, niveau="h3", n=0):
 </li>'''
 
 
+FLECHE = '<svg class="fleche" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def image_prestation(slug, w, format_):
+    """Photo d'un projet (Cloudinary) ou image du dossier prestations. La même sert à l'icône et à la grande image."""
+    im = C.PRESTATIONS[slug]["image"]
+    if im.endswith(".webp"):
+        return lien(f"/assets/prestations/{'icone-' if w <= 240 else ''}{im}")
+    if im.startswith("video:"):
+        return f"{CLOUD}/video/upload/so_3,c_fill,ar_{format_},g_center,f_auto,q_auto,w_{w}/{im[6:]}.jpg"
+    return cover(im, w, f"c_fill,ar_{format_},g_auto")
+
+
+def cartes_prestations(sauf=None):
+    """Cartes cliquables : le lien du titre couvre toute la carte, sauf le lien vers l'exemple."""
+    out = ""
+    for s, p in C.PRESTATIONS.items():
+        if s == sauf:
+            continue
+        ex = f"""<a class="exemple" href="{lien(f"/projets/{p['exemples'][0]}/")}">Exemple&nbsp;: {e(C.PROJETS[p['exemples'][0]]['court'])}</a>""" if p["exemples"] else '<span class="exemple">Exemple&nbsp;: ce site</span>'
+        out += f"""<li data-presta="{s}">
+    <img src="{image_prestation(s, 240, '1:1')}" alt="" loading="lazy" width="120" height="120">
+    <div><h3><a href="{lien(f'/prestations/{s}/')}">{e(p['nom'])}{FLECHE}</a></h3><p>{e(p['carte'])}</p>{ex if not sauf else ''}</div>
+  </li>"""
+    return f'<ul class="services">{out}</ul>'
+
+
+def prestation(slug):
+    p = C.PRESTATIONS[slug]
+    adresse, devis_ = f"/prestations/{slug}/", lien("/devis/") + f"?besoin={p['besoin']}"
+    icone, locale = image_prestation(slug, 240, "1:1"), p["image"].endswith(".webp")
+    src = image_prestation(slug, 1200, "4:3")
+    jeu = "" if locale else f' srcset="{", ".join(f"{image_prestation(slug, w, "4:3")} {w}w" for w in (600, 900, 1200, 1600))}" sizes="(max-width: 1024px) 100vw, 50vw"'
+    exemples = f'''
+<section class="bloc" aria-labelledby="t-exemples">
+  <h2 id="t-exemples">Ce que nous avons déjà fait</h2>
+  <ul class="vignettes">{''.join(vignette(s) for s in p['exemples'])}</ul>
+</section>''' if p["exemples"] else ""
+    corps = f'''
+<section class="bloc presta" aria-labelledby="t-presta">
+  <div class="presta-texte">
+    <h1 id="t-presta"{entree(1)}>{e(p['titre'])}</h1>
+    <p class="presta-accroche"{entree(2)}>{e(p['accroche']).replace(' ?', '&nbsp;?')}</p>
+    <p{entree(3)}>{e(p['texte']).replace(' :', '&nbsp;:')}</p>
+    <p class="actions"{entree(4)}><a class="btn" href="{devis_}">Demander un devis</a> <a class="lien-simple" href="{lien('/#t-services')}">Toutes les prestations</a></p>
+  </div>
+  <div class="presta-image" id="presta-image" style="background-image:url('{icone}')"><img src="{src}"{jeu} alt="" width="1200" height="900" fetchpriority="high"></div>
+</section>
+<section class="bloc bloc-beige" aria-labelledby="t-problemes">
+  <h2 id="t-problemes">Vous êtes dans ce cas&nbsp;?</h2>
+  <ul class="problemes">{''.join(f"<li><h3>{e(q).replace(' ?', '&nbsp;?')}</h3><p>{e(r)}</p></li>" for q, r in p['problemes'])}</ul>
+</section>{exemples}
+<section class="bloc autres" aria-labelledby="t-autres">
+  <h2 id="t-autres">Nos autres prestations</h2>
+  {cartes_prestations(sauf=slug)}
+</section>
+{fin_de_page("Parlons de votre projet", devis_)}'''
+    service = {"@type": "Service", "name": p["seo"], "serviceType": p["nom"], "url": SITE + adresse, "description": p["texte"],
+               "provider": {"@id": SITE + "/#entreprise"}, "areaServed": [{"@type": "City", "name": "Strasbourg"}, {"@type": "AdministrativeArea", "name": "Bas-Rhin"}]}
+    partage = None if locale else image_prestation(slug, 1200, "40:21").replace("f_auto", "f_jpg")
+    return page(f"{p['seo']} – Pech'tacom", p["description"], corps, chemin=BASE + adresse, partage=partage, classe="p-presta",
+                donnees=[ENTREPRISE, fil((p["nom"], adresse)), service])
+
+
 def accueil():
     poster_d = f"{CLOUD}/video/upload/so_8,f_auto,q_auto,w_1600/{HERO_VIDEO}.jpg"
     poster_m = f"{CLOUD}/video/upload/so_8,c_fill,ar_9:16,g_center,f_auto,q_auto,w_720/{HERO_VIDEO}.jpg"
@@ -320,12 +401,6 @@ def accueil():
     anneau = "".join(f'''<li style="--i:{i}"><a href="{lien(f'/projets/{s}/')}" data-nom="{e(C.PROJETS[s]['court'])}" data-resume="{e(C.PROJETS[s]['resume'])}">
       <img src="{cover(s, 520, 'c_fill,ar_3:4,g_auto')}" srcset="{cover_srcset(s, (320, 520, 800), 'c_fill,ar_3:4,g_auto')}" sizes="(max-width: 768px) 160px, 280px" alt="{e(C.PROJETS[s]['court'])}" fetchpriority="low" decoding="async" width="520" height="693" draggable="false"></a></li>'''
                      for i, s in enumerate(cyl))
-    services = [
-        ("Photo", "Vos locaux, vos produits, votre équipe et vos événements, photographiés pour votre site et vos publications.", "bomb-squad"),
-        ("Vidéo et drone", "Vidéos courtes au format des réseaux sociaux, vidéos de présentation et images aériennes.", "pompiers-innenheim"),
-        ("Réseaux sociaux", "Des publications régulières, avec des photos et des visuels qui vous ressemblent.", "restaurant-mandala"),
-        ("Graphisme", "Logo, affiches, flyers et cartes de visite, dans les couleurs de votre marque.", "association-innenheim"),
-    ]
     # Étapes posées sur la courbe (repère 1200 × 600) : x, y du point, texte au-dessus ou en dessous, couleur.
     etapes = [
         ("On en parle", "Vous répondez à 4 questions en ligne. Tim ou Chloé vous rappelle ou vous écrit sous 48 h.", 80, 300, "dessous", "#ffda00"),
@@ -343,7 +418,7 @@ def accueil():
   <div class="hero-voile" aria-hidden="true"></div>
   <div class="hero-haut">
     <h1 id="t-hero"{entree(1)}>Des images qui font vivre votre site et vos réseaux.</h1>
-    <p class="hero-phrase"{entree(2)}>Photo, vidéo et graphisme à Strasbourg et dans le Bas-Rhin. Devis gratuit sous 48&nbsp;h.</p>
+    <p class="hero-phrase"{entree(2)}>Photo, vidéo, site web et graphisme à Strasbourg et dans le Bas-Rhin. Devis gratuit sous 48&nbsp;h.</p>
   </div>
   <div class="hero-bas">
     <div class="hero-ligne"{entree(3)}>
@@ -373,10 +448,7 @@ def accueil():
 
 <section class="bloc bloc-beige" aria-labelledby="t-services">
   <h2 id="t-services">Ce que nous faisons</h2>
-  <ul class="services">{''.join(f"""<li>
-    <img src="{cover(s, 240, 'c_fill,ar_1:1,g_auto')}" alt="" loading="lazy" width="120" height="120">
-    <div><h3>{e(t)}</h3><p>{e(d)}</p><a href="{lien(f'/projets/{s}/')}">Exemple&nbsp;: {e(C.PROJETS[s]['court'])}</a></div>
-  </li>""" for t, d, s in services)}</ul>
+  {cartes_prestations()}
 </section>
 
 <section class="parcours" aria-labelledby="t-etapes">
@@ -419,17 +491,17 @@ def accueil():
 
 {fin_de_page("Un projet pour votre site ou vos réseaux ?")}
 </div>'''
-    return page("Photo, vidéo et graphisme à Strasbourg – Pech'tacom",
-                "Photos, vidéos et visuels pour le site et les réseaux sociaux des entreprises, associations et particuliers de Strasbourg et du Bas-Rhin.",
+    return page("Photo, vidéo, site web et graphisme à Strasbourg – Pech'tacom",
+                "Photos, vidéos, sites vitrines et visuels pour les entreprises, les associations et les particuliers de Strasbourg et du Bas-Rhin. Devis gratuit sous 48 h.",
                 corps, chemin=BASE + "/", donnees=[entreprise(), {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Pech'tacom", "inLanguage": "fr", "publisher": {"@id": SITE + "/#entreprise"}}], classe="p-accueil", accueil=True)
 
 
-def fin_de_page(titre):
+def fin_de_page(titre, devis_=None):
     return f'''<section class="fin" aria-labelledby="t-fin">
   <img class="fin-logo" src="{lien('/assets/logos/logo-degrade.webp')}" alt="" width="96" height="96" loading="lazy">
   <h2 id="t-fin">{e(titre)}</h2>
   <p>Répondez à 4 questions, on vous envoie un devis gratuit.</p>
-  <p><a class="btn" href="{lien('/devis/')}">Demander un devis</a></p>
+  <p><a class="btn" href="{devis_ or lien('/devis/')}">Demander un devis</a></p>
   <p class="petit">Vous préférez écrire&nbsp;? {copier_email()}</p>
 </section>'''
 
@@ -528,7 +600,6 @@ def projets():
   <div class="filtres" role="group" aria-label="Filtrer les projets"{entree(3)}>{filtres}</div>
   <ul class="vignettes" id="liste-projets">{''.join(vignette(s, "h2", min(i + 4, 8)) for i, s in enumerate(C.ORDRE))}</ul>
   <p class="vide" hidden>Aucun projet dans cette catégorie pour l'instant.</p>
-  <p class="petit">Liste mise à jour le {MAJ}.</p>
 </section>
 {fin_de_page("Votre projet pourrait être le suivant")}'''
     return page("Nos projets photo, vidéo et graphisme – Pech'tacom",
@@ -623,18 +694,21 @@ def equipe():
 
 def devis():
     etapes = [
-        ("besoin", "De quoi avez-vous besoin ?", ["Des photos", "Des vidéos", "Des photos et des vidéos", "Du contenu régulier pour mes réseaux", "Un logo, une affiche ou un flyer", "Autre chose"]),
+        ("besoin", "De quoi avez-vous besoin ?", ["Des photos", "Des vidéos", "Des photos et des vidéos", "Un site internet", "Un logo, une affiche ou un flyer", "Autre chose"]),
         ("support", "Où seront utilisées ces images ?", ["Sur mon site internet", "Sur mes réseaux sociaux", "Sur les deux", "Sur un support imprimé ou un événement"]),
+        ("site", "Avez-vous déjà un site ?", ["Non, pas encore", "Oui, mais il vieillit", "Oui, je veux l'améliorer"]),
         ("profil", "Vous êtes…", ["Une entreprise ou un commerce", "Une association", "Un particulier"]),
         ("delai", "Pour quand ?", ["Ce mois-ci", "Dans 1 à 3 mois", "Pas de date précise"]),
     ]
-    total = len(etapes) + 1
+    # Les étapes « support » et « site » sont la même étape 2 : la réponse à la première question décide laquelle s'affiche.
+    POUR = {"support": (2, ' data-pour="images"'), "site": (2, ' data-pour="site" disabled'), "profil": (3, ""), "delai": (4, ""), "besoin": (1, "")}
+    total = len(etapes)
     html_etapes = "".join(f'''
-  <fieldset class="etape" data-etape="{i}"{'' if i == 1 else ' hidden'}>
+  <fieldset class="etape" data-etape="{i}"{pour}{'' if i == 1 else ' hidden'}>
     <legend><span class="compteur">Étape {i} sur {total}</span>{e(q)}</legend>
     <div class="choix">{''.join(f'<label><input type="radio" name="{nom}" value="{e(o)}" required><span>{e(o)}</span></label>' for o in opts)}</div>
     {'' if i == 1 else '<button type="button" class="retour-etape lien-simple">Étape précédente</button>'}
-  </fieldset>''' for i, (nom, q, opts) in enumerate(etapes, 1))
+  </fieldset>''' for nom, q, opts in etapes for i, pour in [POUR[nom]])
     corps = f'''
 <section class="bloc devis">
   <h1{entree(1)}>Demander un devis</h1>
@@ -672,14 +746,14 @@ def devis():
   </div>
   <p class="petit alternative">Vous préférez écrire directement&nbsp;? {copier_email()}</p>
 </section>'''
-    return page("Devis photo, vidéo ou graphisme à Strasbourg – Pech'tacom",
-                "Demandez un devis gratuit pour vos photos, vidéos ou visuels à Strasbourg et dans le Bas-Rhin : 4 questions, réponse sous 48 h, sans engagement.",
+    return page("Devis photo, vidéo, site ou logo à Strasbourg – Pech'tacom",
+                "Demandez un devis gratuit pour vos photos, vidéos, site ou visuels à Strasbourg et dans le Bas-Rhin : 4 questions, réponse sous 48 h, sans engagement.",
                 corps, chemin=BASE + "/devis/", donnees=[ENTREPRISE, fil(("Demander un devis", "/devis/"))], classe="p-devis", cta=False)
 
 
 def mentions():
     L = C.LEGAL
-    editeur = [("Site", "pechtacom.fr"), ("Éditeur", L["editeur"]), ("Statut", L["statut"]), ("SIRET", L["siret"]), ("Adresse", L["adresse"]),
+    editeur = [("Site", "pechtacom.fr"), ("Éditeur", L["editeur"]), ("Statut", L["statut"]), ("SIREN", L["siren"]), ("Adresse", L["adresse"]),
                ("Téléphone", L["telephone"]), ("E-mail", C.CONTACT_EMAIL), ("Responsable de la publication", L["responsable"])]
     conservation = f"<p>{e(L['conservation'])}</p>" if L["conservation"] else ""
     corps = f'''
@@ -717,7 +791,7 @@ def introuvable():
 # ---------- Anciennes adresses ----------
 # GitHub Pages ne sait pas faire de redirection 301. Une redirection immédiate dans la page est son équivalent pour Google.
 ANCIENNES = {"accueil/index.html": "/", "a-propos/index.html": "/equipe/", "about.html": "/equipe/", "contact/index.html": "/devis/",
-             "tarifs/index.html": "/equipe/#questions", "nos-projets/index.html": "/projets/", "v2/index.html": "/"}
+             "tarifs/index.html": "/equipe/#questions", "nos-projets/index.html": "/projets/", "v2/index.html": "/", "prestations/index.html": "/#t-services"}
 
 
 def redirection(vers):
@@ -736,7 +810,7 @@ def redirection(vers):
 
 
 def plan():
-    pages = ["/", "/projets/", *(f"/projets/{s}/" for s in C.ORDRE), "/equipe/", "/devis/", "/mentions-legales/"]
+    pages = ["/", "/projets/", *(f"/projets/{s}/" for s in C.ORDRE), *(f"/prestations/{s}/" for s in C.PRESTATIONS), "/equipe/", "/devis/", "/mentions-legales/"]
     jour = datetime.date.today().isoformat()
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{jour}</lastmod></url>\n" for p in pages) + "</urlset>\n")
@@ -750,6 +824,7 @@ def index_recherche():
                   "m": " ".join([p["titre"], p["client"], p.get("lieu") or "", " ".join(p["services"]), " ".join(p["texte"])])})
     r += [
         {"t": "L'équipe", "d": "Tim, photographe et vidéaste, et Chloé, directrice artistique.", "u": lien("/equipe/"), "k": "Page", "m": "tim chloé équipe à propos qui sommes-nous"},
+        *({"t": p["nom"], "d": p["carte"], "u": lien(f"/prestations/{s}/"), "k": "Prestation", "m": " ".join([p["titre"], p["accroche"], p["texte"], p["seo"]])} for s, p in C.PRESTATIONS.items()),
         {"t": "Demander un devis", "d": "4 questions, devis gratuit sous 48 h.", "u": lien("/devis/"), "k": "Page", "m": "devis prix tarif contact contacter"},
         {"t": "Tous les projets", "d": "Photos, vidéos, réseaux sociaux et graphisme.", "u": lien("/projets/"), "k": "Page", "m": "projets réalisations portfolio"},
     ]
@@ -766,12 +841,14 @@ def ecrire(chemin, contenu):
 
 def main():
     # À la racine, /assets contient aussi des fichiers partagés (intro, favicon, questionnaire) : on ne le vide pas.
-    for d in ("projets", "equipe", "devis", "mentions-legales", *(() if EN_LIGNE else ("assets",))):
+    for d in ("projets", "prestations", "equipe", "devis", "mentions-legales", *(() if EN_LIGNE else ("assets",))):
         shutil.rmtree(SORTIE / d, ignore_errors=True)
     ecrire("index.html", accueil())
     ecrire("projets/index.html", projets())
     for i, s in enumerate(C.ORDRE):
         ecrire(f"projets/{s}/index.html", projet(s, C.ORDRE[(i + 1) % len(C.ORDRE)]))
+    for s in C.PRESTATIONS:
+        ecrire(f"prestations/{s}/index.html", prestation(s))
     ecrire("equipe/index.html", equipe())
     ecrire("devis/index.html", devis())
     ecrire("mentions-legales/index.html", mentions())
@@ -791,6 +868,7 @@ def main():
         shutil.copy(ICI / f, SORTIE / "assets" / f)
     shutil.copytree(ICI / "fonts", SORTIE / "assets" / "fonts", dirs_exist_ok=True)
     shutil.copytree(ICI / "logos", SORTIE / "assets" / "logos", dirs_exist_ok=True)
+    shutil.copytree(ICI / "prestations", SORTIE / "assets" / "prestations", dirs_exist_ok=True)
     shutil.copytree(ICI / "equipe", SORTIE / "assets" / "equipe", dirs_exist_ok=True)
     print("Pages générées dans", SORTIE)
 

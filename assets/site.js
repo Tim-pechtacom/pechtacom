@@ -99,7 +99,7 @@
           setTimeout(function () { o.el.classList.remove('monte'); o.el.style.removeProperty('--rang'); }, 1600);
         });
       }, { rootMargin: '0px 0px -6% 0px' });
-      $$('.services li, .vignette, .duo li, .portraits li, .galerie li, .titre-ligne, .bloc > h2, .equipe-grille > div, .faq details, .suivant, .fin > *').forEach(function (el) {
+      $$('.services li, .problemes li, .vignette, .duo li, .portraits li, .galerie li, .titre-ligne, .bloc > h2, .equipe-grille > div, .faq details, .suivant, .fin > *').forEach(function (el) {
         if (el.getBoundingClientRect().top < innerHeight) return;   // déjà à l'écran : on n'y touche pas
         el.removeAttribute('data-entree'); el.classList.add('bas'); monter.observe(el);
       });
@@ -541,10 +541,10 @@
   /* ---------- Parcours de devis : une question par écran ---------- */
   var form = document.getElementById('form-devis');
   if (form) {
-    var etapes = form.querySelectorAll('.etape'), barre = document.querySelector('.progression span');
+    var toutes = $$('.etape', form), etapes = toutes.filter(function (f) { return !f.disabled; }), barre = document.querySelector('.progression span');
     var champ = document.getElementById('contact'), erreurContact = document.getElementById('contact-erreur');
     var erreurEnvoi = document.getElementById('envoi-erreur'), courante = 0;
-    var LIBELLES = { besoin: 'Besoin', support: 'Utilisation', profil: 'Vous êtes', delai: 'Pour quand', contact: 'Contact', prenom: 'Prénom', message: 'Message' };
+    var LIBELLES = { besoin: 'Besoin', site: 'Site actuel', support: 'Utilisation', profil: 'Vous êtes', delai: 'Pour quand', contact: 'Contact', prenom: 'Prénom', message: 'Message' };
 
     // Place la question et ses réponses au milieu de l'écran, sous l'en-tête. Trop haute pour l'écran : on part de son début.
     var ligne = document.querySelector('.progression');
@@ -557,13 +557,21 @@
       var marge = Math.max(16, (place - (bas - haut)) / 2);
       scrollTo({ top: Math.max(0, scrollY + haut - tete - marge), behavior: calme ? 'auto' : 'smooth' });
     }
-    function aller(k) {
+    // La question 2 dépend de la première réponse : un site internet, ou des images et des visuels.
+    function suivreBesoin() {
+      var b = form.querySelector('[name=besoin]:checked'), site = !!b && b.value === 'Un site internet';
+      toutes.forEach(function (f) { if (f.dataset.pour) f.disabled = (f.dataset.pour === 'site') !== site; });
+      etapes = toutes.filter(function (f) { return !f.disabled; });
+    }
+    function aller(k, sansBouger) {
+      suivreBesoin();
       if (k < 0 || k >= etapes.length || k === courante) return;
       etapes[courante].hidden = true;
       courante = k;
       etapes[k].hidden = false;
       barre.style.width = Math.round((k + 1) / etapes.length * 100) + '%';
       var c = etapes[k].querySelector('input:checked') || etapes[k].querySelector('input:not([type=hidden])');
+      if (sansBouger) return;
       if (c) c.focus({ preventScroll: true });
       centrer(etapes[k]);
     }
@@ -580,6 +588,10 @@
       });
     });
     form.querySelectorAll('.retour-etape').forEach(function (b) { b.addEventListener('click', function () { aller(courante - 1); }); });
+
+    // Arrivée depuis une prestation : la première réponse est déjà connue, on passe à la suivante.
+    var connu = { photo: 'Des photos', video: 'Des vidéos', site: 'Un site internet', graphisme: 'Un logo, une affiche ou un flyer' }[new URLSearchParams(location.search).get('besoin')];
+    if (connu) $$('[name=besoin]', form).forEach(function (r) { if (r.value === connu) { r.checked = true; aller(1, true); } });
 
     function verifier() {
       var v = champ.value.trim(), chiffres = v.replace(/[\s.\-]/g, '');
