@@ -6,7 +6,9 @@
 /* ---------- FONTS ---------- */
 /* Mazzard (titres) → Manrope (closest free geometric sans)
    All Round Gothic (corps) → Nunito (closest free rounded sans) */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800;900&display=swap');
+/* Polices hébergées sur le site : aucun appel à Google */
+@font-face { font-family: "Mazzard"; src: url("/assets/fonts/mazzard-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("/assets/fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
 
 :root {
   /* Le site est conçu en clair : on refuse le mode sombre automatique des navigateurs */
@@ -46,7 +48,7 @@
   --pt-accent-soft:    #FFE5EC;
 
   /* ============== TYPE — FAMILIES ============== */
-  --pt-font-title: 'Manrope', 'Mazzard', system-ui, sans-serif; /* titles */
+  --pt-font-title: 'Mazzard', 'Nunito', system-ui, sans-serif; /* titles */
   --pt-font-body:  'Nunito', 'All Round Gothic', system-ui, sans-serif; /* body */
   --pt-font-mono:  ui-monospace, 'SF Mono', Menlo, monospace;
 

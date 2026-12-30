@@ -1,4 +1,4 @@
-# Refonte du site Pech'tacom
+# Site Pech'tacom : le générateur
 
 - `contenu.py` : tous les textes (projets, équipe, questions fréquentes). À modifier librement.
 - `medias.json` : les liens des photos et vidéos de chaque projet, repris du site actuel.
@@ -10,7 +10,17 @@
 - `equipe/` : portraits de Tim et Chloé allégés pour le web.
 - `build.py` : génère les pages. La vidéo de l'accueil se règle en haut du fichier (`HERO_VIDEO`, `HERO_EXTRAIT`).
 
-Aperçu : `python3 refonte/build.py` écrit les pages dans `/v2` (non indexées par Google).
+- `partage/` : image affichée quand on partage le site (1200 × 630) et icône pour iPhone.
+- `contenu.py`, bloc `LEGAL` : mentions légales. Une ligne vide n'est pas affichée.
 
-Ancienne version : le site d'avant la refonte est sauvegardé sous l'étiquette git `site-v1`.
-Pour le remettre en ligne tel quel : `git checkout site-v1 -- .` puis commit et push.
+## Mettre à jour le site
+
+1. Modifier `contenu.py`, `site.css` ou `site.js`. Ne pas modifier les pages générées : elles sont réécrites.
+2. Aperçu : `python3 refonte/build.py` écrit les pages dans `/v2` (non indexées par Google).
+3. Site public : `python3 refonte/build.py --racine`, puis commit et push. Cette commande refait aussi le sitemap,
+   le robots.txt, la page 404 et les redirections des anciennes adresses.
+
+## Ancienne version (V1)
+
+Le site d'avant la refonte est gardé en entier dans la branche git `V1` (et sous l'étiquette `site-v1`). Il n'est plus en ligne.
+Pour le remettre en ligne tel quel : supprimer les fichiers du nouveau site (`git rm -r .`), puis `git checkout V1 -- .`, commit et push.

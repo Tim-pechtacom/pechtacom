@@ -8,6 +8,13 @@ RESEAUX = [
     ("Facebook", "https://www.facebook.com/profile.php?id=61560342137131"),
 ]
 
+# Mentions légales. Une ligne vide ("") n'est pas affichée sur le site.
+# La loi demande aussi : nom complet de l'entrepreneur, adresse, téléphone et SIRET.
+LEGAL = dict(
+    editeur="Pech'tacom, Strasbourg", statut="", siret="", adresse="", telephone="", responsable="",
+    conservation="",   # exemple : "Nous supprimons les demandes sans suite au bout de 12 mois."
+)
+
 # Ordre d'affichage sur la page Projets (le plus récent d'abord).
 ORDRE = [
     "octobre-rose-innenheim", "croec", "pompiers-innenheim", "association-innenheim",

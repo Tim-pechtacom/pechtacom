@@ -52,6 +52,60 @@
     var cible = document.getElementById('contenu'); cible.setAttribute('tabindex', '-1'); cible.focus({ preventScroll: true });
   });
 
+  /* ---------- Effets au défilement ----------
+     Le premier écran reste en place pendant que la page blanche passe par-dessus ;
+     les blocs montent à leur arrivée, le milieu d'abord, puis la gauche, puis la droite. */
+  var dessous = document.querySelector('.dessous-page'), dessus = document.querySelector('.par-dessus');
+  var pied = document.querySelector('.pied'), corps = document.getElementById('contenu'), couvert = false;
+  if (!calme) {
+    doc.classList.add('effets');
+    if (dessous && dessus) {
+      var attenteC = false, hDessous = 1;
+      var mesurerC = function () {
+        hDessous = dessous.offsetHeight;
+        // Écran plus petit que le visuel : on le laisse défiler jusqu'à son bas avant de le figer.
+        dessous.style.setProperty('--colle', Math.min(0, innerHeight - hDessous) + 'px');
+        couvrir();
+      };
+      var couvrir = function () {
+        attenteC = false;
+        var c = Math.min(1, Math.max(0, 1 - dessus.getBoundingClientRect().top / Math.min(hDessous, innerHeight)));
+        dessous.style.setProperty('--c', c.toFixed(3));
+        if ((c >= 1) !== couvert) {
+          couvert = c >= 1; dessous.classList.toggle('couvert', couvert);
+          // Vidéo entièrement cachée : on l'arrête, puis on la relance au retour.
+          var vd = dessous.querySelector('video');
+          if (vd && vd.currentSrc && !dessous.classList.contains('en-pause')) { if (couvert) vd.pause(); else vd.play().catch(function () {}); }
+        }
+      };
+      addEventListener('scroll', function () { if (!attenteC) { attenteC = true; requestAnimationFrame(couvrir); } }, { passive: true });
+      addEventListener('resize', mesurerC); mesurerC();
+      // Au clavier : un lien caché sous la page blanche redevient visible.
+      dessous.addEventListener('focusin', function (ev) { if (ev.target.getBoundingClientRect().bottom > dessus.getBoundingClientRect().top) scrollTo({ top: 0 }); });
+    }
+    if (pied) pied.addEventListener('focusin', function (ev) {
+      if (getComputedStyle(pied).position === 'sticky' && ev.target.getBoundingClientRect().top < corps.getBoundingClientRect().bottom) scrollTo({ top: doc.scrollHeight });
+    });
+    if ('IntersectionObserver' in window) {
+      var monter = new IntersectionObserver(function (entrees) {
+        var lot = entrees.filter(function (en) { return en.isIntersecting; }).map(function (en) {
+          var r = en.boundingClientRect, x = r.left + r.width / 2 - innerWidth / 2;
+          return { el: en.target, y: Math.round(r.top / 40), d: Math.abs(x) < innerWidth * 0.08 ? 0 : x < 0 ? 1 : 2, x: Math.abs(x) };
+        }).sort(function (a, b) { return a.y - b.y || a.d - b.d || a.x - b.x; });
+        lot.forEach(function (o, k) {
+          monter.unobserve(o.el);
+          o.el.style.setProperty('--rang', Math.min(k, 6) * 90 + 'ms');
+          o.el.classList.add('monte'); void o.el.offsetWidth; o.el.classList.remove('bas');
+          setTimeout(function () { o.el.classList.remove('monte'); o.el.style.removeProperty('--rang'); }, 1600);
+        });
+      }, { rootMargin: '0px 0px -6% 0px' });
+      $$('.services li, .vignette, .duo li, .portraits li, .galerie li, .titre-ligne, .bloc > h2, .equipe-grille > div, .faq details, .suivant, .fin > *').forEach(function (el) {
+        if (el.getBoundingClientRect().top < innerHeight) return;   // déjà à l'écran : on n'y touche pas
+        el.removeAttribute('data-entree'); el.classList.add('bas'); monter.observe(el);
+      });
+    }
+  }
+
   /* ---------- Menu mobile : il sort du bouton qui l'ouvre ---------- */
   var btnMenu = document.querySelector('.btn-menu');
   function fermerMenu(rendreFocus) {
@@ -195,7 +249,7 @@
     var m = mobile.matches;
     hv.innerHTML = '<source src="' + (m ? hv.dataset.webmMobile : hv.dataset.webm) + '" type="video/webm"><source src="' + (m ? hv.dataset.mp4Mobile : hv.dataset.mp4) + '" type="video/mp4">';
     hv.addEventListener('playing', function () { hv.classList.add('joue'); });
-    var lancer = function () { hv.load(); var p = hv.play(); if (p && p.catch) p.catch(function () {}); };
+    var lancer = function () { hv.load(); if (couvert) return; var p = hv.play(); if (p && p.catch) p.catch(function () {}); };
     if (document.readyState === 'complete') lancer(); else addEventListener('load', lancer);
   }
   var btnPause = document.querySelector('.btn-pause');
@@ -209,7 +263,9 @@
   /* ---------- Carrousel cylindrique ----------
      Il tourne en continu. Il ne s'arrête que pendant qu'on le fait glisser (clic gauche maintenu),
      quand le clavier est dedans, ou avec le bouton « Arrêter la rotation ».
-     Au survol, l'image visée grossit et les autres s'assombrissent. */
+     Au survol, l'image visée grossit et les autres s'assombrissent.
+     Les cartes montent avec le défilement : celle du milieu d'abord, puis la gauche, puis la droite.
+     Elles restent posées sur un arc : celle qui quitte le milieu redescend un peu. */
   var cyl = document.querySelector('.cylindre');
   if (cyl) {
     var anneau = cyl.querySelector('.anneau'), items = $$('li', anneau), n = items.length, pas = 360 / n;
@@ -218,6 +274,25 @@
     var angle = 0, v = 0, cible = null, saisi = false, glisse = false, x0 = 0, a0 = 0, xPrec = 0, tPrec = 0, tAvant = 0;
     var visible = false, clavier = false, arret = calme, boucle = null, legPrec = -1, vise = null, px = 0, py = 0, dedans = false;
     var degParPx = function () { return mobile.matches ? 0.45 : 0.28; };
+
+    var section = cyl.closest('section'), montee = 1, hCarte = 0, hCyl = 0;
+    function monteeVoulue() {
+      if (calme) return 1;
+      var vh = innerHeight, debut = vh * 0.94, fin = Math.min(vh - hCyl - 50, vh * 0.36, debut - 160);
+      return Math.min(1, Math.max(0, (debut - cyl.getBoundingClientRect().top) / (debut - fin)));
+    }
+    function mesurerCyl() { hCyl = cyl.offsetHeight; hCarte = anneau.offsetHeight; }
+    function poserCartes() {
+      if (calme) return;
+      for (var j = 0; j < n; j++) {
+        var th = ((j * pas + angle) % 360 + 540) % 360 - 180, a = Math.abs(th), s = Math.sin(Math.min(a, 90) * Math.PI / 180);
+        var retard = Math.min(1, a / pas) * (th < 0 ? 0.2 : 0.4) + Math.min(1, Math.max(0, a - pas) / pas) * 0.1;
+        var t = Math.min(1, Math.max(0, (montee - retard) / 0.5)), m = 1 - Math.pow(1 - t, 3);
+        items[j].style.setProperty('--y', ((1 - m) * hCarte * 1.15 + s * s * hCarte * 0.22).toFixed(1) + 'px');
+        items[j].style.opacity = Math.min(1, m * 2.5).toFixed(2);
+      }
+      section.style.setProperty('--texte-vu', Math.min(1, Math.max(0, (montee - 0.7) / 0.3)).toFixed(2));
+    }
 
     function devant() { var k = Math.round(-angle / pas) % n; return k < 0 ? k + n : k; }
     function majLegende() {
@@ -237,7 +312,7 @@
       cyl.classList.toggle('vise-actif', !!li);
       majLegende();
     }
-    function dessiner() { anneau.style.setProperty('--angle', angle + 'deg'); majLegende(); }
+    function dessiner() { anneau.style.setProperty('--angle', angle + 'deg'); poserCartes(); majLegende(); }
     function enMarche() { return !(arret || clavier); }
     function tourner(t) {
       boucle = null;
@@ -253,8 +328,9 @@
           angle += v * dt;
         }
       }
+      var mv = monteeVoulue(); montee += (mv - montee) * (1 - Math.exp(-dt * 9)); if (Math.abs(mv - montee) < 0.002) montee = mv;
       dessiner(); viser();
-      if (visible && (glisse || cible !== null || v !== 0 || enMarche())) boucle = requestAnimationFrame(tourner);
+      if (visible && (glisse || cible !== null || v !== 0 || montee !== mv || enMarche())) boucle = requestAnimationFrame(tourner);
       else tAvant = 0;
     }
     function relancer() { if (!boucle && visible) boucle = requestAnimationFrame(tourner); }
@@ -318,6 +394,9 @@
       arret = !arret; btnStop.textContent = arret ? 'Relancer la rotation' : 'Arrêter la rotation';
       relancer();
     });
+    mesurerCyl(); montee = monteeVoulue();
+    addEventListener('resize', function () { mesurerCyl(); relancer(); });
+    addEventListener('scroll', relancer, { passive: true });
     dessiner();
   }
 
@@ -393,7 +472,7 @@
         filtres.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         vignettes.forEach(function (v) {
           var ok = f === 'tout' || v.dataset.cats.split(' ').indexOf(f) !== -1;
-          v.hidden = !ok; v.classList.remove('filtree');
+          v.hidden = !ok; v.classList.remove('filtree', 'bas', 'monte');
           if (ok) { nb++; v.removeAttribute('data-entree'); if (!calme) { void v.offsetWidth; v.classList.add('filtree'); v.style.animationDelay = (nb - 1) * 50 + 'ms'; } }
         });
         if (vide) vide.hidden = nb > 0;

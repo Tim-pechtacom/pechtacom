@@ -41,7 +41,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
-body { margin: 0; background: var(--fond); color: var(--texte); font: 400 18px/1.6 var(--police-texte); }
+body { margin: 0; isolation: isolate; background: var(--fond); color: var(--texte); font: 400 18px/1.6 var(--police-texte); }
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 { font-family: var(--police-titre); font-weight: 600; line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 .5em; text-wrap: balance; }
 h1 { font-size: clamp(38px, 6vw, 76px); }
@@ -179,6 +179,26 @@ button { font-family: inherit; }
 .js .attente.charge img { opacity: 1; }
 @keyframes lueur { from { background-position: 150% 0; } to { background-position: -100% 0; } }
 
+/* ---------- Effets au défilement ----------
+   1. Le premier écran reste en place, s'assombrit, et la page blanche monte par-dessus.
+   2. Les cartes et les blocs montent en arrivant : le milieu d'abord, puis la gauche, puis la droite.
+   3. En bas, la page blanche se soulève et découvre le pied de page.
+   Tout dépend de site.js : sans lui, la page s'affiche normalement. */
+.par-dessus { position: relative; z-index: 1; background: var(--fond); }
+main { background: var(--fond); }
+.effets .dessous-page { position: sticky; top: var(--colle, 0px); }
+.effets .par-dessus { border-radius: 40px 40px 0 0; box-shadow: 0 -24px 60px -12px rgba(0, 0, 0, .45); }
+.effets .dessous-page::after { content: ""; position: absolute; inset: 0; background: #100e10; opacity: calc(var(--c, 0) * .7); pointer-events: none; }
+.effets .hero-haut, .effets .hero-bas, .effets .projet-une-texte { transform: translate3d(0, calc(var(--c, 0) * -70px), 0); }
+.couvert .defile-piste ul, .couvert > img { animation-play-state: paused; }
+.bas { opacity: 0; transform: translateY(64px); }
+.monte { transition: opacity 500ms var(--rang, 0ms), transform 850ms var(--ease) var(--rang, 0ms); }
+@media (min-width: 769px) and (min-height: 640px) {
+  .effets .pied { position: sticky; bottom: 0; z-index: -1; }
+  .effets main { border-radius: 0 0 40px 40px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .45); }
+  .effets .par-dessus, .effets main > :last-child { border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; }
+}
+
 /* ---------- Carrousel cylindrique ---------- */
 .cylindre-bloc { overflow: hidden; max-width: none; }
 .cylindre-bloc > * { max-width: var(--largeur); margin-left: auto; margin-right: auto; }
@@ -186,12 +206,13 @@ button { font-family: inherit; }
 .cylindre.saisi { cursor: grabbing; }
 .cylindre:focus-visible { outline-offset: -3px; }
 .anneau { list-style: none; margin: 0 0 0 calc(var(--w) / -2); padding: 0; position: absolute; left: 50%; top: 55px; width: var(--w); height: var(--h); transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)) rotateY(var(--angle, 0deg)); will-change: transform; }
-.anneau li { position: absolute; inset: 0; transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.anneau li { position: absolute; inset: 0; transform: translateY(var(--y, 0px)) rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .anneau a { display: block; width: 100%; height: 100%; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .55); transition: transform 280ms var(--ease), filter 280ms var(--ease); -webkit-user-drag: none; }
 .anneau img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .cylindre.vise-actif .anneau a { filter: brightness(.35) saturate(.7); }
 .cylindre.vise-actif .anneau a.vise, .anneau a:focus-visible { filter: none; transform: scale(1.08); }
 .anneau a:focus-visible { outline-offset: 6px; }
+.effets .cylindre-legende, .effets .cylindre-aide { opacity: var(--texte-vu, 1); }
 .cylindre-legende { text-align: center; margin: 4px auto 0; min-height: 3.6em; max-width: 36em !important; }
 .cylindre-legende a { display: block; font: 600 28px/1.2 var(--police-titre); text-decoration: none; margin-bottom: 4px; }
 .cylindre-legende a:hover { text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 3px; }
@@ -434,6 +455,11 @@ html:not(.js) .courbe-v { display: none; }
 .recap dd { margin: 0; font-weight: 800; }
 .alternative { margin-top: 48px; }
 
+.bloc > .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.legal { max-width: 860px; }
+.legal h1 { font-size: clamp(34px, 4.6vw, 56px); }
+.legal h2 { font-size: clamp(24px, 2.6vw, 32px); margin-top: 1.6em; }
+
 /* ---------- Boutons flottants ---------- */
 .haut { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--texte); color: var(--fond); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5); opacity: 0; transform: translateY(16px) scale(.8); pointer-events: none; transition: opacity 200ms, transform 250ms var(--ease), bottom 220ms var(--ease); }
 .haut.visible { opacity: 1; transform: none; pointer-events: auto; }
@@ -513,7 +539,7 @@ html:not(.js) .courbe-v { display: none; }
   .cta-mobile { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--fond) 95%, transparent); border-top: 1px solid var(--trait); transform: translateY(110%); transition: transform 220ms var(--ease); }
   .cta-mobile .btn { display: block; text-align: center; box-shadow: none; }
   .cta-mobile.visible { transform: none; }
-  body:not(.p-devis) { padding-bottom: 84px; }
+  body:has(.cta-mobile) { padding-bottom: 84px; }
   .cta-mobile.visible ~ .haut { bottom: 96px; }
   .haut { right: 14px; width: 48px; height: 48px; }
   .v-prec, .v-suiv { top: auto; bottom: 16px; margin: 0; }
@@ -549,10 +575,14 @@ html:not(.js) .courbe-v { display: none; }
   .js .attente::before { display: none; }
   .js .attente img { opacity: 1 !important; }
   .bloc, .bloc-beige { padding: 8mm 0; background: none; }
-  .pied { background: none; color: #000; padding: 0; }
+  .pied { position: static !important; background: none; color: #000; padding: 0; }
   .pied a { color: #000; }
   .pied img { display: none; }
   .recap { border: 1px solid #bbb; }
   .texte a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
   [data-entree] { animation: none !important; }
+  .bas { opacity: 1 !important; transform: none !important; }
+  .dessous-page { position: static !important; }
+  .dessous-page::after { display: none; }
+  .par-dessus, main { border-radius: 0 !important; box-shadow: none !important; }
 }

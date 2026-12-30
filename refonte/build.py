@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Génère la nouvelle version du site Pech'tacom.
+"""Génère le site Pech'tacom.
 
 Usage :
   python3 refonte/build.py            -> aperçu dans /v2 (non indexé)
-  python3 refonte/build.py --racine   -> pages prêtes pour la racine du site (mise en ligne)
+  python3 refonte/build.py --racine   -> le site public, à la racine du dépôt
 
 Les textes sont dans contenu.py, les photos et vidéos dans medias.json.
 """
-import json, sys, html, shutil, datetime
+import base64, datetime, hashlib, html, json, re, shutil, sys
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
@@ -17,7 +17,7 @@ import contenu as C
 
 EN_LIGNE = "--racine" in sys.argv
 BASE = "" if EN_LIGNE else "/v2"
-SORTIE = RACINE / ("site-v2-racine" if EN_LIGNE else "v2")
+SORTIE = RACINE if EN_LIGNE else RACINE / "v2"
 CLOUD = "https://res.cloudinary.com/deteat3at"
 MEDIAS = json.load(open(ICI / "medias.json"))
 # Deux couleurs par photo (haut, bas), relevées par couleurs.py : affichées pendant le chargement de l'écran zoom.
@@ -94,26 +94,90 @@ def copier_email(classe=""):
             f'<button type="button" class="copier" data-copier="{C.CONTACT_EMAIL}">{ICONES["copier"]}<span>Copier</span></button></span>')
 
 
-def page(titre, description, corps, *, chemin, classe="", cta=True, accueil=False, progression=False, sur_image=False):
-    robots = '' if EN_LIGNE else '\n  <meta name="robots" content="noindex, nofollow">'
+# ---------- SEO : données structurées, adresses, image de partage ----------
+SITE = "https://pechtacom.fr"
+ENTREPRISE = {"@type": "ProfessionalService", "@id": SITE + "/#entreprise", "name": "Pech'tacom", "url": SITE + "/"}
+
+
+def entreprise():
+    """Fiche complète de l'entreprise : uniquement des informations visibles sur le site."""
+    return ENTREPRISE | {
+        "alternateName": "Pechtacom",
+        "description": "Photo, vidéo et graphisme à Strasbourg et dans le Bas-Rhin, pour les entreprises, les associations et les particuliers.",
+        "email": C.CONTACT_EMAIL,
+        "logo": SITE + "/assets/apple-touch-icon.png",
+        "image": SITE + "/assets/partage.jpg",
+        "address": {"@type": "PostalAddress", "addressLocality": "Strasbourg", "addressRegion": "Grand Est", "addressCountry": "FR"},
+        "areaServed": [{"@type": "City", "name": "Strasbourg"}, {"@type": "AdministrativeArea", "name": "Bas-Rhin"}],
+        "priceRange": "À partir de 485 €",
+        "knowsAbout": ["Photographie", "Vidéo", "Prise de vues par drone", "Réseaux sociaux", "Graphisme"],
+        "founder": [{"@type": "Person", "name": m["nom"], "jobTitle": m["role"]} for m in C.EQUIPE],
+        "sameAs": [u for _, u in C.RESEAUX],
+    }
+
+
+def fil(*etapes):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": SITE + u} for i, (n, u) in enumerate([("Accueil", "/"), *etapes], 1)]}
+
+
+def json_ld(blocs):
+    if not blocs:
+        return ""
+    d = json.dumps({"@context": "https://schema.org", "@graph": blocs}, ensure_ascii=False).replace("</", "<\\/")
+    return f'\n  <script type="application/ld+json">{d}</script>'
+
+
+def csp(page_html):
+    """Le navigateur n'exécute que nos scripts : site.js et les scripts de la page, reconnus par leur empreinte."""
+    scripts = [s for attrs, s in re.findall(r"<script([^>]*)>(.*?)</script>", page_html, re.S) if "src=" not in attrs and "json" not in attrs]
+    h = " ".join(sorted({"'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'" for s in scripts}))
+    regle = (f"default-src 'self'; script-src 'self' {h}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com; "
+             "media-src 'self' https://res.cloudinary.com; connect-src 'self' https://api.web3forms.com; "
+             "form-action https://api.web3forms.com; base-uri 'none'; object-src 'none'; frame-src 'none'")
+    return page_html.replace("<!--CSP-->", f'<meta http-equiv="Content-Security-Policy" content="{regle}">')
+
+
+def version(f):
+    return hashlib.sha256((ICI / f).read_bytes()).hexdigest()[:8]
+
+
+def page(titre, description, corps, *, chemin, adresse=None, donnees=(), partage=None, indexer=True, classe="", cta=True, accueil=False, progression=False, sur_image=False):
+    adresse = SITE + (adresse or chemin[len(BASE):])
+    partage = partage or SITE + "/assets/partage.jpg"
+    robots = '' if EN_LIGNE and indexer else '\n  <meta name="robots" content="noindex, nofollow">'
     loader = LOADER if accueil else ""
     barre = "" if not cta else f'''
 <div class="cta-mobile"><a class="btn" href="{lien('/devis/')}">Demander un devis</a></div>'''
     actif = lambda p: ' aria-current="page"' if chemin.startswith(BASE + p) else ''
     prog = '<div class="progression-lecture" aria-hidden="true"><span></span></div>' if progression else ''
     sur_image = " entete-sur-image" if (accueil or sur_image) else ""
-    return f'''<!DOCTYPE html>
+    canonique = f'''
+  <link rel="canonical" href="{adresse}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pech'tacom">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="{e(titre)}">
+  <meta property="og:description" content="{e(description)}">
+  <meta property="og:url" content="{adresse}">
+  <meta property="og:image" content="{partage}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">''' if indexer else ""
+    return csp(f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <!--CSP-->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">{robots}
   <title>{e(titre)}</title>
-  <meta name="description" content="{e(description)}">
+  <meta name="description" content="{e(description)}">{canonique}{json_ld(donnees)}
   <link rel="icon" href="/assets/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="{lien('/assets/fonts/nunito.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{lien('/assets/fonts/mazzard-semibold.woff2')}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{lien('/assets/site.css')}">
+  <link rel="stylesheet" href="{lien('/assets/site.css')}?v={version('site.css')}">
   <script>{TETE_JS}</script>
   <link rel="preconnect" href="{CLOUD}">
 </head>
@@ -158,10 +222,10 @@ def page(titre, description, corps, *, chemin, classe="", cta=True, accueil=Fals
 {pied()}{barre}
 <a class="haut" href="#" aria-label="Revenir en haut de la page">{ICONES["haut"]}</a>
 <p class="annonce sr" aria-live="polite"></p>
-<script src="{lien('/assets/site.js')}" defer></script>
+<script src="{lien('/assets/site.js')}?v={version('site.js')}" defer></script>
 </body>
 </html>
-'''
+''')
 
 
 def pied():
@@ -182,6 +246,7 @@ def pied():
         <li><a href="{lien('/projets/')}" data-zoom>Projets</a></li>
         <li><a href="{lien('/equipe/')}">L'équipe</a></li>
         <li><a href="{lien('/devis/')}">Demander un devis</a></li>
+        <li><a href="{lien('/mentions-legales/')}">Mentions légales et confidentialité</a></li>
       </ul>
     </div>
   </div>
@@ -271,7 +336,7 @@ def accueil():
     points = [(0, 330), (80, 300), (180, 290), (420, 410), (540, 425), (800, 300), (930, 205), (1010, 190), (1200, 265)]
     trace = courbe(points)
     corps = f'''
-<section class="hero-moderne" aria-labelledby="t-hero">
+<section class="hero-moderne dessous-page" aria-labelledby="t-hero">
   <picture class="hero-fond"><source media="(max-width: 768px)" srcset="{poster_m}"><img src="{poster_d}" alt="" width="1600" height="900" fetchpriority="high"></picture>
   <video class="hero-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
     data-webm="{vid['dw']}" data-mp4="{vid['dm']}" data-webm-mobile="{vid['mw']}" data-mp4-mobile="{vid['mm']}"></video>
@@ -293,6 +358,7 @@ def accueil():
   </div>
 </section>
 
+<div class="par-dessus">
 <section class="bloc cylindre-bloc" aria-labelledby="t-cyl">
   <div class="titre-ligne">
     <h2 id="t-cyl">Nos derniers projets</h2>
@@ -351,10 +417,11 @@ def accueil():
   </div>
 </section>
 
-{fin_de_page("Un projet pour votre site ou vos réseaux ?")}'''
-    return page("Pech'tacom – Photo, vidéo et graphisme à Strasbourg",
+{fin_de_page("Un projet pour votre site ou vos réseaux ?")}
+</div>'''
+    return page("Photo, vidéo et graphisme à Strasbourg – Pech'tacom",
                 "Photos, vidéos et visuels pour le site et les réseaux sociaux des entreprises, associations et particuliers de Strasbourg et du Bas-Rhin.",
-                corps, chemin=BASE + "/", classe="p-accueil", accueil=True)
+                corps, chemin=BASE + "/", donnees=[entreprise(), {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Pech'tacom", "inLanguage": "fr", "publisher": {"@id": SITE + "/#entreprise"}}], classe="p-accueil", accueil=True)
 
 
 def fin_de_page(titre):
@@ -464,8 +531,10 @@ def projets():
   <p class="petit">Liste mise à jour le {MAJ}.</p>
 </section>
 {fin_de_page("Votre projet pourrait être le suivant")}'''
-    return page("Nos projets – Pech'tacom", "Projets photo, vidéo, réseaux sociaux et graphisme réalisés par Pech'tacom.",
-                corps, chemin=BASE + "/projets/", classe="p-projets")
+    return page("Nos projets photo, vidéo et graphisme – Pech'tacom",
+                f"{len(C.ORDRE)} projets photo, vidéo, drone, réseaux sociaux et graphisme réalisés à Strasbourg et dans le Bas-Rhin pour des entreprises et des associations.",
+                corps, chemin=BASE + "/projets/", donnees=[ENTREPRISE, fil(("Projets", "/projets/")), {"@type": "CollectionPage", "name": "Nos projets", "url": SITE + "/projets/", "mainEntity": {
+                    "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "name": C.PROJETS[s]["titre"], "url": f"{SITE}/projets/{s}/"} for i, s in enumerate(C.ORDRE, 1)]}}], classe="p-projets")
 
 
 def galerie(slug):
@@ -476,11 +545,11 @@ def galerie(slug):
         r = it["r"]
         if it["kind"] == "video":
             out.append(f'''<li style="--r:{r}"><button type="button" class="media media-video attente" data-type="video" data-webm="{video_src(it['id'], 'vp9')}" data-mp4="{video_src(it['id'], 'h264')}" aria-label="Lire la vidéo {i} sur {n}">
-  <img src="{img_url(it['id'], 'jpg', 600, 'video')}" srcset="{srcset(it['id'], 'jpg', (400, 800), 'video')}" sizes="(max-width: 768px) 60vw, 25vw" alt="" loading="lazy"><span class="lecture" aria-hidden="true"></span></button></li>''')
+  <img src="{img_url(it['id'], 'jpg', 600, 'video')}" srcset="{srcset(it['id'], 'jpg', (400, 800), 'video')}" sizes="(max-width: 768px) 60vw, 25vw" alt="" loading="lazy" width="800" height="{round(800 / r)}"><span class="lecture" aria-hidden="true"></span></button></li>''')
         else:
             alt = f"{p['court']}, photo {i} sur {n}"
             out.append(f'''<li style="--r:{r}"><button type="button" class="media attente" data-type="image" data-src="{img_url(it['id'], it['ext'], 2000)}" aria-label="Agrandir : {e(alt)}">
-  <img src="{img_url(it['id'], it['ext'], 800)}" srcset="{srcset(it['id'], it['ext'])}" sizes="(max-width: 768px) 70vw, 35vw" alt="{e(alt)}" loading="lazy"></button></li>''')
+  <img src="{img_url(it['id'], it['ext'], 800)}" srcset="{srcset(it['id'], it['ext'])}" sizes="(max-width: 768px) 70vw, 35vw" alt="{e(alt)}" loading="lazy" width="800" height="{round(800 / r)}"></button></li>''')
     return "".join(out)
 
 
@@ -492,7 +561,7 @@ def projet(slug, suivant):
     s = C.PROJETS[suivant]
     corps = f'''
 <article class="projet">
-  <header class="projet-une">
+  <header class="projet-une dessous-page">
     <img src="{img_url(m['hero_id'], m['hero_ext'], 1600)}" srcset="{srcset(m['hero_id'], m['hero_ext'], (800, 1200, 1600, 2400))}" sizes="100vw" alt="" width="1600" height="1000" fetchpriority="high">
     <div class="projet-une-voile" aria-hidden="true"></div>
     <div class="projet-une-texte">
@@ -501,6 +570,7 @@ def projet(slug, suivant):
       <p class="projet-services"{entree(3)}>{e(', '.join(p['services']))}, {p['annee']}</p>
     </div>
   </header>
+  <div class="par-dessus">
   <div class="projet-corps">
     <dl class="infos"{entree(4)}>{''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in infos)}</dl>
     <div class="texte"{entree(5)}><p class="chapo">{e(p['resume'])}</p>{''.join(f'<p>{e(t)}</p>' for t in p['texte'])}</div>
@@ -513,8 +583,9 @@ def projet(slug, suivant):
     <span class="cadre attente"><img src="{cover(suivant, 1200, 'c_fill,ar_21:9,g_auto')}" srcset="{cover_srcset(suivant, (800, 1200, 1800), 'c_fill,ar_21:9,g_auto')}" sizes="100vw" alt="" loading="lazy" width="1200" height="514"></span>
     <span class="suivant-texte"><span>Projet suivant</span><strong>{e(s['court'])}</strong></span>
   </a>
+  {fin_de_page("Un projet comme celui-ci ?")}
+  </div>
 </article>
-{fin_de_page("Un projet comme celui-ci ?")}
 <dialog class="visionneuse" id="visionneuse" aria-label="Visionneuse">
   <div class="v-media"></div>
   <button type="button" class="v-btn v-fermer" aria-label="Fermer">{ICONES["croix"]}</button>
@@ -522,7 +593,14 @@ def projet(slug, suivant):
   <button type="button" class="v-btn v-suiv" aria-label="Suivant">›</button>
   <p class="v-compteur" aria-live="polite"></p>
 </dialog>'''
-    return page(f"{p['titre']} – Pech'tacom", p["resume"], corps, chemin=BASE + "/projets/", classe="p-projet", progression=True, sur_image=True)
+    adresse, une = f"/projets/{slug}/", img_url(m["hero_id"], "jpg", 1200, extra="c_fill,h_630,g_auto").replace("f_auto", "f_jpg")
+    lieu = f" à {p['lieu']}" if p.get("lieu") else ""
+    oeuvre = {"@type": "CreativeWork", "name": p["titre"], "url": SITE + adresse, "description": p["resume"], "image": une, "inLanguage": "fr",
+              "dateCreated": p["annee"], "creator": {"@id": SITE + "/#entreprise"}, "keywords": ", ".join(p["services"])}
+    if p.get("lieu"):
+        oeuvre["locationCreated"] = {"@type": "Place", "name": p["lieu"]}
+    return page(f"{p['titre']} – Pech'tacom", f"{p['resume']} {', '.join(p['services'])}{lieu}, {p['annee']}.", corps, chemin=BASE + "/projets/", adresse=adresse, partage=une,
+                donnees=[ENTREPRISE, fil(("Projets", "/projets/"), (p["court"], adresse)), oeuvre], classe="p-projet", progression=True, sur_image=True)
 
 
 def equipe():
@@ -537,8 +615,10 @@ def equipe():
   <div class="faq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(r)}</p></details>' for q, r in C.FAQ)}</div>
 </section>
 {fin_de_page("On travaille ensemble ?")}'''
-    return page("L'équipe – Pech'tacom", "Tim, photographe et vidéaste, et Chloé, directrice artistique : l'équipe de Pech'tacom à Strasbourg.",
-                corps, chemin=BASE + "/equipe/", classe="p-equipe")
+    return page("Tim et Chloé, photo, vidéo et graphisme – Pech'tacom",
+                "Tim, photographe et vidéaste, et Chloé, directrice artistique : l'équipe de Pech'tacom à Strasbourg. Délais, prix de départ et propriété des fichiers.",
+                corps, chemin=BASE + "/equipe/", donnees=[entreprise(), fil(("L'équipe", "/equipe/")), {"@type": "FAQPage", "url": SITE + "/equipe/", "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in C.FAQ]}], classe="p-equipe")
 
 
 def devis():
@@ -560,12 +640,13 @@ def devis():
   <h1{entree(1)}>Demander un devis</h1>
   <p class="chapo"{entree(2)}>4 questions en un clic, puis vos coordonnées. Devis gratuit et sans engagement.</p>
   <div class="progression" aria-hidden="true"><span style="width:{100/total:.0f}%"></span></div>
-  <form id="form-devis" novalidate{entree(3)}>
+  <noscript><p class="erreur">Ce formulaire a besoin de JavaScript. Écrivez-nous à <a href="mailto:{C.CONTACT_EMAIL}">{C.CONTACT_EMAIL}</a>.</p></noscript>
+  <form id="form-devis" method="post" action="https://api.web3forms.com/submit" novalidate{entree(3)}>
     <input type="hidden" name="access_key" value="c65cbc5b-dbaa-4faa-9e58-1771724d14b2">
-    <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off">{html_etapes}
+    <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">{html_etapes}
   <fieldset class="etape" data-etape="{total}" hidden>
     <legend><span class="compteur">Étape {total} sur {total}</span>Où peut-on vous envoyer le devis&nbsp;?</legend>
-    <p class="aide">Nous utilisons ces informations seulement pour vous répondre.</p>
+    <p class="aide">Nous utilisons ces informations seulement pour vous répondre. <a href="{lien('/mentions-legales/')}#donnees">En savoir plus</a></p>
     <label class="champ">Téléphone ou e-mail
       <input type="text" name="contact" id="contact" autocomplete="email" inputmode="email" required aria-describedby="contact-aide contact-erreur" placeholder="07 54 54 38 12 ou prenom@exemple.fr">
     </label>
@@ -591,8 +672,74 @@ def devis():
   </div>
   <p class="petit alternative">Vous préférez écrire directement&nbsp;? {copier_email()}</p>
 </section>'''
-    return page("Demander un devis – Pech'tacom", "Demandez un devis gratuit pour vos photos, vidéos ou visuels en répondant à 4 questions.",
-                corps, chemin=BASE + "/devis/", classe="p-devis", cta=False)
+    return page("Devis photo, vidéo ou graphisme à Strasbourg – Pech'tacom",
+                "Demandez un devis gratuit pour vos photos, vidéos ou visuels à Strasbourg et dans le Bas-Rhin : 4 questions, réponse sous 48 h, sans engagement.",
+                corps, chemin=BASE + "/devis/", donnees=[ENTREPRISE, fil(("Demander un devis", "/devis/"))], classe="p-devis", cta=False)
+
+
+def mentions():
+    L = C.LEGAL
+    editeur = [("Site", "pechtacom.fr"), ("Éditeur", L["editeur"]), ("Statut", L["statut"]), ("SIRET", L["siret"]), ("Adresse", L["adresse"]),
+               ("Téléphone", L["telephone"]), ("E-mail", C.CONTACT_EMAIL), ("Responsable de la publication", L["responsable"])]
+    conservation = f"<p>{e(L['conservation'])}</p>" if L["conservation"] else ""
+    corps = f'''
+<section class="bloc tete legal">
+  <h1{entree(1)}>Mentions légales et confidentialité</h1>
+  <h2>Qui édite ce site</h2>
+  <dl class="infos">{''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in editeur if v)}</dl>
+  <h2>Hébergement</h2>
+  <p>GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Site&nbsp;: <a href="https://pages.github.com/" rel="noopener">pages.github.com</a>.</p>
+  <h2 id="donnees">Vos données</h2>
+  <p>Quand vous demandez un devis, nous recevons vos réponses, votre numéro de téléphone ou votre adresse e-mail et, si vous les indiquez, votre prénom et votre message. Nous les utilisons seulement pour vous répondre et préparer le devis.</p>
+  <p>L'envoi passe par Web3Forms pour la demande de devis et par FormSubmit pour le questionnaire vidéo. Ces deux services nous transmettent votre message par e-mail.</p>
+  {conservation}
+  <p>Vous pouvez demander à voir, corriger ou supprimer vos données en écrivant à <a href="mailto:{C.CONTACT_EMAIL}">{C.CONTACT_EMAIL}</a>. Si notre réponse ne vous convient pas, vous pouvez vous adresser à la <a href="https://www.cnil.fr/" rel="noopener">CNIL</a>.</p>
+  <h2>Cookies</h2>
+  <p>Ce site n'utilise ni cookie de suivi, ni publicité, ni outil de mesure d'audience. Votre navigateur garde seulement votre choix de mode clair ou sombre et, le temps de la visite, le lien par lequel vous êtes arrivé.</p>
+  <p>Les photos et les vidéos sont chargées depuis Cloudinary. Comme tout hébergeur, Cloudinary et GitHub reçoivent votre adresse IP quand votre navigateur demande une page ou une image.</p>
+  <h2>Photos, vidéos et textes</h2>
+  <p>Les images et les textes de ce site ne peuvent pas être réutilisés sans l'accord de Pech'tacom ou du client concerné.</p>
+</section>'''
+    return page("Mentions légales et confidentialité – Pech'tacom", "Éditeur et hébergeur du site pechtacom.fr, utilisation de vos données et cookies.",
+                corps, chemin=BASE + "/mentions-legales/", donnees=[fil(("Mentions légales", "/mentions-legales/"))], classe="p-legal", cta=False)
+
+
+def introuvable():
+    corps = f'''
+<section class="bloc tete">
+  <h1{entree(1)}>Cette page n'existe pas</h1>
+  <p class="chapo"{entree(2)}>L'adresse a peut-être changé avec le nouveau site. Voici où aller.</p>
+  <p class="actions"{entree(3)}><a class="btn" href="{lien('/projets/')}">Voir nos projets</a> <a class="lien-simple" href="{lien('/')}">Retour à l'accueil</a></p>
+</section>'''
+    return page("Page introuvable – Pech'tacom", "Cette page n'existe pas ou a changé d'adresse.", corps, chemin=BASE + "/404.html", indexer=False, cta=False)
+
+
+# ---------- Anciennes adresses ----------
+# GitHub Pages ne sait pas faire de redirection 301. Une redirection immédiate dans la page est son équivalent pour Google.
+ANCIENNES = {"accueil/index.html": "/", "a-propos/index.html": "/equipe/", "about.html": "/equipe/", "contact/index.html": "/devis/",
+             "tarifs/index.html": "/equipe/#questions", "nos-projets/index.html": "/projets/", "v2/index.html": "/"}
+
+
+def redirection(vers):
+    return f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cette page a changé d'adresse – Pech'tacom</title>
+  <link rel="canonical" href="{SITE}{vers.split('#')[0]}">
+  <meta http-equiv="refresh" content="0; url={vers}">
+</head>
+<body><p>Cette page a changé d'adresse&nbsp;: <a href="{vers}">continuer vers le nouveau site</a>.</p></body>
+</html>
+'''
+
+
+def plan():
+    pages = ["/", "/projets/", *(f"/projets/{s}/" for s in C.ORDRE), "/equipe/", "/devis/", "/mentions-legales/"]
+    jour = datetime.date.today().isoformat()
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{jour}</lastmod></url>\n" for p in pages) + "</urlset>\n")
 
 
 def index_recherche():
@@ -618,7 +765,8 @@ def ecrire(chemin, contenu):
 
 
 def main():
-    for d in ("projets", "equipe", "devis", "assets"):
+    # À la racine, /assets contient aussi des fichiers partagés (intro, favicon, questionnaire) : on ne le vide pas.
+    for d in ("projets", "equipe", "devis", "mentions-legales", *(() if EN_LIGNE else ("assets",))):
         shutil.rmtree(SORTIE / d, ignore_errors=True)
     ecrire("index.html", accueil())
     ecrire("projets/index.html", projets())
@@ -626,7 +774,19 @@ def main():
         ecrire(f"projets/{s}/index.html", projet(s, C.ORDRE[(i + 1) % len(C.ORDRE)]))
     ecrire("equipe/index.html", equipe())
     ecrire("devis/index.html", devis())
+    ecrire("mentions-legales/index.html", mentions())
+    ecrire("404.html", introuvable())
     ecrire("assets/recherche.json", index_recherche())
+    if EN_LIGNE:
+        for ancienne, vers in ANCIENNES.items():
+            ecrire(ancienne, redirection(vers))
+        for s in C.ORDRE:
+            ecrire(f"nos-projets/{s}.html", redirection(f"/projets/{s}/"))
+        ecrire("sitemap.xml", plan())
+        # Tous les robots sont admis, y compris ceux des IA (ChatGPT, Claude, Perplexity, Gemini) : le site veut être trouvé et cité.
+        ecrire("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+        for f in (ICI / "partage").iterdir():
+            shutil.copy(f, SORTIE / "assets" / f.name)
     for f in ("site.css", "site.js"):
         shutil.copy(ICI / f, SORTIE / "assets" / f)
     shutil.copytree(ICI / "fonts", SORTIE / "assets" / "fonts", dirs_exist_ok=True)
