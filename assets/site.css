@@ -551,13 +551,16 @@ html:not(.js) .courbe-v { display: none; }
 .vt-presta::view-transition-old(root) { z-index: auto; animation: 260ms ease both vt-part; }
 .vt-presta::view-transition-new(root) { z-index: auto; animation: 420ms 120ms ease both vt-vient; }
 ::view-transition-group(presta) { animation-duration: 700ms; animation-timing-function: cubic-bezier(.3, .9, .25, 1); }
-::view-transition-image-pair(presta) { overflow: clip; animation: 700ms cubic-bezier(.3, .9, .25, 1) both vt-cadre; }
+/* L'arrondi passe du rond au grand cadre en continu. L'ancienne image, au-dessus, s'efface ; la nouvelle est déjà pleine dessous. */
+::view-transition-image-pair(presta) { animation: 700ms cubic-bezier(.3, .9, .25, 1) both vt-cadre; }
 .retour::view-transition-image-pair(presta) { animation-name: vt-rond; }
-::view-transition-old(presta), ::view-transition-new(presta) { width: 100%; height: 100%; object-fit: cover; animation-duration: 350ms; }
+::view-transition-old(presta), ::view-transition-new(presta) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+::view-transition-old(presta) { z-index: 1; animation: 260ms ease both vt-part; }
+::view-transition-new(presta) { animation: none; }
 @keyframes vt-part { to { opacity: 0; } }
 @keyframes vt-vient { from { opacity: 0; } }
-@keyframes vt-cadre { from { border-radius: 50%; } to { border-radius: 28px; } }
-@keyframes vt-rond { from { border-radius: 28px; } to { border-radius: 50%; } }
+@keyframes vt-cadre { from { clip-path: inset(0 round 50%); } to { clip-path: inset(0 round 28px); } }
+@keyframes vt-rond { from { clip-path: inset(0 round 28px); } to { clip-path: inset(0 round 50%); } }
 .vt-presta { --base: 200ms; }
 
 /* ---------- Tablette ---------- */

@@ -1,7 +1,10 @@
 /* Pech'tacom — nouvelle version.
    En-tête, menu mobile, recherche, mode sombre, copier, retour en haut, vidéo d'accueil,
    carrousel cylindrique, filtres, visionneuse, parcours de devis, suivi UTM. */
-(function () {
+(function (demarrer) {
+  // Pendant l'animation entre deux pages, on attend : démarrer ici la ferait saccader.
+  if (window.ptFin) window.ptFin.then(demarrer, demarrer); else demarrer();
+})(function () {
   'use strict';
 
   var doc = document.documentElement;
@@ -657,4 +660,4 @@
     var imprimer = document.querySelector('[data-imprimer]');
     if (imprimer) imprimer.addEventListener('click', function () { print(); });
   }
-})();
+});
