@@ -182,7 +182,8 @@ button { font-family: inherit; }
 /* ---------- Effets au défilement ----------
    1. Le premier écran reste en place, s'assombrit, et la page blanche monte par-dessus.
    2. Les cartes et les blocs montent en arrivant : le milieu d'abord, puis la gauche, puis la droite.
-   3. En bas, la page blanche se soulève et découvre le pied de page.
+   3. Le carrousel fait l'inverse en partant : ses cartes s'envolent dans le même ordre.
+   4. En bas, la page blanche se soulève et découvre le pied de page.
    Tout dépend de site.js : sans lui, la page s'affiche normalement. */
 .par-dessus { position: relative; z-index: 1; background: var(--fond); }
 main { background: var(--fond); }
@@ -190,13 +191,19 @@ main { background: var(--fond); }
 .effets .par-dessus { border-radius: 40px 40px 0 0; box-shadow: 0 -24px 60px -12px rgba(0, 0, 0, .45); }
 .effets .dessous-page::after { content: ""; position: absolute; inset: 0; background: #100e10; opacity: calc(var(--c, 0) * .7); pointer-events: none; }
 .effets .hero-haut, .effets .hero-bas, .effets .projet-une-texte { transform: translate3d(0, calc(var(--c, 0) * -70px), 0); }
+/* Le carrousel reste en place un moment (la marge du bas), puis la partie beige passe par-dessus. */
+.effets .cylindre-bloc { position: sticky; top: var(--colle, 0px); margin-bottom: 20vh; }
+.effets .cylindre-bloc .titre-ligne > * { opacity: calc(1 - var(--parti, 0)); }
+.effets .cylindre-bloc ~ * { position: relative; z-index: 1; }
+.effets .cylindre-bloc ~ :not(.bloc-beige) { background: var(--fond); }
+.effets .cylindre-bloc + * { border-radius: 40px 40px 0 0; box-shadow: 0 -24px 60px -20px rgba(0, 0, 0, .28); }
 .couvert .defile-piste ul, .couvert > img { animation-play-state: paused; }
 .bas { opacity: 0; transform: translateY(64px); }
 .monte { transition: opacity 500ms var(--rang, 0ms), transform 850ms var(--ease) var(--rang, 0ms); }
 @media (min-width: 769px) and (min-height: 640px) {
   .effets .pied { position: sticky; bottom: 0; z-index: -1; }
   .effets main { border-radius: 0 0 40px 40px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .45); }
-  .effets .par-dessus, .effets main > :last-child { border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; }
+  .effets .par-dessus, .effets .par-dessus > :last-child, .effets main > :last-child { border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; }
 }
 
 /* ---------- Carrousel cylindrique ---------- */
@@ -223,7 +230,7 @@ main { background: var(--fond); }
 .cylindre-aide .lien-simple { color: var(--texte); margin-left: 6px; }
 
 /* ---------- Services ---------- */
-.services { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.services { list-style: none; margin: 32px auto 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
 .services li { display: flex; gap: 22px; align-items: flex-start; padding: 28px 0; border-top: 1px solid var(--trait); }
 .services img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; flex-shrink: 0; transition: transform 300ms var(--ease); }
 .services li:hover img { transform: scale(1.08) rotate(-4deg); }
@@ -546,6 +553,16 @@ html:not(.js) .courbe-v { display: none; }
   .zc-mur { gap: 8px; padding: 0 8px; }
   .zc-col { gap: 8px; }
   .zc-t { border-radius: 8px; }
+}
+
+/* ---------- Écrans bas (petits portables, téléphone couché) ---------- */
+@media (min-width: 769px) and (max-height: 760px) {
+  .cylindre-bloc { padding-top: 52px; padding-bottom: 40px; }
+  .cylindre { --w: 195px; --h: 260px; --r: 355px; height: calc(var(--h) + 90px); margin-top: 6px; }
+  .anneau { top: 45px; }
+}
+@media (max-height: 480px) {
+  .effets .cylindre-bloc { position: relative; top: 0; margin-bottom: 0; }
 }
 
 /* ---------- Mouvement réduit : pas de mouvement, des changements directs ---------- */

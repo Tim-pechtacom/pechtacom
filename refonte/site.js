@@ -265,7 +265,9 @@
      quand le clavier est dedans, ou avec le bouton « Arrêter la rotation ».
      Au survol, l'image visée grossit et les autres s'assombrissent.
      Les cartes montent avec le défilement : celle du milieu d'abord, puis la gauche, puis la droite.
-     Elles restent posées sur un arc : celle qui quitte le milieu redescend un peu. */
+     Elles restent posées sur un arc : celle qui quitte le milieu redescend un peu.
+     À la sortie, le carrousel reste en place : les cartes s'envolent dans le même ordre pendant que la partie
+     suivante passe par-dessus. En remontant, tout se rejoue à l'envers. */
   var cyl = document.querySelector('.cylindre');
   if (cyl) {
     var anneau = cyl.querySelector('.anneau'), items = $$('li', anneau), n = items.length, pas = 360 / n;
@@ -275,23 +277,33 @@
     var visible = false, clavier = false, arret = calme, boucle = null, legPrec = -1, vise = null, px = 0, py = 0, dedans = false;
     var degParPx = function () { return mobile.matches ? 0.45 : 0.28; };
 
-    var section = cyl.closest('section'), montee = 1, hCarte = 0, hCyl = 0;
-    function monteeVoulue() {
-      if (calme) return 1;
-      var vh = innerHeight, debut = vh * 0.94, fin = Math.min(vh - hCyl - 50, vh * 0.36, debut - 160);
-      return Math.min(1, Math.max(0, (debut - cyl.getBoundingClientRect().top) / (debut - fin)));
+    var section = cyl.closest('section'), apres = section.nextElementSibling, cache = false, montee = 1, sortie = 0, hCarte = 0, hCyl = 0;
+    function borner(x) { return Math.min(1, Math.max(0, x)); }
+    // Avancement de l'arrivée et du départ (0 à 1) selon la place du carrousel à l'écran.
+    // Entre les deux, les cartes restent posées le temps d'être regardées.
+    function viserMontee() {
+      if (calme) return [1, 0];
+      var vh = innerHeight, y = cyl.getBoundingClientRect().top, debut = vh * 0.94, fin = Math.min(vh - hCyl - 50, vh * 0.36, debut - 160);
+      // Part du carrousel déjà recouverte par la partie suivante (elle est sous le texte à 0, en haut des cartes à 1).
+      var bas = section.getBoundingClientRect().bottom, part = (bas - apres.getBoundingClientRect().top) / (bas - y);
+      cache = part >= 1;
+      return [borner((debut - y) / (debut - fin)), borner((part - 0.03) / 0.77)];
     }
-    function mesurerCyl() { hCyl = cyl.offsetHeight; hCarte = anneau.offsetHeight; }
+    function mesurerCyl() {
+      hCyl = cyl.offsetHeight; hCarte = anneau.offsetHeight;
+      section.style.setProperty('--colle', Math.min(0, innerHeight - section.offsetHeight) + 'px');
+    }
     function poserCartes() {
       if (calme) return;
       for (var j = 0; j < n; j++) {
         var th = ((j * pas + angle) % 360 + 540) % 360 - 180, a = Math.abs(th), s = Math.sin(Math.min(a, 90) * Math.PI / 180);
         var retard = Math.min(1, a / pas) * (th < 0 ? 0.2 : 0.4) + Math.min(1, Math.max(0, a - pas) / pas) * 0.1;
-        var t = Math.min(1, Math.max(0, (montee - retard) / 0.5)), m = 1 - Math.pow(1 - t, 3);
-        items[j].style.setProperty('--y', ((1 - m) * hCarte * 1.15 + s * s * hCarte * 0.22).toFixed(1) + 'px');
-        items[j].style.opacity = Math.min(1, m * 2.5).toFixed(2);
+        var m = 1 - Math.pow(1 - borner((montee - retard) / 0.5), 3), d = Math.pow(borner((sortie - retard) / 0.5), 2);
+        items[j].style.setProperty('--y', ((1 - m) * hCarte * 1.15 + s * s * hCarte * 0.22 - d * hCarte * 1.1).toFixed(1) + 'px');
+        items[j].style.opacity = (Math.min(1, m * 2.5) * (1 - borner((d - 0.25) / 0.75))).toFixed(2);
       }
-      section.style.setProperty('--texte-vu', Math.min(1, Math.max(0, (montee - 0.7) / 0.3)).toFixed(2));
+      section.style.setProperty('--parti', borner(sortie * 4).toFixed(2));
+      section.style.setProperty('--texte-vu', borner((montee - 0.7) / 0.3).toFixed(2));
     }
 
     function devant() { var k = Math.round(-angle / pas) % n; return k < 0 ? k + n : k; }
@@ -328,9 +340,11 @@
           angle += v * dt;
         }
       }
-      var mv = monteeVoulue(); montee += (mv - montee) * (1 - Math.exp(-dt * 9)); if (Math.abs(mv - montee) < 0.002) montee = mv;
+      var but2 = viserMontee(), suit = 1 - Math.exp(-dt * 9);
+      montee += (but2[0] - montee) * suit; if (Math.abs(but2[0] - montee) < 0.002) montee = but2[0];
+      sortie += (but2[1] - sortie) * suit; if (Math.abs(but2[1] - sortie) < 0.002) sortie = but2[1];
       dessiner(); viser();
-      if (visible && (glisse || cible !== null || v !== 0 || montee !== mv || enMarche())) boucle = requestAnimationFrame(tourner);
+      if (visible && !(cache && sortie === 1) && (glisse || cible !== null || v !== 0 || montee !== but2[0] || sortie !== but2[1] || enMarche())) boucle = requestAnimationFrame(tourner);
       else tAvant = 0;
     }
     function relancer() { if (!boucle && visible) boucle = requestAnimationFrame(tourner); }
@@ -389,12 +403,16 @@
       clavier = true;
       var li = ev.target.closest('li'); if (li) { var k = items.indexOf(li); if (k !== devant()) allerA(k); }
     });
+    // Au clavier : un lien du carrousel caché sous la partie suivante redevient visible.
+    section.addEventListener('focusin', function (ev) {
+      if (!calme && ev.target.getBoundingClientRect().bottom > apres.getBoundingClientRect().top) scrollTo({ top: section.parentNode.getBoundingClientRect().top + scrollY });
+    });
     cyl.addEventListener('focusout', function () { if (clavier) { clavier = false; relancer(); } });
     if (btnStop) btnStop.addEventListener('click', function () {
       arret = !arret; btnStop.textContent = arret ? 'Relancer la rotation' : 'Arrêter la rotation';
       relancer();
     });
-    mesurerCyl(); montee = monteeVoulue();
+    mesurerCyl(); var depuis = viserMontee(); montee = depuis[0]; sortie = depuis[1];
     addEventListener('resize', function () { mesurerCyl(); relancer(); });
     addEventListener('scroll', relancer, { passive: true });
     dessiner();
@@ -528,6 +546,17 @@
     var erreurEnvoi = document.getElementById('envoi-erreur'), courante = 0;
     var LIBELLES = { besoin: 'Besoin', support: 'Utilisation', profil: 'Vous êtes', delai: 'Pour quand', contact: 'Contact', prenom: 'Prénom', message: 'Message' };
 
+    // Place la question et ses réponses au milieu de l'écran, sous l'en-tête. Trop haute pour l'écran : on part de son début.
+    var ligne = document.querySelector('.progression');
+    function centrer(bloc) {
+      var haut = (ligne.offsetParent ? ligne : bloc).getBoundingClientRect().top, bas = bloc.getBoundingClientRect().bottom;
+      var tete = entete.offsetHeight;
+      // Sur mobile, l'en-tête se cache quand on descend : un bloc haut peut prendre sa place.
+      if (mobile.matches && bloc !== document.getElementById('merci') && bas - haut > innerHeight - tete - 32) tete = 0;
+      var place = innerHeight - tete;
+      var marge = Math.max(16, (place - (bas - haut)) / 2);
+      scrollTo({ top: Math.max(0, scrollY + haut - tete - marge), behavior: calme ? 'auto' : 'smooth' });
+    }
     function aller(k) {
       if (k < 0 || k >= etapes.length || k === courante) return;
       etapes[courante].hidden = true;
@@ -536,7 +565,7 @@
       barre.style.width = Math.round((k + 1) / etapes.length * 100) + '%';
       var c = etapes[k].querySelector('input:checked') || etapes[k].querySelector('input:not([type=hidden])');
       if (c) c.focus({ preventScroll: true });
-      window.scrollTo({ top: 0 });
+      centrer(etapes[k]);
     }
     form.querySelectorAll('.choix label').forEach(function (l) {
       // Un clic ou un tap suffit : on passe à la question suivante tout de suite.
@@ -587,7 +616,7 @@
           return '<div><dt>' + LIBELLES[k] + '</dt><dd>' + echapper(String(donnees[k])) + '</dd></div>';
         }).join('');
         form.hidden = true; document.querySelector('.progression').hidden = true;
-        var merci = document.getElementById('merci'); merci.hidden = false; merci.focus();
+        var merci = document.getElementById('merci'); merci.hidden = false; merci.focus({ preventScroll: true }); centrer(merci);
       }).catch(function () {
         bouton.disabled = false; bouton.classList.remove('envoi'); bouton.textContent = 'Recevoir mon devis';
         erreurEnvoi.innerHTML = 'L\'envoi n\'a pas marché. Vérifiez votre connexion et réessayez, ou écrivez-nous à <a href="mailto:contact@pechtacom.fr">contact@pechtacom.fr</a>.';
