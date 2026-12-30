@@ -331,6 +331,8 @@ def image_prestation(slug, w, format_):
     im = C.PRESTATIONS[slug]["image"]
     if im.endswith(".webp"):
         return lien(f"/assets/prestations/{'icone-' if w <= 240 else ''}{im}")
+    if im.startswith("photo:"):
+        return f"{CLOUD}/image/upload/c_fill,ar_{format_},g_auto,f_auto,q_auto,w_{w}/{im[6:]}"
     if im.startswith("video:"):
         return f"{CLOUD}/video/upload/so_3,c_fill,ar_{format_},g_center,f_auto,q_auto,w_{w}/{im[6:]}.jpg"
     return cover(im, w, f"c_fill,ar_{format_},g_auto")
@@ -356,6 +358,11 @@ def prestation(slug):
     icone, locale = image_prestation(slug, 240, "1:1"), p["image"].endswith(".webp")
     src = image_prestation(slug, 1200, "4:3")
     jeu = "" if locale else f' srcset="{", ".join(f"{image_prestation(slug, w, "4:3")} {w}w" for w in (600, 900, 1200, 1600))}" sizes="(max-width: 1024px) 100vw, 50vw"'
+    # Image tirée d'une vidéo : la vidéo reprend au même instant, sans le son, par-dessus l'image.
+    film = ""
+    if p["image"].startswith("video:"):
+        v, x = p["image"][6:], "so_3,du_10,ac_none,c_fill,ar_4:3,g_center"
+        film = f'''<video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-webm="{video_src(v, "vp9", 960, x)}" data-mp4="{video_src(v, "h264", 960, x)}" data-webm-mobile="{video_src(v, "vp9", 640, x)}" data-mp4-mobile="{video_src(v, "h264", 640, x)}"></video><button type="button" class="presta-pause" aria-label="Mettre la vidéo en pause" hidden></button>'''
     exemples = f'''
 <section class="bloc" aria-labelledby="t-exemples">
   <h2 id="t-exemples">Ce que nous avons déjà fait</h2>
@@ -369,7 +376,7 @@ def prestation(slug):
     <p{entree(3)}>{e(p['texte']).replace(' :', '&nbsp;:')}</p>
     <p class="actions"{entree(4)}><a class="btn" href="{devis_}">Demander un devis</a> <a class="lien-simple" href="{lien('/#t-services')}">Toutes les prestations</a></p>
   </div>
-  <div class="presta-image" id="presta-image" style="background-image:url('{icone}')"><img src="{src}"{jeu} alt="" width="1200" height="900" fetchpriority="high"></div>
+  <div class="presta-image" id="presta-image" style="background-image:url('{icone}')"><img src="{src}"{jeu} alt="" width="1200" height="900" fetchpriority="high">{film}</div>
 </section>
 <section class="bloc bloc-beige" aria-labelledby="t-problemes">
   <h2 id="t-problemes">Vous êtes dans ce cas&nbsp;?</h2>

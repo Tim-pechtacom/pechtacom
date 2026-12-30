@@ -252,6 +252,25 @@
     var lancer = function () { hv.load(); if (couvert) return; var p = hv.play(); if (p && p.catch) p.catch(function () {}); };
     if (document.readyState === 'complete') lancer(); else addEventListener('load', lancer);
   }
+  /* ---------- Prestation vidéo : l'image s'anime une fois la page posée, et s'arrête hors de l'écran ---------- */
+  var film = document.querySelector('.presta-image video');
+  if (film && !calme && !economie) {
+    var fb = film.parentNode.querySelector('.presta-pause'), voulu = true, enVue = true, fm = mobile.matches;
+    var suivreFilm = function () { if (voulu && enVue) { var q = film.play(); if (q && q.catch) q.catch(function () {}); } else film.pause(); };
+    film.addEventListener('playing', function () { film.classList.add('joue'); fb.hidden = false; });
+    fb.addEventListener('click', function () {
+      voulu = !voulu; fb.classList.toggle('arret', !voulu);
+      fb.setAttribute('aria-label', voulu ? 'Mettre la vidéo en pause' : 'Relancer la vidéo'); suivreFilm();
+    });
+    var lancerFilm = function () {
+      setTimeout(function () {
+        film.innerHTML = '<source src="' + (fm ? film.dataset.webmMobile : film.dataset.webm) + '" type="video/webm"><source src="' + (fm ? film.dataset.mp4Mobile : film.dataset.mp4) + '" type="video/mp4">';
+        film.load();
+        new IntersectionObserver(function (es) { enVue = es[es.length - 1].isIntersecting; suivreFilm(); }, { threshold: 0.15 }).observe(film);
+      }, 750);   // après l'agrandissement de l'icône
+    };
+    if (document.readyState === 'complete') lancerFilm(); else addEventListener('load', lancerFilm);
+  }
   var btnPause = document.querySelector('.btn-pause');
   if (btnPause && hero) btnPause.addEventListener('click', function () {
     var pause = !hero.classList.contains('en-pause');
@@ -524,7 +543,7 @@
     dlg.querySelector('.v-fermer').addEventListener('click', function () { dlg.close(); });
     dlg.querySelector('.v-prec').addEventListener('click', function () { montrer(i - 1); });
     dlg.querySelector('.v-suiv').addEventListener('click', function () { montrer(i + 1); });
-    dlg.addEventListener('close', function () { zone.innerHTML = ''; medias[i].focus(); });
+    dlg.addEventListener('close', function () { if (dlg.open) return; zone.innerHTML = ''; medias[i].focus(); });
     dlg.addEventListener('keydown', function (ev) {
       if (ev.key === 'ArrowLeft') montrer(i - 1);
       if (ev.key === 'ArrowRight') montrer(i + 1);

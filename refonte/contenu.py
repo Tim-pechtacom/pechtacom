@@ -138,13 +138,13 @@ PROJETS = {
 }
 
 # Prestations : la carte sur l'accueil, puis la page qui s'ouvre quand on clique dessus.
-# image = projet dont la photo illustre la prestation, "video:" + identifiant Cloudinary, ou fichier du dossier refonte/prestations
+# image = projet dont la photo illustre la prestation, "photo:" ou "video:" + identifiant Cloudinary, ou fichier du dossier refonte/prestations
 # (avec sa petite version icone-…webp).
 # besoin = réponse choisie d'avance dans la demande de devis.
 PRESTATIONS = {
     "photo": dict(
         nom="Photo", carte="Vos locaux, vos produits, votre équipe et vos événements, photographiés pour votre site et vos publications.",
-        image="bomb-squad", exemples=["bomb-squad", "octobre-rose-innenheim"], besoin="photo",
+        image="photo:v1778008908/P1002016_fjnupx.jpg", exemples=["virtual-room", "octobre-rose-innenheim"], besoin="photo",
         titre="Des photos qui donnent envie de venir chez vous",
         accroche="Vos photos datent ? Vous publiez celles de votre téléphone, faute de mieux ?",
         texte="Nous photographions vos locaux, vos produits, votre équipe et vos événements. Vous recevez des images prêtes pour votre site, vos réseaux et vos supports imprimés.",

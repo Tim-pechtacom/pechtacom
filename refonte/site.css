@@ -254,7 +254,15 @@ main { background: var(--fond); }
 .presta h1 { font-size: clamp(36px, 4.6vw, 64px); }
 .presta-accroche { font: 500 clamp(20px, 1.9vw, 25px)/1.35 var(--police-titre); }
 .presta-image { aspect-ratio: 4 / 3; border-radius: 28px; overflow: hidden; background: var(--squelette) center / cover; }
+.presta-image { position: relative; }
 .presta-image img { width: 100%; height: 100%; object-fit: cover; }
+.presta-image video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 400ms ease; }
+.presta-image video.joue { opacity: 1; }
+.presta-pause { position: absolute; right: 14px; bottom: 14px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(20, 18, 20, .62); cursor: pointer; }
+.presta-pause:hover { background: rgba(20, 18, 20, .85); }
+.presta-pause:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.presta-pause::before { content: ""; position: absolute; left: 16px; top: 15px; width: 14px; height: 16px; border: solid #fff; border-width: 0 5px; box-sizing: border-box; }
+.presta-pause.arret::before { left: 17px; width: 0; height: 0; top: 14px; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
 .presta .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin: 28px 0 0; }
 .problemes { list-style: none; margin: 32px auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; }
 .problemes li { border-top: 3px solid var(--rose); padding-top: 18px; }
@@ -330,7 +338,7 @@ html:not(.js) .courbe-v { display: none; }
 .faq { margin-top: 24px; }
 .faq details { max-width: 800px; border-top: 1px solid var(--trait); padding: 20px 0; }
 .faq details:last-child { border-bottom: 1px solid var(--trait); }
-.faq summary { font-weight: 800; cursor: pointer; font-size: 20px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary { font-weight: 800; cursor: pointer; font-size: 20px; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 48px; gap: 16px; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; font: 600 30px/0.8 var(--police-titre); transition: transform 200ms var(--ease); flex-shrink: 0; }
 .faq summary:hover { color: var(--rose-fonce); }
@@ -436,8 +444,10 @@ html:not(.js) .courbe-v { display: none; }
 .visionneuse { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: rgba(20, 18, 20, .96); color: #fff; }
 .visionneuse::backdrop { background: rgba(20, 18, 20, .6); backdrop-filter: blur(6px); }
 .visionneuse[open] .v-media > * { animation: ouvre 250ms var(--ease); }
-.v-media { position: absolute; inset: 64px 16px; display: grid; place-items: center; }
-.v-media img, .v-media video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+/* La ligne et la colonne font exactement la place libre : la photo entière tient toujours à l'écran, sans défiler. */
+.visionneuse { overflow: hidden; }
+.v-media { position: absolute; inset: 78px 84px 32px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+.v-media img, .v-media video { min-width: 0; min-height: 0; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
 .v-btn { position: absolute; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .16); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; transition: background-color 150ms, transform 150ms var(--ease); }
 .v-btn:hover { background: rgba(255, 255, 255, .3); }
 .v-btn:active { transform: scale(.92); }
@@ -446,6 +456,16 @@ html:not(.js) .courbe-v { display: none; }
 .v-suiv { right: 12px; top: 50%; margin-top: -27px; }
 .v-compteur { position: absolute; top: 26px; left: 24px; margin: 0; font-size: 15px; color: #d8d2d5; }
 .visionneuse :focus-visible { outline-color: #fff; }
+/* Téléphone tenu droit : flèches sous la photo, pour qu'elle prenne toute la largeur. */
+@media (max-width: 768px) and (orientation: portrait) {
+  .v-media { inset: 78px 12px 90px; }
+  .v-prec, .v-suiv { top: auto; bottom: 20px; margin-top: 0; }
+  .v-prec { left: calc(50% - 66px); }
+  .v-suiv { right: calc(50% - 66px); }
+}
+@media (max-height: 480px) {
+  .v-media { inset: 12px 84px; }
+}
 
 /* ---------- Devis : une question par écran ---------- */
 .devis { max-width: 780px; }
